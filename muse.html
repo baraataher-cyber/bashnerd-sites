@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بش نيرد — استوديو منتجات رقمية</title>
+<meta name="description" content="استوديو مستقل من المنيا لتصميم وتطوير المواقع وتطبيقات الويب وأنظمة إدارة الشغل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111416'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%23D6F36A' text-anchor='middle'%3EB_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:#111416;--paper:#F5F3EC;--lime:#D6F36A;--white:#FFFFFF;--muted:#5F6660;--border:#DFE0D8;--slate:#30383B;--sage:#A7B3A2;
+--r-card:20px;--r-panel:28px;--shadow:0 4px 20px rgba(17,20,22,.045);--shadow-h:0 12px 32px rgba(17,20,22,.08);
+--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang=en] body{font-family:Manrope,system-ui,sans-serif;line-height:1.6}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:40px}
+section{padding-block:96px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kicker::before{content:"";width:32px;height:2px;background:var(--ink)}
+html[lang=ar] .kicker{letter-spacing:0;text-transform:none;font-size:14px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.18;font-weight:700;letter-spacing:-.01em}
+html[lang=en] h1{line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.3;font-weight:700}
+html[lang=en] h2{line-height:1.15;letter-spacing:-.02em}
+h3{font-size:clamp(20px,2.4vw,28px);line-height:1.4;font-weight:650}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.85;color:var(--slate)}
+html[lang=en] .lead{line-height:1.65}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:16px;transition:background .18s ease-in-out,color .18s ease-in-out,transform .18s ease-in-out}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--slate)}
+.btn-lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn-lime:hover{background:#c8ec4e}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+/* nav */
+header{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;transition:background .2s,border-color .2s,box-shadow .2s;border-block-end:1px solid transparent}
+header.scrolled{background:rgba(245,243,236,.94);backdrop-filter:blur(12px);border-block-end-color:var(--border);box-shadow:0 2px 16px rgba(17,20,22,.035)}
+.nav{display:flex;align-items:center;gap:32px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:Manrope,sans-serif;font-size:17px;font-weight:800}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;line-height:1.2}
+.nav-links{display:flex;gap:28px;margin-inline-start:auto}
+.nav-links a{font-weight:600;font-size:15px;padding-block:10px;position:relative}
+.nav-links a::after{content:"";position:absolute;inset-inline-start:0;inset-block-end:4px;width:0;height:2px;background:var(--ink);transition:width .22s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--border);background:transparent;font-weight:700;font-size:14px;transition:border-color .18s,background .18s}
+.lang-btn:hover{border-color:var(--ink)}
+.nav-cta{min-height:48px;padding:10px 22px}
+.burger{display:none;width:48px;height:48px;border:1.5px solid var(--border);border-radius:14px;background:transparent;place-items:center}
+.burger svg{width:22px;height:22px}
+.drawer{display:none;background:var(--paper);border-block-end:1px solid var(--border);padding:8px 20px 24px}
+.drawer.open{display:block}
+.drawer a{display:block;padding:14px 4px;font-size:19px;font-weight:700;border-block-end:1px solid var(--border)}
+.drawer .btn{width:100%;margin-block-start:16px}
+/* hero */
+.hero{padding-block:168px 88px;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.55;
+background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+background-size:72px 72px;
+mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(20px)}}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
+.hero-copy{min-width:0}
+.hero-copy>*{animation:rise .7s ease-out both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}
+.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero h1{margin-block:20px 24px}
+.hero h1 em{font-style:normal;position:relative}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;inset-block-end:.08em;height:.32em;background:var(--lime);z-index:-1;border-radius:4px}
+.hero .lead{max-width:34em}
+.hero-sub{margin-block-start:20px;color:var(--muted);font-size:15px;display:flex;gap:10px;align-items:center}
+.hero-sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage);flex:none}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-block-start:36px}
+/* technical graphic: abstract interface composition */
+.tech{position:relative;min-height:460px}
+.panel{position:absolute;background:var(--white);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.panel-main{inset-block-start:0;inset-inline-start:8%;width:78%;padding:22px;animation:rise .7s .15s ease-out both}
+.panel-bar{display:flex;align-items:center;gap:7px;padding-block-end:16px;border-block-end:1px solid var(--border)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border)}
+.dot.lime{background:var(--lime);border:1px solid #b9d94e}
+.panel-title{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.rows{margin-block-start:18px;display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.row .bar{height:12px;border-radius:6px;background:#ECEAE0}
+.row .bar.fill{background:var(--lime)}
+.row .tag{font-size:11px;font-weight:700;background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-block-start:20px}
+.stat{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.panel-float{inset-block-end:6%;inset-inline-end:0;width:56%;padding:20px;background:var(--ink);color:var(--paper);border-color:var(--ink);animation:rise .7s .3s ease-out both}
+.panel-float .kicker{color:var(--sage)}
+.panel-float .kicker::before{background:var(--lime)}
+.panel-float p{font-weight:700;font-size:18px;line-height:1.6;margin-block-start:10px}
+.spark{margin-block-start:14px;width:100%;height:44px}
+.ring{position:absolute;inset-block-start:-24px;inset-inline-end:2%;width:150px;height:150px;opacity:.8;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* capability strip */
+.caps{padding-block:0 8px}
+.caps-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-block:1px solid var(--border);padding-block:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;background:transparent;transition:background .18s,color .18s}
+.chip:hover{background:var(--ink);color:var(--lime)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--sage);flex:none}
+/* generic */
+.sec-head{max-width:760px;margin-block-end:56px}
+.sec-head h2{margin-block:16px 14px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease-out,transform .5s ease-out}
+.reveal.in{opacity:1;transform:none}
+/* work */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.proj{background:var(--white);border:1px solid var(--border);border-radius:var(--r-panel);padding:20px;box-shadow:var(--shadow);transition:transform .22s ease-out,box-shadow .22s ease-out;display:flex;flex-direction:column}
+.proj:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.proj.featured{grid-column:span 2}
+.shot{border-radius:16px;overflow:hidden;position:relative;clip-path:inset(0 0 0 0);transition:clip-path .65s var(--ease);aspect-ratio:16/8;background:var(--slate)}
+.proj:not(.featured) .shot{aspect-ratio:16/10}
+.shot svg{width:100%;height:100%;display:block}
+.shot-label{position:absolute;inset-block-end:14px;inset-inline-start:14px;background:rgba(17,20,22,.82);color:var(--paper);font-size:12px;font-weight:700;border-radius:999px;padding:5px 14px}
+.proj-body{padding:22px 6px 6px;display:flex;flex-direction:column;gap:8px;flex:1}
+.proj-cat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html[lang=ar] .proj-cat{letter-spacing:0;font-size:13px}
+.proj p{color:var(--slate)}
+.proj-link{margin-block-start:auto;padding-block-start:14px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.proj-link .arr{transition:transform .22s var(--ease)}
+html[dir=rtl] .proj-link .arr{transform:scaleX(-1)}
+.proj-link:hover .arr{transform:translateX(4px)}
+html[dir=rtl] .proj-link:hover .arr{transform:scaleX(-1) translateX(4px)}
+/* philosophy */
+.philo{background:var(--white);border-block:1px solid var(--border)}
+.philo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.principle{border-block-start:3px solid var(--ink);padding-block-start:24px}
+.principle .num{font-family:Manrope,sans-serif;font-size:14px;font-weight:800;color:var(--sage);letter-spacing:.1em}
+.principle h3{margin-block:12px 10px}
+.principle p{color:var(--slate)}
+/* services */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.svc{display:block;background:var(--white);border:1px solid var(--border);border-radius:var(--r-panel);padding:36px;box-shadow:var(--shadow);transition:transform .22s ease-out,box-shadow .22s ease-out,background .22s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.svc .icon{width:56px;height:56px;border-radius:16px;background:var(--paper);border:1px solid var(--border);display:grid;place-items:center;margin-block-end:22px}
+.svc .icon svg{width:28px;height:28px;stroke:var(--ink)}
+.svc p{color:var(--slate);margin-block-start:10px}
+.svc .go{margin-block-start:22px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.svc .go i{width:30px;height:30px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-style:normal;font-size:15px}
+/* industries */
+.ind{background:var(--ink);color:var(--paper);border-radius:var(--r-panel);padding:64px;margin-inline:0}
+.ind .kicker{color:var(--sage)}.ind .kicker::before{background:var(--lime)}
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-block-start:44px}
+.ind-item{border:1px solid #2C3336;border-radius:16px;padding:22px;font-weight:700;font-size:17px;display:flex;gap:12px;align-items:center;transition:border-color .18s,background .18s}
+.ind-item:hover{border-color:var(--lime);background:#171B1E}
+.ind-item i{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step}
+.step{background:var(--white);border:1px solid var(--border);border-radius:var(--r-card);padding:28px;box-shadow:var(--shadow)}
+.step .n{font-family:Manrope,sans-serif;font-weight:800;font-size:15px;background:var(--lime);border-radius:999px;padding:3px 14px;display:inline-block}
+.step h3{margin-block:16px 8px;font-size:21px}
+.step p{color:var(--slate);font-size:15px}
+/* founder */
+.founder{background:var(--white);border-block:1px solid var(--border)}
+.founder-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:var(--r-panel);background:repeating-linear-gradient(45deg,#ECEAE0 0 14px,#F5F3EC 14px 28px);border:1.5px dashed var(--sage);display:grid;place-items:center;text-align:center;padding:32px;color:var(--muted);font-weight:700}
+.portrait .mono{width:92px;height:92px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:Manrope,sans-serif;font-size:32px;font-weight:800;margin-inline:auto;margin-block-end:18px}
+.founder p{color:var(--slate);margin-block-start:18px;max-width:36em}
+.founder-sign{margin-block-start:28px;display:flex;gap:14px;align-items:center}
+.founder-sign b{font-size:18px}
+.founder-sign span{color:var(--muted);font-size:14px;display:block}
+/* faq */
+.faq-list{max-width:860px}
+.faq-item{border-block-end:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:start;padding:24px 4px;font-size:19px;font-weight:700;min-height:56px}
+.faq-q .plus{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:20px;font-weight:400;transition:transform .28s var(--ease),background .28s}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--lime)}
+.faq-a{max-height:0;overflow:hidden;opacity:0;transition:max-height .28s ease,opacity .28s ease}
+.faq-a p{padding:0 4px 26px;color:var(--slate);max-width:44em}
+/* contact */
+.contact-panel{background:var(--ink);color:var(--paper);border-radius:var(--r-panel);padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contact-panel .kicker{color:var(--sage)}.contact-panel .kicker::before{background:var(--lime)}
+.contact-panel p{color:#C9CDC6;margin-block-start:18px}
+.contact-meta{margin-block-start:36px;display:grid;gap:14px;font-size:15px}
+.contact-meta b{color:var(--lime);font-weight:700}
+form{display:grid;gap:18px}
+label{font-weight:700;font-size:14px;display:block;margin-block-end:8px}
+input,select,textarea{width:100%;min-height:54px;border-radius:12px;border:1.5px solid #2C3336;background:#171B1E;color:var(--paper);padding:13px 16px;font:inherit;font-size:16px;transition:border-color .18s}
+textarea{min-height:128px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+.field-err{display:none;color:#FFB4A2;font-size:13px;font-weight:600;margin-block-start:6px}
+.field.invalid input,.field.invalid textarea{border-color:#FF8A70}
+.field.invalid .field-err{display:block}
+.form-note{font-size:13px;color:#9AA39B}
+.form-status{display:none;border-radius:14px;padding:16px 18px;font-weight:600;background:#1E2A16;border:1px solid #41582A;color:#DFF5B8}
+.form-status.show{display:block}
+/* footer */
+footer{padding-block:72px 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-block-end:48px;border-block-end:1px solid var(--border)}
+.foot-grid p{color:var(--muted);margin-block-start:16px;max-width:30em}
+.foot-grid h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-block-end:18px}
+html[lang=ar] .foot-grid h4{letter-spacing:0;font-size:14px}
+.foot-grid ul{list-style:none;display:grid;gap:12px}
+.foot-grid ul a{font-weight:600}
+.foot-grid ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.ph{color:var(--muted);font-weight:600}
+.foot-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block-start:28px;color:var(--muted);font-size:14px}
+/* responsive */
+@media(max-width:1024px){
+.wrap{padding-inline:32px}section{padding-block:72px}
+.hero-in{grid-template-columns:1fr;gap:56px}.tech{min-height:420px;max-width:560px}
+.ind-grid{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(2,1fr)}
+.philo-grid{grid-template-columns:1fr;gap:36px}
+.contact-panel{grid-template-columns:1fr;gap:48px;padding:48px}
+.founder-grid{grid-template-columns:1fr;gap:44px}.portrait{max-width:420px}
+}
+@media(max-width:768px){
+.nav-links,.nav-cta{display:none}.burger{display:grid;margin-inline-start:auto}
+.nav{gap:14px}.nav-actions{margin-inline-start:0}
+}
+@media(max-width:640px){
+.wrap{padding-inline:20px}section{padding-block:56px}
+.hero{padding-block:132px 64px}
+.work-grid,.svc-grid,.steps{grid-template-columns:1fr}
+.proj.featured{grid-column:span 1}
+.ind{padding:36px 24px}.ind-grid{grid-template-columns:1fr}
+.contact-panel{padding:36px 24px}
+.foot-grid{grid-template-columns:1fr;gap:36px}
+.hero-ctas .btn{flex:1}
+.tech{min-height:400px}
+.panel-main{width:92%;inset-inline-start:0}
+.panel-float{width:72%}
+.svc{padding:28px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="BashNerd Studio">
+      <span class="logo-mark" aria-hidden="true">B_</span>
+      <span>BashNerd<small>Studio</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#top" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#work" data-ar="شغلنا" data-en="Work">شغلنا</a>
+      <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+      <a href="#about" data-ar="عن الاستوديو" data-en="About">عن الاستوديو</a>
+      <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+      <a class="btn btn-dark nav-cta" href="#contact" data-ar="ابدأ مشروعك" data-en="Start a Project">ابدأ مشروعك</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Mobile">
+    <a href="#top" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#work" data-ar="شغلنا" data-en="Work">شغلنا</a>
+    <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+    <a href="#about" data-ar="عن الاستوديو" data-en="About">عن الاستوديو</a>
+    <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+    <a class="btn btn-dark" href="#contact" data-ar="ابدأ مشروعك" data-en="Start a Project">ابدأ مشروعك</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="kicker" data-ar="استوديو منتجات رقمية" data-en="Digital product studio">استوديو منتجات رقمية</span>
+      <h1><span data-ar="بنصمّم ونبني منتجات رقمية" data-en="Software that makes">بنصمّم ونبني منتجات رقمية</span> <em data-ar="تخلي شغلك يمشي أحسن." data-en="business work better.">تخلي شغلك يمشي أحسن.</em></h1>
+      <p class="lead" data-ar="مواقع إلكترونية، تطبيقات ويب، وأنظمة بتسهّل إدارة الشغل وتخلّي تجربة عملائك أحسن." data-en="We design and build websites, web applications, and business systems for companies that need more than a good-looking interface.">مواقع إلكترونية، تطبيقات ويب، وأنظمة بتسهّل إدارة الشغل وتخلّي تجربة عملائك أحسن.</p>
+      <p class="hero-sub" data-ar="استوديو مستقل من المنيا، بنشتغل مع مشاريع وشركات في مصر وبرّه." data-en="A founder-led digital studio based in Minya, Egypt. Working with businesses locally and beyond.">استوديو مستقل من المنيا، بنشتغل مع مشاريع وشركات في مصر وبرّه.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-dark" href="#contact" data-ar="ابدأ مشروعك" data-en="Start a project">ابدأ مشروعك</a>
+        <a class="btn btn-ghost" href="#work" data-ar="شوف شغلنا" data-en="Explore our work">شوف شغلنا</a>
+      </div>
+    </div>
+    <div class="tech" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 150 150" fill="none"><circle cx="75" cy="75" r="70" stroke="#A7B3A2" stroke-dasharray="3 7"/><circle cx="75" cy="75" r="48" stroke="#DFE0D8"/><circle cx="75" cy="5" r="5" fill="#D6F36A" stroke="#111416"/></svg>
+      <div class="panel panel-main">
+        <div class="panel-bar"><span class="dot lime"></span><span class="dot"></span><span class="dot"></span><span class="panel-title">BASHNERD / SYSTEM</span></div>
+        <div class="rows">
+          <div class="row"><span class="tag" data-ar="طلبات" data-en="Orders">طلبات</span><span class="bar fill" style="width:62%"></span></div>
+          <div class="row"><span class="tag" data-ar="مخزون" data-en="Stock">مخزون</span><span class="bar" style="width:44%"></span></div>
+          <div class="row"><span class="tag" data-ar="عملاء" data-en="Clients">عملاء</span><span class="bar" style="width:74%"></span></div>
+          <div class="row"><span class="tag" data-ar="تقارير" data-en="Reports">تقارير</span><span class="bar" style="width:34%"></span></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>UI/UX</b><span data-ar="تصميم" data-en="Design">تصميم</span></div>
+          <div class="stat"><b>Web</b><span data-ar="تطوير" data-en="Build">تطوير</span></div>
+          <div class="stat"><b>AR·EN</b><span data-ar="واجهات" data-en="Interfaces">واجهات</span></div>
+        </div>
+      </div>
+      <div class="panel panel-float">
+        <span class="kicker" data-ar="من الفكرة للتشغيل" data-en="Idea to launch">من الفكرة للتشغيل</span>
+        <p data-ar="نفهم المشكلة، نصمّم الحل، ونبنيه على قد شغلك بالظبط." data-en="We understand the problem, design the answer, and build it around your work.">نفهم المشكلة، نصمّم الحل، ونبنيه على قد شغلك بالظبط.</p>
+        <svg class="spark" viewBox="0 0 300 44" preserveAspectRatio="none" fill="none"><path d="M0 38 L50 30 L100 34 L150 20 L200 24 L250 10 L300 6" stroke="#D6F36A" stroke-width="3" stroke-linecap="round"/><path d="M0 38 L50 30 L100 34 L150 20 L200 24 L250 10 L300 6 L300 44 L0 44 Z" fill="#D6F36A" opacity=".14"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<div class="wrap caps">
+  <div class="caps-in reveal">
+    <span class="chip"><i></i><span data-ar="تصميم تجربة المستخدم" data-en="UI/UX Design">تصميم تجربة المستخدم</span></span>
+    <span class="chip"><i></i><span data-ar="تطوير مواقع" data-en="Web Development">تطوير مواقع</span></span>
+    <span class="chip"><i></i><span data-ar="لوحات تحكم" data-en="Dashboards">لوحات تحكم</span></span>
+    <span class="chip"><i></i><span data-ar="أنظمة لإدارة الشغل" data-en="Business Systems">أنظمة لإدارة الشغل</span></span>
+    <span class="chip"><i></i><span data-ar="واجهات عربي وإنجليزي" data-en="Arabic &amp; English Interfaces">واجهات عربي وإنجليزي</span></span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-ar="شغلنا" data-en="Selected work">شغلنا</span>
+      <h2 data-ar="شغل حقيقي، وكل مشروع وراه فكرة وحل." data-en="Real projects. Thoughtful execution.">شغل حقيقي، وكل مشروع وراه فكرة وحل.</h2>
+      <p class="lead" data-ar="دي مجموعة من المشاريع اللي اشتغلنا عليها، من أنظمة إدارة الشغل لمنصات التعليم والمواقع." data-en="A look at the products, platforms and interfaces we've designed and built.">دي مجموعة من المشاريع اللي اشتغلنا عليها، من أنظمة إدارة الشغل لمنصات التعليم والمواقع.</p>
+    </div>
+    <div class="work-grid">
+      <article class="proj featured reveal">
+        <div class="shot">
+          <svg viewBox="0 0 960 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder artwork">
+            <rect width="960" height="480" fill="#30383B"/>
+            <g stroke="#454F52"><path d="M0 120H960M0 240H960M0 360H960M240 0V480M480 0V480M720 0V480"/></g>
+            <rect x="90" y="80" width="500" height="320" rx="20" fill="#F5F3EC"/>
+            <rect x="130" y="120" width="200" height="22" rx="11" fill="#111416"/>
+            <rect x="130" y="170" width="420" height="16" rx="8" fill="#DFE0D8"/>
+            <rect x="130" y="205" width="340" height="16" rx="8" fill="#DFE0D8"/>
+            <rect x="130" y="260" width="180" height="90" rx="14" fill="#D6F36A"/>
+            <rect x="335" y="260" width="215" height="90" rx="14" fill="#ECEAE0"/>
+            <rect x="640" y="120" width="230" height="150" rx="18" fill="#111416"/>
+            <path d="M670 230 L730 190 L780 205 L840 155" stroke="#D6F36A" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <rect x="640" y="300" width="230" height="100" rx="18" fill="#A7B3A2"/>
+          </svg>
+          <span class="shot-label" data-ar="[APPROVED_PROJECT_SCREENSHOTS] — مكان مخصص لسكرين شوت معتمدة" data-en="[APPROVED_PROJECT_SCREENSHOTS] — approved screenshot goes here">[APPROVED_PROJECT_SCREENSHOTS] — مكان مخصص لسكرين شوت معتمدة</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat" data-ar="برمجيات أعمال / تطبيق ويب" data-en="Business Software / Web Application">برمجيات أعمال / تطبيق ويب</span>
+          <h3 data-ar="منصة تشغيل مطاعم" data-en="Restaurant Operations Platform">منصة تشغيل مطاعم</h3>
+          <p data-ar="منصة ويب لتنظيم ومتابعة جوانب من تشغيل المطعم." data-en="A software platform focused on organizing restaurant operations and management.">منصة ويب لتنظيم ومتابعة جوانب من تشغيل المطعم.</p>
+          <a class="proj-link" href="#contact"><span data-ar="اسألنا عن مشروع شبهه" data-en="Ask about a similar project">اسألنا عن مشروع شبهه</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="shot">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder artwork">
+            <rect width="640" height="400" fill="#0B5D43"/>
+            <rect x="70" y="60" width="340" height="280" rx="18" fill="#F5F3EC"/>
+            <rect x="105" y="95" width="180" height="20" rx="10" fill="#111416"/>
+            <g fill="#DFE0D8"><rect x="105" y="145" width="270" height="14" rx="7"/><rect x="105" y="180" width="230" height="14" rx="7"/><rect x="105" y="215" width="255" height="14" rx="7"/></g>
+            <rect x="105" y="262" width="120" height="42" rx="21" fill="#D6F36A"/>
+            <circle cx="500" cy="140" r="58" fill="none" stroke="#D8C49A" stroke-width="10"/>
+            <rect x="455" y="235" width="110" height="80" rx="14" fill="#F5F3EC" opacity=".92"/>
+          </svg>
+          <span class="shot-label" data-ar="[APPROVED_PROJECT_SCREENSHOTS]" data-en="[APPROVED_PROJECT_SCREENSHOTS]">[APPROVED_PROJECT_SCREENSHOTS]</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat" data-ar="تعليم / منصة ويب" data-en="Education / Web Platform">تعليم / منصة ويب</span>
+          <h3 data-ar="مركز مذاكرة جامعة المنيا" data-en="Minia University Study Hub">مركز مذاكرة جامعة المنيا</h3>
+          <p data-ar="مساحة للطلاب للوصول للمحتوى الدراسي وتنظيم تجربتهم التعليمية." data-en="A student-focused learning platform designed around study resources and academic workflows.">مساحة للطلاب للوصول للمحتوى الدراسي وتنظيم تجربتهم التعليمية.</p>
+          <a class="proj-link" href="#contact"><span data-ar="اسألنا عن مشروع شبهه" data-en="Ask about a similar project">اسألنا عن مشروع شبهه</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="shot">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder artwork">
+            <rect width="640" height="400" fill="#E9E2D2"/>
+            <circle cx="470" cy="110" r="120" fill="#D6F36A" opacity=".55"/>
+            <rect x="80" y="70" width="300" height="260" rx="18" fill="#111416"/>
+            <rect x="115" y="110" width="170" height="24" rx="12" fill="#F5F3EC"/>
+            <rect x="115" y="160" width="230" height="14" rx="7" fill="#454F52"/>
+            <rect x="115" y="190" width="190" height="14" rx="7" fill="#454F52"/>
+            <rect x="115" y="245" width="130" height="44" rx="22" fill="#D6F36A"/>
+            <path d="M430 300 q40-70 90-70 q50 0 55 45 q-60 25-145 25Z" fill="#30383B"/>
+          </svg>
+          <span class="shot-label" data-ar="[APPROVED_PROJECT_SCREENSHOTS]" data-en="[APPROVED_PROJECT_SCREENSHOTS]">[APPROVED_PROJECT_SCREENSHOTS]</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat" data-ar="ضيافة / موقع إلكتروني" data-en="Hospitality / Website">ضيافة / موقع إلكتروني</span>
+          <h3 data-ar="موقع كافيه" data-en="Café Website">موقع كافيه</h3>
+          <p data-ar="تجربة رقمية بتعرّف الناس بالمكان وهويته." data-en="A digital storefront designed to communicate a café's identity and customer experience.">تجربة رقمية بتعرّف الناس بالمكان وهويته.</p>
+          <a class="proj-link" href="#contact"><span data-ar="اسألنا عن مشروع شبهه" data-en="Ask about a similar project">اسألنا عن مشروع شبهه</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="shot">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder artwork">
+            <rect width="640" height="400" fill="#F5F3EC"/>
+            <g stroke="#DFE0D8"><path d="M0 100H640M0 200H640M0 300H640M160 0V400M320 0V400M480 0V400"/></g>
+            <rect x="70" y="60" width="220" height="150" rx="16" fill="#111416"/>
+            <rect x="320" y="60" width="250" height="95" rx="16" fill="#D6F36A"/>
+            <rect x="320" y="180" width="250" height="160" rx="16" fill="#A7B3A2"/>
+            <rect x="70" y="240" width="220" height="100" rx="16" fill="#FFFFFF" stroke="#DFE0D8"/>
+            <circle cx="130" cy="120" r="26" fill="#D6F36A"/>
+          </svg>
+          <span class="shot-label" data-ar="[APPROVED_PROJECT_SCREENSHOTS]" data-en="[APPROVED_PROJECT_SCREENSHOTS]">[APPROVED_PROJECT_SCREENSHOTS]</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-cat" data-ar="تجارب رقمية / مواقع" data-en="Digital Experiences / Websites">تجارب رقمية / مواقع</span>
+          <h3 data-ar="مواقع وتجارب ويب" data-en="Portfolio &amp; Web Experiences">مواقع وتجارب ويب</h3>
+          <p data-ar="نماذج من تصميم وتطوير مواقع وصفحات لأغراض مختلفة." data-en="Selected portfolio and landing-page work exploring different business and communication needs.">نماذج من تصميم وتطوير مواقع وصفحات لأغراض مختلفة.</p>
+          <a class="proj-link" href="#contact"><span data-ar="اسألنا عن مشروع شبهه" data-en="Ask about a similar project">اسألنا عن مشروع شبهه</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-ar="طريقتنا" data-en="Philosophy">طريقتنا</span>
+      <h2 data-ar="البرنامج الكويس بيبدأ من فهم المشكلة." data-en="Good software starts with understanding the problem.">البرنامج الكويس بيبدأ من فهم المشكلة.</h2>
+    </div>
+    <div class="philo-grid">
+      <div class="principle reveal"><span class="num">01</span>
+        <h3 data-ar="نفهم شغلك الأول" data-en="Understand before building">نفهم شغلك الأول</h3>
+        <p data-ar="بنسأل وندرس طبيعة الشغل والمستخدمين علشان منبنيش حاجة مش محتاجينها." data-en="We take time to understand the business, its users and the actual problem behind the request.">بنسأل وندرس طبيعة الشغل والمستخدمين علشان منبنيش حاجة مش محتاجينها.</p></div>
+      <div class="principle reveal"><span class="num">02</span>
+        <h3 data-ar="نصمّم على طريقة استخدام حقيقية" data-en="Design around real workflows">نصمّم على طريقة استخدام حقيقية</h3>
+        <p data-ar="كل شاشة وكل خطوة لازم يكون ليها سبب وتسهّل مهمة على المستخدم." data-en="The interface should make everyday tasks clearer, not add another layer of complexity.">كل شاشة وكل خطوة لازم يكون ليها سبب وتسهّل مهمة على المستخدم.</p></div>
+      <div class="principle reveal"><span class="num">03</span>
+        <h3 data-ar="نبني حاجة تنفع في الواقع" data-en="Build for real use">نبني حاجة تنفع في الواقع</h3>
+        <p data-ar="نهتم بالسرعة وسهولة الاستخدام ودعم الموبايل وجودة التنفيذ من البداية." data-en="Performance, responsiveness, accessibility and maintainability are part of the product.">نهتم بالسرعة وسهولة الاستخدام ودعم الموبايل وجودة التنفيذ من البداية.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-ar="خدماتنا" data-en="Services">خدماتنا</span>
+      <h2 data-ar="ممكن نساعدك في إيه؟" data-en="What we can build together.">ممكن نساعدك في إيه؟</h2>
+    </div>
+    <div class="svc-grid">
+      <a class="svc reveal" href="#contact">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+        <h3 data-ar="مواقع وصفحات تعريفية" data-en="Websites &amp; Landing Pages">مواقع وصفحات تعريفية</h3>
+        <p data-ar="موقع يعرّف الناس بشغلك ويساعدهم ياخدوا الخطوة المناسبة." data-en="Make your business easier to discover and understand.">موقع يعرّف الناس بشغلك ويساعدهم ياخدوا الخطوة المناسبة.</p>
+        <span class="go"><i aria-hidden="true">←</i><span data-ar="ابدأ بيها" data-en="Start here">ابدأ بيها</span></span></a>
+      <a class="svc reveal" href="#contact">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>
+        <h3 data-ar="تطبيقات ويب ولوحات تحكم" data-en="Web Applications &amp; Dashboards">تطبيقات ويب ولوحات تحكم</h3>
+        <p data-ar="حوّل خطوات الشغل المتكررة لنظام واضح وسهل الاستخدام." data-en="Turn complicated workflows into usable software.">حوّل خطوات الشغل المتكررة لنظام واضح وسهل الاستخدام.</p>
+        <span class="go"><i aria-hidden="true">←</i><span data-ar="ابدأ بيها" data-en="Start here">ابدأ بيها</span></span></a>
+      <a class="svc reveal" href="#contact">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.3 7.2 15.7 7.8M7.2 8.3l1.8 7.2M16.4 10.2l-4.2 5.6"/></svg></span>
+        <h3 data-ar="أنظمة إدارة شغل" data-en="Business Systems">أنظمة إدارة شغل</h3>
+        <p data-ar="نظّم عمليات مشروعك بدل الاعتماد على أدوات متفرقة." data-en="Organize the operations behind your business.">نظّم عمليات مشروعك بدل الاعتماد على أدوات متفرقة.</p>
+        <span class="go"><i aria-hidden="true">←</i><span data-ar="ابدأ بيها" data-en="Start here">ابدأ بيها</span></span></a>
+      <a class="svc reveal" href="#contact">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.2 5.3L20 9l-4.2 3.9L17 19l-5-2.9L7 19l1.2-6.1L4 9l5.8-.7Z"/></svg></span>
+        <h3 data-ar="تصميم تجربة وواجهة المستخدم" data-en="UI/UX Design">تصميم تجربة وواجهة المستخدم</h3>
+        <p data-ar="خلّي استخدام منتجك أوضح وأسهل لعملائك." data-en="Make digital products easier to navigate and use.">خلّي استخدام منتجك أوضح وأسهل لعملائك.</p>
+        <span class="go"><i aria-hidden="true">←</i><span data-ar="ابدأ بيها" data-en="Start here">ابدأ بيها</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section style="padding-block-start:0">
+  <div class="wrap">
+    <div class="ind reveal">
+      <span class="kicker" data-ar="مجالات بنشتغل معاها" data-en="Industries">مجالات بنشتغل معاها</span>
+      <h2 style="margin-block-start:16px" data-ar="كل مجال ليه طبيعة شغل مختلفة." data-en="Different businesses. Different problems. One practical approach.">كل مجال ليه طبيعة شغل مختلفة.</h2>
+      <div class="ind-grid">
+        <div class="ind-item"><i></i><span data-ar="المطاعم والكافيهات" data-en="Restaurants &amp; Cafés">المطاعم والكافيهات</span></div>
+        <div class="ind-item"><i></i><span data-ar="المحلات والتجارة الإلكترونية" data-en="Retail &amp; E-commerce">المحلات والتجارة الإلكترونية</span></div>
+        <div class="ind-item"><i></i><span data-ar="التعليم والتدريب" data-en="Education &amp; Training">التعليم والتدريب</span></div>
+        <div class="ind-item"><i></i><span data-ar="العيادات والمراكز الطبية" data-en="Clinics">العيادات والمراكز الطبية</span></div>
+        <div class="ind-item"><i></i><span data-ar="العقارات" data-en="Real Estate">العقارات</span></div>
+        <div class="ind-item"><i></i><span data-ar="الجيم واللياقة" data-en="Fitness">الجيم واللياقة</span></div>
+        <div class="ind-item"><i></i><span data-ar="شركات التسويق والتصميم" data-en="Agencies">شركات التسويق والتصميم</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding-block-start:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-ar="بنشتغل إزاي" data-en="Process">بنشتغل إزاي</span>
+      <h2 data-ar="من الفكرة لمنتج شغّال." data-en="From an idea to something people can use.">من الفكرة لمنتج شغّال.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3 data-ar="نفهم" data-en="Discover">نفهم</h3><p data-ar="نفهم طبيعة شغلك والمشكلة اللي محتاجة حل." data-en="Understand your business, users and goals.">نفهم طبيعة شغلك والمشكلة اللي محتاجة حل.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3 data-ar="نحدّد" data-en="Define">نحدّد</h3><p data-ar="نتفق على المطلوب والأولويات وحدود المشروع." data-en="Agree on scope, features and priorities.">نتفق على المطلوب والأولويات وحدود المشروع.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3 data-ar="نصمّم" data-en="Design">نصمّم</h3><p data-ar="نرتب تجربة الاستخدام ونصمّم الواجهات." data-en="Map the experience and design the interface.">نرتب تجربة الاستخدام ونصمّم الواجهات.</p></div>
+      <div class="step reveal"><span class="n">04</span><h3 data-ar="نبني" data-en="Build">نبني</h3><p data-ar="نحوّل التصميم لمنتج فعلي." data-en="Develop the product and connect its systems.">نحوّل التصميم لمنتج فعلي.</p></div>
+      <div class="step reveal"><span class="n">05</span><h3 data-ar="نختبر ونسلّم" data-en="Test &amp; Launch">نختبر ونسلّم</h3><p data-ar="نراجع الشغل ونتأكد إنه جاهز للتسليم." data-en="Check the experience and prepare release.">نراجع الشغل ونتأكد إنه جاهز للتسليم.</p></div>
+      <div class="step reveal"><span class="n">06</span><h3 data-ar="نطوّر" data-en="Improve">نطوّر</h3><p data-ar="تحسينات وتعديلات حسب الاتفاق واحتياجات المشروع." data-en="Handle agreed improvements and future iterations.">تحسينات وتعديلات حسب الاتفاق واحتياجات المشروع.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="about">
+  <div class="wrap founder-grid">
+    <div class="portrait reveal">
+      <div>
+        <div class="mono" aria-hidden="true">BT</div>
+        <span data-ar="[FOUNDER_PORTRAIT] — مكان مخصص لصورة المؤسس" data-en="[FOUNDER_PORTRAIT] — founder portrait goes here">[FOUNDER_PORTRAIT] — مكان مخصص لصورة المؤسس</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="kicker" data-ar="عن الاستوديو" data-en="About">عن الاستوديو</span>
+      <h2 style="margin-block-start:16px" data-ar="استوديو صغير، وتواصل مباشر مع اللي بينفّذ شغلك." data-en="A small studio. Direct communication. One accountable founder.">استوديو صغير، وتواصل مباشر مع اللي بينفّذ شغلك.</h2>
+      <p data-ar="بش نيرد أسسه براء طاهر، مطوّر ومصمم UI/UX من المنيا." data-en="BashNerd is founded by Baraa Taher, a developer and UI/UX designer based in Minya, Egypt.">بش نيرد أسسه براء طاهر، مطوّر ومصمم UI/UX من المنيا.</p>
+      <p data-ar="هتتعامل معايا بشكل مباشر من أول ما نفهم فكرتك، لحد التصميم والتطوير وتسليم المنتج." data-en="I work directly with clients to understand their needs, shape the product and handle its design and development.">هتتعامل معايا بشكل مباشر من أول ما نفهم فكرتك، لحد التصميم والتطوير وتسليم المنتج.</p>
+      <div class="founder-sign">
+        <span class="logo-mark" aria-hidden="true">B_</span>
+        <div><b data-ar="براء طاهر" data-en="Baraa Taher">براء طاهر</b>
+        <span data-ar="مؤسس بش نيرد — المنيا، مصر" data-en="Founder, BashNerd — Minya, Egypt">مؤسس بش نيرد — المنيا، مصر</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-ar="أسئلة بتتكرر" data-en="FAQ">أسئلة بتتكرر</span>
+      <h2 data-ar="قبل ما نبدأ، دي إجابات سريعة." data-en="Questions, answered plainly.">قبل ما نبدأ، دي إجابات سريعة.</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-block-start:0">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div>
+        <span class="kicker" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</span>
+        <h2 style="margin-block-start:16px" data-ar="عندك مشروع في دماغك؟ خلينا نفهم محتاج إيه." data-en="Have a project in mind? Let's talk about what it needs.">عندك مشروع في دماغك؟ خلينا نفهم محتاج إيه.</h2>
+        <p data-ar="احكيلنا عن فكرتك، والمشكلة اللي عايز تحلها، وإحنا نناقش معاك أنسب طريقة لتنفيذها." data-en="Tell us what you're building, what problem you're solving and where you want to go with it.">احكيلنا عن فكرتك، والمشكلة اللي عايز تحلها، وإحنا نناقش معاك أنسب طريقة لتنفيذها.</p>
+        <div class="contact-meta">
+          <span><b data-ar="الإيميل:" data-en="Email:">الإيميل:</b> <span dir="ltr">[FOUNDER_EMAIL]</span></span>
+          <span><b data-ar="واتساب:" data-en="WhatsApp:">واتساب:</b> <span dir="ltr">[WHATSAPP_NUMBER]</span></span>
+          <span><b data-ar="المكان:" data-en="Based in:">المكان:</b> <span data-ar="المنيا، مصر — وبنشتغل عن بُعد" data-en="Minya, Egypt — working remotely">المنيا، مصر — وبنشتغل عن بُعد</span></span>
+        </div>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="field" id="f-name">
+          <label for="inName" data-ar="اسمك" data-en="Your name">اسمك</label>
+          <input id="inName" name="name" type="text" autocomplete="name"
+            data-ph-ar="مثال: أحمد محمد" data-ph-en="e.g. Ahmed Mohamed" placeholder="مثال: أحمد محمد">
+          <span class="field-err" data-ar="اكتب اسمك عشان نعرف نرد عليك." data-en="Please add your name so we can reply.">اكتب اسمك عشان نعرف نرد عليك.</span>
+        </div>
+        <div class="field" id="f-email">
+          <label for="inEmail" data-ar="الإيميل" data-en="Email">الإيميل</label>
+          <input id="inEmail" name="email" type="email" autocomplete="email" dir="ltr" style="text-align:start"
+            data-ph-ar="name@company.com" data-ph-en="name@company.com" placeholder="name@company.com">
+          <span class="field-err" data-ar="اكتب إيميل صحيح بصيغة name@company.com." data-en="Enter a valid email like name@company.com.">اكتب إيميل صحيح بصيغة name@company.com.</span>
+        </div>
+        <div class="field">
+          <label for="inType" data-ar="نوع المشروع" data-en="Project type">نوع المشروع</label>
+          <select id="inType" name="type"></select>
+        </div>
+        <div class="field" id="f-msg">
+          <label for="inMsg" data-ar="احكيلنا عن المشروع" data-en="Tell us about the project">احكيلنا عن المشروع</label>
+          <textarea id="inMsg" name="message"
+            data-ph-ar="إيه اللي عايز تبنيه؟ وإيه المشكلة اللي بيحلها؟" data-ph-en="What do you want to build, and what problem does it solve?"
+            placeholder="إيه اللي عايز تبنيه؟ وإيه المشكلة اللي بيحلها؟"></textarea>
+          <span class="field-err" data-ar="اكتب سطرين على الأقل عن المشروع." data-en="Add at least a couple of lines about the project.">اكتب سطرين على الأقل عن المشروع.</span>
+        </div>
+        <button class="btn btn-lime" type="submit" data-ar="ابدأ مشروعك" data-en="Start a project">ابدأ مشروعك</button>
+        <p class="form-note" data-ar="النموذج ده تجريبي ومفيش سيرفر بيستقبل الرسائل هنا — عند الإرسال هنجهّز لك رسالة إيميل جاهزة تبعتها بنفسك." data-en="This form has no backend yet — submitting prepares a ready-to-send email in your own mail app instead of sending anything to a server.">النموذج ده تجريبي ومفيش سيرفر بيستقبل الرسائل هنا — عند الإرسال هنجهّز لك رسالة إيميل جاهزة تبعتها بنفسك.</p>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="BashNerd Studio"><span class="logo-mark" aria-hidden="true">B_</span><span>BashNerd<small>Studio</small></span></a>
+        <p data-ar="استوديو برمجيات مستقل من المنيا، مصر. بنشتغل مع مشاريع في مصر وبرّه." data-en="Independent digital studio. Based in Minya, Egypt. Working across borders.">استوديو برمجيات مستقل من المنيا، مصر. بنشتغل مع مشاريع في مصر وبرّه.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h4 data-ar="استكشف" data-en="Explore">استكشف</h4>
+        <ul>
+          <li><a href="#work" data-ar="شغلنا" data-en="Work">شغلنا</a></li>
+          <li><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+          <li><a href="#about" data-ar="عن الاستوديو" data-en="About">عن الاستوديو</a></li>
+          <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+          <li><a href="#privacy" id="privacyLink" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4 data-ar="تواصل" data-en="Contact">تواصل</h4>
+        <ul>
+          <li><span class="ph" dir="ltr">[FOUNDER_EMAIL]</span></li>
+          <li><span class="ph" dir="ltr">[WHATSAPP_NUMBER]</span></li>
+          <li><span class="ph" dir="ltr">[LINKEDIN_URL]</span></li>
+          <li><span class="ph" dir="ltr">[GITHUB_URL]</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span data-ar="© 2026 بش نيرد — براء طاهر" data-en="© 2026 BashNerd Studio — Baraa Taher">© 2026 بش نيرد — براء طاهر</span>
+      <span id="privacy" data-ar="الخصوصية: الصفحة دي مش بتجمع بيانات، والنموذج بيجهّز إيميل من جهازك بس." data-en="Privacy: this page collects no data; the form only prepares an email on your device.">الخصوصية: الصفحة دي مش بتجمع بيانات، والنموذج بيجهّز إيميل من جهازك بس.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var FAQ=[
+{ar:["بتشتغلوا على مشاريع إيه؟","مواقع وصفحات تعريفية، تطبيقات ويب ولوحات تحكم، أنظمة لإدارة الشغل، وتصميم UI/UX. لو المشروع بره النطاق ده هنقولك بصراحة من الأول."],
+ en:["What types of projects do you accept?","Websites and landing pages, web applications and dashboards, business systems, and UI/UX design. If a project falls outside that scope, we'll say so upfront."]},
+{ar:["بتشتغلوا مع عملاء من برّه مصر؟","أيوه. الاستوديو مقره المنيا وبنشتغل عن بُعد مع مشاريع في مصر والخليج وأوروبا."],
+ en:["Do you work with businesses outside Egypt?","Yes. The studio is based in Minya and works remotely with businesses in Egypt, the Gulf and Europe."]},
+{ar:["ممكن الموقع يكون عربي وإنجليزي؟","أيوه، دي من أساسيات شغلنا: عربي حقيقي باتجاه RTL وإنجليزي مكتوب طبيعي، مش ترجمة حرفية ولا قلب للتصميم."],
+ en:["Can you build Arabic and English websites?","Yes — genuine Arabic RTL and natural English are core to how we build, not a literal translation or a flipped layout."]},
+{ar:["تكلفة المشروع بتتحدد إزاي؟","السعر ثابت لكل مشروع وبيتحدد بعد ما نفهم النطاق والمتطلبات، مش بالساعة. المشاريع المحلية بالجنيه والدولية بالدولار، ومفيش أسعار ثابتة معلنة لأن كل مشروع مختلف."],
+ en:["How is project pricing determined?","Fixed pricing per project, agreed after we understand the scope — never hourly. Local projects in EGP, international in USD. We don't publish fixed prices because every project differs."]},
+{ar:["ممكن تنفّذ تصميم جاهز؟","ممكن، لو التصميم جاهز وملفاته واضحة. هنراجعه الأول ونقولك لو فيه حاجة هتأثر على التنفيذ أو تجربة الاستخدام."],
+ en:["Can you work with an existing design?","Yes, if the design and its files are ready. We'll review it first and flag anything that would hurt implementation or usability."]},
+{ar:["هل فيه دعم بعد التسليم؟","الدعم والتحسينات بعد التسليم بيكونوا حسب الاتفاق المكتوب في عرض المشروع، عشان تبقى عارف من الأول إيه المشمول وإيه لأ."],
+ en:["Do you provide ongoing support?","Post-launch support and improvements follow what's agreed in the project proposal, so you know from day one what's included."]}
+];
+var TYPES={
+ar:["موقع أو صفحة تعريفية","تطبيق ويب / لوحة تحكم","نظام إدارة شغل","تصميم UI/UX","حاجة تانية"],
+en:["Website / landing page","Web application / dashboard","Business system","UI/UX design","Something else"]};
+var META={
+ar:{title:"بش نيرد — استوديو منتجات رقمية",desc:"استوديو مستقل من المنيا لتصميم وتطوير المواقع وتطبيقات الويب وأنظمة إدارة الشغل.",toggle:"EN",toggleLabel:"Switch to English",menu:"القائمة"},
+en:{title:"BashNerd Studio — Digital products that work better",desc:"Independent studio from Minya, Egypt designing and building websites, web applications and business systems.",toggle:"عربي",toggleLabel:"التبديل للعربية",menu:"Menu"}};
+var lang="ar";
+try{var saved=localStorage.getItem("bashnerd-lang");if(saved==="en"||saved==="ar")lang=saved;}catch(e){}
+
+var faqList=document.getElementById("faqList");
+var typeSel=document.getElementById("inType");
+
+function renderFaq(){
+  faqList.innerHTML="";
+  FAQ.forEach(function(item,i){
+    var q=item[lang][0],a=item[lang][1];
+    var wrap=document.createElement("div");wrap.className="faq-item";
+    var btn=document.createElement("button");btn.type="button";btn.className="faq-q";
+    btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","faq-a-"+i);
+    btn.innerHTML="<span></span><span class='plus' aria-hidden='true'>+</span>";
+    btn.firstChild.textContent=q;
+    var panel=document.createElement("div");panel.className="faq-a";panel.id="faq-a-"+i;panel.setAttribute("role","region");
+    var p=document.createElement("p");p.textContent=a;panel.appendChild(p);
+    btn.addEventListener("click",function(){
+      var open=wrap.classList.toggle("open");
+      btn.setAttribute("aria-expanded",open?"true":"false");
+      panel.style.maxHeight=open?panel.scrollHeight+"px":"0";
+      panel.style.opacity=open?"1":"0";
+    });
+    wrap.appendChild(btn);wrap.appendChild(panel);faqList.appendChild(wrap);
+  });
+}
+function renderTypes(){
+  var cur=typeSel.selectedIndex;
+  typeSel.innerHTML="";
+  TYPES[lang].forEach(function(t){var o=document.createElement("option");o.textContent=t;typeSel.appendChild(o);});
+  if(cur>=0)typeSel.selectedIndex=cur;
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
+  document.title=META[lang].title;
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",META[lang].desc);
+  document.querySelectorAll("[data-ar]").forEach(function(el){
+    var v=el.getAttribute("data-"+lang);if(v!==null)el.textContent=v;
+  });
+  document.querySelectorAll("[data-ph-ar]").forEach(function(el){
+    el.placeholder=el.getAttribute("data-ph-"+lang)||"";
+  });
+  var t=document.getElementById("langToggle");
+  t.textContent=META[lang].toggle;t.setAttribute("aria-label",META[lang].toggleLabel);
+  document.getElementById("burger").setAttribute("aria-label",META[lang].menu);
+  renderFaq();renderTypes();
+  try{localStorage.setItem("bashnerd-lang",lang);}catch(e){}
+}
+document.getElementById("langToggle").addEventListener("click",function(){
+  lang=(lang==="ar")?"en":"ar";applyLang();
+});
+applyLang();
+
+/* header + drawer */
+var header=document.getElementById("header");
+function onScroll(){header.classList.toggle("scrolled",window.scrollY>24);}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+var burger=document.getElementById("burger"),drawer=document.getElementById("drawer");
+burger.addEventListener("click",function(){
+  var open=drawer.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open?"true":"false");
+});
+drawer.querySelectorAll("a").forEach(function(a){
+  a.addEventListener("click",function(){drawer.classList.remove("open");burger.setAttribute("aria-expanded","false");});
+});
+
+/* reveal */
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced||!("IntersectionObserver" in window)){
+  document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+}else{
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+}
+
+/* contact form: honest demo behaviour */
+var form=document.getElementById("contactForm");
+function setInvalid(id,bad){
+  document.getElementById(id).classList.toggle("invalid",bad);return !bad;
+}
+form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var name=document.getElementById("inName").value.trim();
+  var email=document.getElementById("inEmail").value.trim();
+  var msg=document.getElementById("inMsg").value.trim();
+  var ok=true;
+  ok=setInvalid("f-name",name.length<2)&&ok;
+  ok=setInvalid("f-email",!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))&&ok;
+  ok=setInvalid("f-msg",msg.length<10)&&ok;
+  var status=document.getElementById("formStatus");
+  if(!ok){status.classList.remove("show");return;}
+  var type=typeSel.value;
+  var subject=(lang==="ar"?"مشروع جديد — ":"New project — ")+type;
+  var body=(lang==="ar"?"الاسم: ":"Name: ")+name+"\n"+(lang==="ar"?"الإيميل: ":"Email: ")+email+"\n\n"+msg;
+  status.textContent=(lang==="ar")
+    ?"تمام، جهّزنا رسالتك. مفيش حاجة اتبعتت لسيرفر — دوس على رابط الإيميل اللي هيفتح وابعتها بنفسك إلى [FOUNDER_EMAIL]."
+    :"Ready. Nothing was sent to a server — your mail app will open with the message prepared; send it yourself to [FOUNDER_EMAIL].";
+  status.classList.add("show");
+  window.location.href="mailto:[FOUNDER_EMAIL]?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+});
+["inName","inEmail","inMsg"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",function(){
+    this.closest(".field").classList.remove("invalid");
+  });
+});
+})();
+</script>
+</body>
+</html>
