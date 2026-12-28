@@ -121,6 +121,8 @@ body{
   transform:translateY(16px);opacity:0;pointer-events:none;transition:.24s cubic-bezier(.2,.9,.25,1);
 }
 .toast.show{transform:none;opacity:1}
+.dialog.toasting .foot p{opacity:0}
+.foot p{transition:opacity .18s ease}
 
 /* ---------- the face ---------- */
 .face{display:block;overflow:visible}
@@ -163,7 +165,19 @@ body{
     <div class="head">
       <div class="brand">
         <!-- small face in the header, always neutral -->
-        <svg class="face" data-expr="neutral" viewBox="0 0 120 120" aria-hidden="true"><use href="#dafour-face"/></svg>
+        <svg class="face" viewBox="0 0 120 120" aria-hidden="true"><use href="#dafour-face"/>
+        <g>
+          <g fill="#171B17">
+            <ellipse cx="47.5" cy="56.5" rx="3.1" ry="3.9"/>
+            <ellipse cx="72.5" cy="56.5" rx="3.1" ry="3.9"/>
+          </g>
+          <g fill="#fff">
+            <circle cx="46.4" cy="55" r="1.1"/>
+            <circle cx="71.4" cy="55" r="1.1"/>
+          </g>
+          <path d="M53 72q7 5 14 0" stroke="#6E3A32" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        </svg>
         <div>
           <div class="brand-name">دافور</div>
           <div class="brand-sub" data-i18n="sub">مركز الدراسة · مفتوح للكل</div>
@@ -176,7 +190,44 @@ body{
     </div>
 
     <div class="hero">
-      <svg class="face face-big" id="bigFace" data-expr="neutral" viewBox="0 0 120 120" aria-hidden="true"><use href="#dafour-face"/></svg>
+      <svg class="face face-big" id="bigFace" data-expr="neutral" viewBox="0 0 120 120" aria-hidden="true"><use href="#dafour-face"/>
+      <!-- expression: neutral -->
+      <g class="expr e-neutral">
+        <g fill="#171B17">
+          <ellipse cx="47.5" cy="56.5" rx="3.1" ry="3.9"/>
+          <ellipse cx="72.5" cy="56.5" rx="3.1" ry="3.9"/>
+        </g>
+        <g fill="#fff">
+          <circle cx="46.4" cy="55" r="1.1"/>
+          <circle cx="71.4" cy="55" r="1.1"/>
+        </g>
+        <path d="M53 72q7 5 14 0" stroke="#6E3A32" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- expression: wink -->
+      <g class="expr e-wink">
+        <g fill="#171B17"><ellipse cx="47.5" cy="56.5" rx="3.1" ry="3.9"/></g>
+        <circle cx="46.4" cy="55" r="1.1" fill="#fff"/>
+        <path d="M66 57q6.5-6.5 13 0" stroke="#171B17" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <path d="M50 69q10 12 20 0z" fill="#6E3A32"/>
+        <path d="M52.5 69.5h15q-2.4 3-7.5 3t-7.5-3z" fill="#fff"/>
+      </g>
+
+      <!-- expression: happy -->
+      <g class="expr e-happy">
+        <g stroke="#171B17" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M43.5 57q4-6 8 0"/>
+          <path d="M68.5 57q4-6 8 0"/>
+        </g>
+        <path d="M48 68q12 15 24 0z" fill="#6E3A32"/>
+        <path d="M50.5 68.5h19q-3 3.6-9.5 3.6t-9.5-3.6z" fill="#fff"/>
+        <path d="M57 74.5q3 3 6 0z" fill="#D9736B"/>
+        <g class="spark" fill="#C8A878">
+          <path d="M16 34l2.6 6.2L25 43l-6.4 2.8L16 52l-2.6-6.2L7 43l6.4-2.8z"/>
+          <path d="M104 30l2 4.8L111 37l-5 2.2L104 44l-2-4.8L97 37l5-2.2z"/>
+        </g>
+      </g>
+      </svg>
       <div class="hero-copy">
         <h1 id="ttl" data-i18n="title">شارك دافور مع زمايلك</h1>
         <p data-i18n="body">أي حد عنده اللينك يفتح المواد والمحاضرات على طول، من غير ما يعمل حساب. مفيش مكافأة ولا نقاط على المشاركة — اللينك نفسه هو المساعدة.</p>
@@ -255,42 +306,7 @@ body{
         <ellipse cx="79" cy="66" rx="6" ry="4"/>
       </g>
 
-      <!-- expression: neutral -->
-      <g class="expr e-neutral">
-        <g fill="#171B17">
-          <ellipse cx="47.5" cy="56.5" rx="3.1" ry="3.9"/>
-          <ellipse cx="72.5" cy="56.5" rx="3.1" ry="3.9"/>
-        </g>
-        <g fill="#fff">
-          <circle cx="46.4" cy="55" r="1.1"/>
-          <circle cx="71.4" cy="55" r="1.1"/>
-        </g>
-        <path d="M53 72q7 5 14 0" stroke="#6E3A32" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </g>
 
-      <!-- expression: wink -->
-      <g class="expr e-wink">
-        <g fill="#171B17"><ellipse cx="47.5" cy="56.5" rx="3.1" ry="3.9"/></g>
-        <circle cx="46.4" cy="55" r="1.1" fill="#fff"/>
-        <path d="M67.5 56.5q5-5 10 0" stroke="#171B17" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M50 69q10 12 20 0z" fill="#6E3A32"/>
-        <path d="M52.5 69.5h15q-2.4 3-7.5 3t-7.5-3z" fill="#fff"/>
-      </g>
-
-      <!-- expression: happy -->
-      <g class="expr e-happy">
-        <g stroke="#171B17" stroke-width="3" fill="none" stroke-linecap="round">
-          <path d="M43.5 57q4-6 8 0"/>
-          <path d="M68.5 57q4-6 8 0"/>
-        </g>
-        <path d="M48 68q12 15 24 0z" fill="#6E3A32"/>
-        <path d="M50.5 68.5h19q-3 3.6-9.5 3.6t-9.5-3.6z" fill="#fff"/>
-        <path d="M57 74.5q3 3 6 0z" fill="#D9736B"/>
-        <g class="spark" fill="#C8A878">
-          <path d="M16 34l2.6 6.2L25 43l-6.4 2.8L16 52l-2.6-6.2L7 43l6.4-2.8z"/>
-          <path d="M104 30l2 4.8L111 37l-5 2.2L104 44l-2-4.8L97 37l5-2.2z"/>
-        </g>
-      </g>
     </g>
   </defs>
 </svg>
@@ -338,9 +354,10 @@ body{
   }
 
   function showToast(){
+    dialog.classList.add('toasting');
     toast.classList.add('show');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+    showToast._t = setTimeout(function(){ toast.classList.remove('show'); dialog.classList.remove('toasting'); }, 2600);
   }
 
   function applyLang(l){
