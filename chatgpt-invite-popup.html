@@ -28,13 +28,9 @@
       --font: Alexandria, Tahoma, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      background: var(--page);
-    }
+    html { background: var(--page); }
 
     body {
       min-height: 100vh;
@@ -89,9 +85,7 @@
       font-size: 20px;
     }
 
-    .demo-site-header small {
-      color: var(--ink-2);
-    }
+    .demo-site-header small { color: var(--ink-2); }
 
     .demo-content {
       margin-top: 40px;
@@ -110,9 +104,7 @@
       background: rgb(7 9 6 / 76%);
       opacity: 0;
       visibility: hidden;
-      transition:
-        opacity 180ms ease,
-        visibility 180ms ease;
+      transition: opacity 180ms ease, visibility 180ms ease;
     }
 
     .invite-overlay.is-open {
@@ -168,9 +160,7 @@
       color: var(--accent);
     }
 
-    .brand-copy {
-      min-width: 0;
-    }
+    .brand-copy { min-width: 0; }
 
     .brand-name {
       display: block;
@@ -273,9 +263,9 @@
     /*
       Dafour character:
       - Same D silhouette as the original brand mark.
-      - Existing tile geometry supplies the eyes.
-      - Gold tile and gold tab remain the mouth.
-      - Hover/focus changes the expression, not the character.
+      - Existing tiles supply the eyes.
+      - Gold square and gold tab form the mouth.
+      - Expression changes are controlled by data-expression.
     */
     .dafour-face {
       display: block;
@@ -287,26 +277,19 @@
       overflow: visible;
     }
 
-    .dafour-face .expression-wink {
+    .dafour-face .face-expression {
       opacity: 0;
       transform: translateY(2px);
+      transform-box: fill-box;
+      transform-origin: center;
       transition:
-        opacity 160ms ease,
-        transform 160ms ease;
+        opacity 180ms ease,
+        transform 180ms ease;
     }
 
-    .dafour-face .expression-friendly {
-      opacity: 1;
-      transition: opacity 160ms ease;
-    }
-
-    .message-heading:hover .expression-friendly,
-    .message-heading:focus-within .expression-friendly {
-      opacity: 0;
-    }
-
-    .message-heading:hover .expression-wink,
-    .message-heading:focus-within .expression-wink {
+    .dafour-face[data-expression="neutral"] .expression-neutral,
+    .dafour-face[data-expression="wink"] .expression-wink,
+    .dafour-face[data-expression="happy"] .expression-happy {
       opacity: 1;
       transform: translateY(0);
     }
@@ -339,13 +322,8 @@
         transform 150ms ease;
     }
 
-    .whatsapp-button:hover {
-      background: #A1CEAF;
-    }
-
-    .whatsapp-button:active {
-      transform: scale(.98);
-    }
+    .whatsapp-button:hover { background: #A1CEAF; }
+    .whatsapp-button:active { transform: scale(.98); }
 
     .whatsapp-button svg {
       width: 20px;
@@ -435,14 +413,10 @@
       transform: translate(50%, 0);
     }
 
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
 
     /* English layout */
-    .invite-dialog[dir="ltr"] .message {
-      text-align: left;
-    }
+    .invite-dialog[dir="ltr"] .message { text-align: left; }
 
     .invite-dialog[dir="ltr"] .message h1,
     .invite-dialog[dir="ltr"] .message p {
@@ -454,9 +428,7 @@
       text-align: left;
     }
 
-    .invite-dialog[dir="ltr"] .brand {
-      direction: ltr;
-    }
+    .invite-dialog[dir="ltr"] .brand { direction: ltr; }
 
     /* Responsive */
     @media (max-width: 560px) {
@@ -472,9 +444,7 @@
         border-radius: 20px;
       }
 
-      .dialog-header {
-        padding-bottom: 18px;
-      }
+      .dialog-header { padding-bottom: 18px; }
 
       .brand-mark {
         width: 44px;
@@ -482,17 +452,10 @@
         flex-basis: 44px;
       }
 
-      .brand-name {
-        font-size: 18px;
-      }
+      .brand-name { font-size: 18px; }
+      .brand-description { font-size: 10px; }
 
-      .brand-description {
-        font-size: 10px;
-      }
-
-      .header-controls {
-        gap: 6px;
-      }
+      .header-controls { gap: 6px; }
 
       .quiet-control {
         min-height: 34px;
@@ -511,9 +474,7 @@
         padding-top: 24px;
       }
 
-      .message-heading {
-        gap: 10px;
-      }
+      .message-heading { gap: 10px; }
 
       .dafour-face {
         width: 38px;
@@ -535,13 +496,8 @@
         line-height: 1.95;
       }
 
-      .share-actions {
-        gap: 8px;
-      }
-
-      .whatsapp-button {
-        min-height: 52px;
-      }
+      .share-actions { gap: 8px; }
+      .whatsapp-button { min-height: 52px; }
 
       .secondary-actions {
         display: grid;
@@ -565,25 +521,11 @@
     }
 
     @media (max-width: 360px) {
-      .invite-dialog {
-        padding-inline: 16px;
-      }
-
-      .brand {
-        gap: 8px;
-      }
-
-      .brand-description {
-        font-size: 9px;
-      }
-
-      .quiet-control {
-        font-size: 10px;
-      }
-
-      .secondary-button {
-        font-size: 10px;
-      }
+      .invite-dialog { padding-inline: 16px; }
+      .brand { gap: 8px; }
+      .brand-description { font-size: 9px; }
+      .quiet-control { font-size: 10px; }
+      .secondary-button { font-size: 10px; }
 
       .dafour-face {
         width: 34px;
@@ -655,7 +597,7 @@
     >
       <header class="dialog-header">
         <div class="brand">
-          <!-- Original Dafour brand mark -->
+          <!-- Original Dafour brand mark: always neutral -->
           <svg
             class="brand-mark"
             viewBox="0 0 64 64"
@@ -723,17 +665,19 @@
             </h1>
 
             <!--
-              Dafour character, drawn from the same mark geometry.
-              Friendly expression is default.
-              Hover/focus reveals the wink expression.
+              One character, three expressions.
+              The D silhouette and tile positions stay consistent.
+              Only the eyes and gold mouth details change.
             -->
             <svg
               class="dafour-face"
+              id="dafourFace"
+              data-expression="neutral"
               viewBox="0 0 64 64"
               aria-hidden="true"
               focusable="false"
             >
-              <!-- D body -->
+              <!-- Shared D body -->
               <path
                 fill="currentColor"
                 d="M15 5h13a27 27 0 0 1 0 54H15A7 7 0 0 1 8 52V12a7 7 0 0 1 7-7z"
@@ -743,7 +687,7 @@
                 d="M18 12h10a20 20 0 0 1 0 40H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"
               />
 
-              <!-- Shared tile layout -->
+              <!-- Shared eyes: the same original tile geometry -->
               <g fill="currentColor">
                 <rect x="17.5" y="18" width="6" height="6" rx="1.3" />
                 <rect x="25.5" y="18" width="6" height="6" rx="1.3" />
@@ -755,8 +699,8 @@
                 <rect x="33.5" y="34" width="6" height="6" rx="1.3" />
               </g>
 
-              <!-- Friendly expression -->
-              <g class="expression-friendly">
+              <!-- 1. Neutral: original gold square and tab -->
+              <g class="face-expression expression-neutral">
                 <rect
                   x="33.5" y="26" width="6" height="6" rx="1.3"
                   fill="#C8A878"
@@ -771,23 +715,67 @@
                 />
               </g>
 
-              <!-- Wink: same face, one eye closed -->
-              <g class="expression-wink">
+              <!-- 2. Wink: one eye closes; gold mouth lifts slightly -->
+              <g class="face-expression expression-wink">
+                <!-- Cover the original square so the wink is a real closed eye -->
+                <rect
+                  x="25.5" y="18" width="6" height="6" rx="1.3"
+                  fill="var(--surface)"
+                />
+                <path
+                  d="M25.7 21.2h5.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
                 <rect
                   x="33.5" y="26" width="6" height="6" rx="1.3"
                   fill="#C8A878"
                 />
+                <path
+                  fill="#C8A878"
+                  d="M42 29.5h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"
+                />
+                <path
+                  fill="#C8A878"
+                  d="M42 28.1a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"
+                />
+              </g>
+
+              <!-- 3. Happy: both eyes soften; gold tab becomes a lifted smile -->
+              <g class="face-expression expression-happy">
+                <!-- Closed, smiling eyes, replacing two original eye tiles -->
                 <rect
-                  x="25.5" y="20" width="6" height="2.2" rx="1.1"
-                  fill="currentColor"
+                  x="17.5" y="18" width="6" height="6" rx="1.3"
+                  fill="var(--surface)"
+                />
+                <rect
+                  x="25.5" y="18" width="6" height="6" rx="1.3"
+                  fill="var(--surface)"
+                />
+                <path
+                  d="M17.8 21.2q2.7 3.2 5.4 0M25.8 21.2q2.7 3.2 5.4 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="33.5" y="26" width="6" height="6" rx="1.3"
+                  fill="#C8A878"
                 />
                 <path
                   fill="#C8A878"
                   d="M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"
                 />
+                <!-- Same tab geometry, with a raised smile curve -->
                 <path
-                  fill="#C8A878"
-                  d="M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"
+                  d="M42 31.5h12.8"
+                  fill="none"
+                  stroke="#C8A878"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
                 />
               </g>
             </svg>
@@ -914,6 +902,7 @@
       const copyButton = document.getElementById("copyButton");
       const nativeButton = document.getElementById("nativeButton");
       const toast = document.getElementById("toast");
+      const dafourFace = document.getElementById("dafourFace");
 
       const translations = {
         ar: {
@@ -954,6 +943,20 @@
       let previousFocus = null;
       let toastTimer = null;
       let hasOpenedThisSession = false;
+
+      /*
+       * Face states:
+       * neutral = initial/default expression
+       * wink    = copy succeeded or native share flow opened
+       * happy   = native share completed successfully
+       */
+      function setFaceExpression(expression) {
+        const allowedExpressions = ["neutral", "wink", "happy"];
+
+        if (!allowedExpressions.includes(expression)) return;
+
+        dafourFace.dataset.expression = expression;
+      }
 
       function getShareUrl(channel) {
         const url = new URL(SITE_URL);
@@ -1123,6 +1126,7 @@
       async function handleCopy() {
         try {
           await copyText(getShareUrl("copy"));
+          setFaceExpression("wink");
           showToast(translations[currentLanguage].copied);
         } catch {
           showToast(translations[currentLanguage].copyError);
@@ -1135,6 +1139,9 @@
           "text",
           getShareMessage("whatsapp")
         );
+
+        // WhatsApp handoff begins; actual sending cannot be confirmed here.
+        setFaceExpression("wink");
 
         window.open(
           url.toString(),
@@ -1153,6 +1160,9 @@
           return;
         }
 
+        // The native share sheet is being opened.
+        setFaceExpression("wink");
+
         try {
           await navigator.share({
             title: currentLanguage === "ar"
@@ -1164,6 +1174,8 @@
             url
           });
 
+          // The native share operation completed.
+          setFaceExpression("happy");
           closeDialog();
         } catch (error) {
           if (error && error.name === "AbortError") {
@@ -1272,6 +1284,7 @@
       );
 
       renderLanguage();
+      setFaceExpression("neutral");
 
       if (DEMO_OPEN) {
         // Demo opening does not write the persistent cooldown.

@@ -1,0 +1,493 @@
+<html lang="ar" dir="rtl" data-lang="ar"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دافور · مركز الدراسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* دافور dark tokens (styles.css) + brand gold from the mark */
+:root{
+  --page:#141812; --surface:#1D2219; --inset:#232920;
+  --line:#333B2F; --line-soft:#2A3126;
+  --ink:#EDEADE; --ink-2:#C3C7B8;
+  --accent:#8FC0A0; --on-accent:#141812;
+  --gold:#C8A878;
+  --r-card:20px; --r-field:12px; --r-btn:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Alexandria",system-ui,sans-serif;font-size:15px;line-height:25px;
+  -webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+[hidden]{display:none!important}
+a,button{transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .12s ease}
+button:active:not([disabled]){transform:translateY(1px)}
+:where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+html[data-lang="ar"] .en{display:none!important}
+html[data-lang="en"] .ar{display:none!important}
+.ic{width:20px;height:20px;display:block;flex:0 0 auto}
+
+/* ---- dimmed shelf behind (context only, not the component) ---- */
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-block:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg.mark{width:38px;height:38px;display:block;flex:0 0 auto}
+.brand-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-n{font-size:16px;font-weight:600;white-space:nowrap}
+.brand-s{font-size:11px;color:var(--ink-2);white-space:nowrap}
+.tools{display:flex;gap:8px;flex:0 0 auto}
+.tool{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center}
+.tool:hover{border-color:var(--accent)}
+.hero{padding-block:28px 20px;border-bottom:1px solid var(--line-soft)}
+.hero h1{margin:0 0 8px;font-size:30px;line-height:40px;font-weight:600}
+.hero p{margin:0;color:var(--ink-2);font-size:14px;line-height:24px;max-width:52ch}
+.head{margin:28px 0 11px;font-size:19px;line-height:28px;font-weight:600}
+.rows{display:grid;gap:8px;padding-bottom:40px}
+.srow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;color:var(--ink-2);font-size:14px}
+.srow .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:0 0 auto}
+.srow .n{margin-inline-start:auto;font-size:12px;color:var(--ink-2);white-space:nowrap}
+.show-again{position:fixed;inset-block-start:76px;inset-inline-end:16px;z-index:40}
+
+/* ---- overlay + card: Codecademy/Manus modal geometry, دافور tokens ---- */
+.overlay{position:fixed;inset:0;z-index:99;background:rgba(8,10,8,.62);
+  display:grid;place-items:center;padding:20px;animation:fadeIn .18s ease both}
+.overlay[hidden]{display:none}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.card{position:relative;width:100%;max-width:480px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r-card);padding:22px 22px 18px;
+  box-shadow:0 24px 64px rgba(0,0,0,.45);animation:riseIn .34s cubic-bezier(.2,.7,.3,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* header row: the site's own brand line, close at the inline end */
+.card-head{display:flex;align-items:center;gap:10px;padding-bottom:16px;
+  border-bottom:1px solid var(--line-soft);margin-bottom:18px}
+.card-head svg.mark{width:44px;height:44px;display:block;flex:0 0 auto}
+/* the mark's own face: squares are eyes, gold square+tab row is the mouth.
+   three states, same geometry — opacity crossfade only */
+.face .fx{transition:opacity .18s ease}
+.face .fx-wink,.face .fx-happy{opacity:0}
+.face.is-wink .fx-neutral{opacity:0}
+.face.is-wink .fx-wink{opacity:1}
+.face.is-happy .fx-neutral,.face.is-happy .fx-wink{opacity:0}
+.face.is-happy .fx-happy{opacity:1}
+.card-head .brand-t{min-width:0}
+.card-head .brand-n{font-size:16px;line-height:22px}
+.card-head .brand-s{font-size:11px;line-height:16px}
+.xbtn{margin-inline-start:auto;width:36px;height:36px;min-height:36px;padding:0;flex:0 0 auto;
+  display:grid;place-items:center;border-radius:10px;border:1px solid transparent;
+  background:none;color:var(--ink-2);cursor:pointer}
+.xbtn:hover{color:var(--ink);border-color:var(--line);background:var(--inset)}
+.xbtn .ic{width:18px;height:18px}
+
+/* start-aligned type (RTL: right). No eyebrow, no centred stack. */
+.card h2{margin:0 0 8px;font-size:21px;line-height:30px;font-weight:600;text-align:start}
+.body{margin:0 0 18px;font-size:14px;line-height:24px;color:var(--ink-2);text-align:start}
+
+/* link field with attached copy button — Bonsai's shipped row */
+.linkrow{display:flex;margin-bottom:12px}
+.linkfield{flex:1 1 auto;min-width:0;min-height:48px;display:flex;align-items:center;
+  background:var(--inset);border:1px solid var(--line);border-inline-end:0;
+  border-radius:var(--r-field) 0 0 var(--r-field);
+  padding:0 14px;font-size:13px;color:var(--ink);direction:ltr;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir="rtl"] .linkfield{border-radius:0 var(--r-field) var(--r-field) 0;border-inline-end:1px solid var(--line);border-inline-start:0}
+.copybtn{flex:0 0 auto;width:52px;min-height:48px;display:grid;place-items:center;cursor:pointer;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  border-radius:0 var(--r-field) var(--r-field) 0}
+html[dir="rtl"] .copybtn{border-radius:var(--r-field) 0 0 var(--r-field)}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.copybtn.ok{color:var(--gold);border-color:var(--gold)}
+
+/* one primary action */
+.btn{min-height:48px;padding:0 16px;border-radius:var(--r-btn);display:inline-flex;align-items:center;
+  justify-content:center;gap:9px;font-size:14.5px;font-weight:600;text-decoration:none;
+  border:1px solid transparent;cursor:pointer;line-height:1.25}
+.btn-p{width:100%;background:var(--accent);color:var(--on-accent)}
+.btn-p:hover{border-color:var(--gold)}
+.btn-s{border-color:var(--line);background:var(--surface);color:var(--ink);flex:1}
+.btn-s:hover{border-color:var(--accent)}
+.actions{display:flex;gap:8px;margin-top:8px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.trust{margin:0;font-size:12px;line-height:18px;color:var(--ink-2);text-align:start}
+.later{border:0;background:none;padding:0 4px;min-height:36px;flex:0 0 auto;font-size:12.5px;
+  color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.later:hover{color:var(--ink)}
+
+/* copied toast — Bonsai's shipped confirmation, gold rule on top */
+.toast{position:fixed;inset-inline-end:16px;inset-block-end:16px;z-index:120;
+  display:flex;align-items:center;gap:9px;background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:var(--r-field);
+  padding:12px 16px;font-size:13px;font-weight:500;box-shadow:0 16px 40px rgba(0,0,0,.4);
+  animation:toastIn .28s cubic-bezier(.2,.7,.3,1) both}
+.toast[hidden]{display:none}
+.toast .ic{width:18px;height:18px;color:var(--gold)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* phone: bottom sheet above the tab-bar zone, 44px targets */
+@media (max-width:639px){
+  .overlay{place-items:end center;padding:12px}
+  .card{border-radius:24px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));
+    animation:sheetIn .34s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .xbtn{width:44px;height:44px;min-height:44px;border-radius:12px}
+  .xbtn .ic{width:20px;height:20px}
+  .later{min-height:44px;padding:0 10px}
+  .tool{min-height:44px}
+  .toast{inset-inline:12px;inset-block-end:calc(12px + env(safe-area-inset-bottom));justify-content:center}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .card,.toast{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- dimmed shelf backdrop (context only) -->
+<div class="wrap" aria-hidden="true">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 5h13a27 27 0 0 1 0 54H15A7 7 0 0 1 8 52V12a7 7 0 0 1 7-7z"></path><path fill="var(--surface)" d="M18 12h10a20 20 0 0 1 0 40H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"></path><g fill="currentColor"><rect x="17.5" y="18" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="18" width="6" height="6" rx="1.3"></rect><rect x="33.5" y="18" width="6" height="6" rx="1.3"></rect><rect x="17.5" y="26" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="26" width="6" height="6" rx="1.3"></rect><rect x="17.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="33.5" y="34" width="6" height="6" rx="1.3"></rect></g><rect x="33.5" y="26" width="6" height="6" rx="1.3" fill="#C8A878"></rect><path fill="#C8A878" d="M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"></path><path fill="#C8A878" d="M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"></path></svg>
+      <span class="brand-t">
+        <span class="brand-n"><span class="en">DAFOUR</span><span class="ar" lang="ar" dir="rtl">دافور</span></span>
+        <span class="brand-s"><span class="en">Study hub · open to everyone</span><span class="ar" lang="ar" dir="rtl">مركز الدراسة · مفتوح للكل</span></span>
+      </span>
+    </div>
+    <div class="tools">
+      <button class="tool" type="button" id="langBtn"><span class="en">العربية</span><span class="ar" lang="en">English</span></button>
+    </div>
+  </header>
+  <section class="hero">
+    <h1><span class="en">Your whole term, one shelf.</span><span class="ar" lang="ar" dir="rtl">ترمك كله على رف واحد.</span></h1>
+    <p><span class="en">Every subject, lecture and practical file in one place. Reading is open to anyone with the link.</span><span class="ar" lang="ar" dir="rtl">كل المواد والمحاضرات وملفات العملي في مكان واحد. والقراية مفتوحة لأي حد عنده اللينك.</span></p>
+  </section>
+  <div class="head"><span class="en">Subjects</span><span class="ar" lang="ar" dir="rtl">المواد</span></div>
+  <div class="rows">
+    <div class="srow"><span class="dot"></span><span><span class="en">Programming 2</span><span class="ar" lang="ar" dir="rtl">برمجة 2 (ويب)</span></span><span class="n"><span class="en">files</span><span class="ar" lang="ar" dir="rtl">ملف</span></span></div>
+    <div class="srow"><span class="dot"></span><span><span class="en">Computer Network</span><span class="ar" lang="ar" dir="rtl">شبكات الحاسب</span></span><span class="n"><span class="en">files</span><span class="ar" lang="ar" dir="rtl">ملف</span></span></div>
+    <div class="srow"><span class="dot"></span><span><span class="en">Database Management</span><span class="ar" lang="ar" dir="rtl">قواعد البيانات</span></span><span class="n"><span class="en">files</span><span class="ar" lang="ar" dir="rtl">ملف</span></span></div>
+  </div>
+</div>
+
+<button class="tool show-again" type="button" id="showAgain" hidden="">
+  <span class="en">Show popup again</span><span class="ar" lang="ar" dir="rtl">اعرض البوب أب تاني</span>
+</button>
+
+<!-- ================= THE POPUP (open on load) ================= -->
+<div class="overlay" id="overlay">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="invTitle" aria-describedby="invBody" id="card">
+
+    <div class="card-head">
+      <svg class="mark face" id="face" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M15 5h13a27 27 0 0 1 0 54H15A7 7 0 0 1 8 52V12a7 7 0 0 1 7-7z"></path>
+        <path fill="var(--surface)" d="M18 12h10a20 20 0 0 1 0 40H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"></path>
+        <g fill="currentColor">
+          <rect x="17.5" y="18" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="18" width="6" height="6" rx="1.3"></rect><rect x="33.5" y="18" width="6" height="6" rx="1.3"></rect>
+          <rect x="17.5" y="26" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="26" width="6" height="6" rx="1.3"></rect>
+          <rect x="17.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="33.5" y="34" width="6" height="6" rx="1.3"></rect>
+        </g>
+        <rect x="33.5" y="26" width="6" height="6" rx="1.3" fill="#C8A878"></rect>
+        <path fill="#C8A878" d="M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"></path>
+        <path fill="#C8A878" d="M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"></path>
+        <!-- wink + smile: inner eye becomes a dash; bottom row turns gold -->
+        <g class="fx fx-wink" fill="currentColor">
+          <rect x="17.5" y="18" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="20.4" width="6" height="1.6" rx="0.8"></rect><rect x="33.5" y="18" width="6" height="6" rx="1.3"></rect>
+          <rect x="17.5" y="26" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="26" width="6" height="6" rx="1.3"></rect>
+        </g>
+        <g class="fx fx-wink" fill="#C8A878">
+          <rect x="17.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="33.5" y="34" width="6" height="6" rx="1.3"></rect>
+        </g>
+        <!-- happy: both eyes arc, mouth opens to the full gold row -->
+        <g class="fx fx-happy" fill="currentColor">
+          <path d="M17.5 21a3 3 0 0 1 6 0v1.5h-6z"></path><path d="M25.5 21a3 3 0 0 1 6 0v1.5h-6z"></path><path d="M33.5 21a3 3 0 0 1 6 0v1.5h-6z"></path>
+          <rect x="17.5" y="26" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="26" width="6" height="6" rx="1.3"></rect>
+        </g>
+        <g class="fx fx-happy" fill="#C8A878">
+          <rect x="17.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="25.5" y="34" width="6" height="6" rx="1.3"></rect><rect x="33.5" y="34" width="6" height="6" rx="1.3"></rect>
+        </g>
+      </svg>
+      <span class="brand-t">
+        <span class="brand-n"><span class="en">DAFOUR</span><span class="ar" lang="ar" dir="rtl">دافور</span></span>
+        <span class="brand-s"><span class="en">Study hub · open to everyone</span><span class="ar" lang="ar" dir="rtl">مركز الدراسة · مفتوح للكل</span></span>
+      </span>
+      <button class="xbtn" type="button" id="closeBtn" aria-label="Close">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+
+    <h2 id="invTitle">
+      <span class="en">Share DAFOUR with a friend</span>
+      <span class="ar" lang="ar" dir="rtl">شارك دافور مع زمايلك</span>
+    </h2>
+    <p class="body" id="invBody">
+      <span class="en">Anyone with the link can open the subjects and lectures straight away — no account needed. There’s no reward and no points for sharing; the link itself is the help. Send it to a classmate who needs a file today.</span>
+      <span class="ar" lang="ar" dir="rtl">أي حد عنده اللينك يقدر يفتح المواد والمحاضرات على طول، من غير ما يعمل حساب. مفيش مكافأة ولا نقاط على المشاركة — اللينك نفسه هو المساعدة. ابعته لزميل من دفعتك محتاج ملف النهارده.</span>
+    </p>
+
+    <div class="linkrow">
+      <div class="linkfield" dir="ltr" id="linkField">baraataher-cyber.github.io/study-hub/</div>
+      <button class="copybtn" type="button" id="copyBtn">
+        <span id="copyIcon">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+        </span>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" id="copySr">
+          <span class="en">Copy link</span><span class="ar" lang="ar" dir="rtl">انسخ اللينك</span>
+        </span>
+      </button>
+    </div>
+
+    <a class="btn btn-p" id="waBtn" href="https://wa.me/?text=%D8%AF%D9%87%20%D9%84%D9%8A%D9%86%D9%83%20%D8%AF%D8%A7%D9%81%D9%88%D8%B1%D8%8C%20%D9%85%D8%B1%D9%83%D8%B2%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%D8%A9%20%E2%80%94%20%D9%83%D9%84%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA%20%D9%81%D9%8A%20%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D8%AD%D8%AF%D8%8C%20%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D9%8A%D8%A9%20%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9%20%D9%85%D9%86%20%D8%BA%D9%8A%D8%B1%20%D8%AD%D8%B3%D8%A7%D8%A8%3A%0Ahttps%3A%2F%2Fbaraataher-cyber.github.io%2Fstudy-hub%2F" target="_blank" rel="noopener">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8 15.8 6.2M8.2 13.2l7.6 4.6"></path></svg>
+      <span class="en">Send on WhatsApp</span><span class="ar" lang="ar" dir="rtl">ابعت على واتساب</span>
+    </a>
+
+    <div class="actions">
+      <button class="btn btn-s" type="button" id="copyBtn2">
+        <span id="copyIcon2">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg>
+        </span>
+        <span id="copyLabel2"><span class="en">Copy link</span><span class="ar" lang="ar" dir="rtl">انسخ اللينك</span></span>
+      </button>
+      <button class="btn btn-s" type="button" id="shareBtn" hidden="">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 6.5 12 2.8l4 3.7"></path><path d="M5 13v7h14v-7"></path></svg>
+        <span class="en">Share…</span><span class="ar" lang="ar" dir="rtl">شارك…</span>
+      </button>
+    </div>
+
+    <div class="foot">
+      <p class="trust">
+        <span class="en">You choose who gets it — we won’t send anything ourselves.</span>
+        <span class="ar" lang="ar" dir="rtl">إنت اللي تختار تبعت لمين — مش هنبعت حاجة لحد من نفسنا.</span>
+      </p>
+      <button class="later" type="button" id="laterBtn">
+        <span class="en">Later</span><span class="ar" lang="ar" dir="rtl">بعدين</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+<!-- ================= /THE POPUP ================= -->
+
+<div class="toast" id="toast" hidden="" role="status">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"></path></svg>
+  <span><span class="en">Your link has been copied.</span><span class="ar" lang="ar" dir="rtl">اتنسخ اللينك.</span></span>
+</div>
+
+<script>
+(function(){
+  var URL='https://baraataher-cyber.github.io/study-hub/';
+  function lang(){return document.documentElement.getAttribute('data-lang')||'ar';}
+  function waText(){
+    return lang()==='ar'
+      ? 'ده لينك دافور، مركز دراسة الدفعة — كل المواد والمحاضرات في مكان واحد، والقراية مفتوحة من غير حساب:\n'+URL
+      : 'This is DAFOUR, our class study hub — every subject and lecture in one place, free to read with the link, no account needed:\n'+URL;
+  }
+  function paintWa(){ document.getElementById('waBtn').href='https://wa.me/?text='+encodeURIComponent(waText()); }
+  paintWa();
+  if(navigator.share){ document.getElementById('shareBtn').hidden=false; }
+
+  /* language toggle: same contract as lang.js */
+  document.getElementById('langBtn').addEventListener('click',function(){
+    var next=lang()==='ar'?'en':'ar', h=document.documentElement;
+    h.setAttribute('data-lang',next); h.setAttribute('lang',next);
+    h.setAttribute('dir', next==='ar'?'rtl':'ltr');
+    document.getElementById('closeBtn').setAttribute('aria-label', next==='ar'?'إقفل':'Close');
+    paintWa(); resetCopy();
+  });
+
+  /* open / close (popup is open on load) */
+  var overlay=document.getElementById('overlay'), card=document.getElementById('card'),
+      showAgain=document.getElementById('showAgain'),
+      face=document.getElementById('face'),
+      faceTimer=null, happyLocked=false;
+  function setFace(state){
+    face.classList.toggle('is-wink', state==='wink');
+    face.classList.toggle('is-happy', state==='happy');
+  }
+  function winkBriefly(){
+    if(happyLocked) return;
+    setFace('wink');
+    if(faceTimer) clearTimeout(faceTimer);
+    faceTimer=setTimeout(function(){ if(!happyLocked) setFace('neutral'); }, 2600);
+  }
+  function goHappy(){
+    happyLocked=true;
+    if(faceTimer){clearTimeout(faceTimer);faceTimer=null;}
+    setFace('happy');
+  }
+  function openPopup(){
+    overlay.hidden=false; showAgain.hidden=true; resetCopy();
+    card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+    try{document.getElementById('closeBtn').focus();}catch(e){}
+  }
+  function closePopup(){
+    overlay.hidden=true; showAgain.hidden=false; hideToast();
+    if(faceTimer){clearTimeout(faceTimer);faceTimer=null;}
+    happyLocked=false; setFace('neutral');
+    try{showAgain.focus();}catch(e){}
+  }
+  document.getElementById('closeBtn').addEventListener('click',closePopup);
+  document.getElementById('laterBtn').addEventListener('click',closePopup);
+  showAgain.addEventListener('click',openPopup);
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) closePopup(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!overlay.hidden) closePopup(); });
+  try{document.getElementById('closeBtn').focus();}catch(e){}
+
+  /* copy: icon morph + Bonsai-style toast */
+  var COPY='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  var CHECK='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>';
+  var toast=document.getElementById('toast'), toastTimer=null, copyTimer=null;
+  function hideToast(){ toast.hidden=true; if(toastTimer){clearTimeout(toastTimer);toastTimer=null;} }
+  function resetCopy(){
+    if(copyTimer){clearTimeout(copyTimer);copyTimer=null;}
+    document.getElementById('copyBtn').classList.remove('ok');
+    document.getElementById('copyIcon').innerHTML=COPY;
+    document.getElementById('copyIcon2').innerHTML=COPY;
+    document.getElementById('copyLabel2').innerHTML= lang()==='ar'
+      ? '<span class="ar" lang="ar" dir="rtl">انسخ اللينك</span>' : '<span class="en">Copy link</span>';
+  }
+  function copied(){
+    winkBriefly();
+    document.getElementById('copyBtn').classList.add('ok');
+    document.getElementById('copyIcon').innerHTML=CHECK;
+    document.getElementById('copyIcon2').innerHTML=CHECK;
+    document.getElementById('copyLabel2').innerHTML= lang()==='ar'
+      ? '<span class="ar" lang="ar" dir="rtl">اتنسخ</span>' : '<span class="en">Copied</span>';
+    toast.hidden=false;
+    toast.style.animation='none'; void toast.offsetWidth; toast.style.animation='';
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(hideToast,2600);
+    copyTimer=setTimeout(resetCopy,2600);
+  }
+  function doCopy(){
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=URL;
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand('copy');}catch(e){}
+      ta.remove(); copied();
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(URL).then(copied,fallback); }
+    else fallback();
+  }
+  document.getElementById('copyBtn').addEventListener('click',doCopy);
+  document.getElementById('copyBtn2').addEventListener('click',doCopy);
+
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(!navigator.share) return;
+    winkBriefly();
+    navigator.share({title: lang()==='ar'?'دافور — مركز الدراسة':'DAFOUR — Study hub', text:waText(), url:URL})
+      .then(goHappy).catch(function(){});
+  });
+  document.getElementById('waBtn').addEventListener('click',function(){
+    paintWa();
+    /* the WhatsApp handoff can't report completion back — happy once the
+       student returns to this tab with the sheet having been opened */
+    winkBriefly();
+    var onVis=function(){
+      if(document.visibilityState==='visible'){ document.removeEventListener('visibilitychange',onVis); goHappy(); }
+    };
+    document.addEventListener('visibilitychange',onVis);
+    setTimeout(function(){ document.removeEventListener('visibilitychange',onVis); }, 30000);
+  });
+})();
+</script>
+
+
+<style>*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}</style><script>
+(() => {
+  let active = false, revealing = false, busy = false, start = null, end = null;
+  const layer = document.createElement('div');
+  layer.setAttribute('data-annotation-ui', '');
+  layer.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:none;cursor:crosshair;touch-action:none';
+  const box = document.createElement('div');
+  box.style.cssText = 'position:absolute;pointer-events:none;border:1px solid transparent;box-sizing:border-box';
+  layer.append(box);
+  document.body.append(layer);
+  const post = message => parent.postMessage(message, '*');
+  const scroll = () => { if(active || revealing) post({type:'manus:annotation:scroll', top:window.scrollY, left:window.scrollX}); };
+  window.addEventListener('scroll', scroll);
+  window.addEventListener('message', event => {
+    if(event.source !== parent || !event.data || event.data.type !== 'manus:annotation:mode') return;
+    if(event.data.library && !window.htmlToImage) { const script=document.createElement('script'); script.textContent=event.data.library; document.head.append(script); }
+    if(event.data.border) box.style.borderColor=event.data.border;
+    if(event.data.fill) box.style.background=event.data.fill;
+    if(event.data.cursor) layer.style.cursor=event.data.cursor;
+    active = event.data.active === true;
+    revealing = !!event.data.reveal;
+    layer.style.display = active ? 'block' : 'none';
+    box.style.display = 'none';
+    start = end = null;
+    if(event.data.reveal && Number.isFinite(event.data.reveal.scrollTop) && Number.isFinite(event.data.reveal.scrollLeft)) window.scrollTo(event.data.reveal.scrollLeft,event.data.reveal.scrollTop);
+  });
+  layer.addEventListener('pointerdown', event => {
+    if(event.button !== 0 || busy) return;
+    event.preventDefault(); event.stopPropagation();
+    start = {x:event.clientX,y:event.clientY}; end = start;
+    layer.setPointerCapture(event.pointerId);
+  });
+  layer.addEventListener('pointermove', event => {
+    if(!start) {
+      if(busy) return;
+      layer.style.pointerEvents='none';
+      const element=document.elementFromPoint(event.clientX,event.clientY);
+      layer.style.pointerEvents='';
+      const target=element && (element.closest('p,h1,h2,h3,li,pre,figure,img,td') || element);
+      const rect=target && target.getBoundingClientRect();
+      box.style.borderStyle='solid';
+      box.style.display=rect?'block':'none';
+      if(rect) Object.assign(box.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+      return;
+    }
+    end = {x:Math.max(0,Math.min(innerWidth,event.clientX)),y:Math.max(0,Math.min(innerHeight,event.clientY))};
+    box.style.borderStyle='dashed';
+    box.style.display='block'; box.style.left=Math.min(start.x,end.x)+'px'; box.style.top=Math.min(start.y,end.y)+'px'; box.style.width=Math.abs(start.x-end.x)+'px'; box.style.height=Math.abs(start.y-end.y)+'px';
+  });
+  layer.addEventListener('pointerleave', () => { if(!start) box.style.display='none'; });
+  layer.addEventListener('contextmenu', event => event.preventDefault());
+  window.addEventListener('keydown', event => {
+    if(!active || event.key!=='Escape' || event.isComposing) return;
+    event.preventDefault();event.stopPropagation();
+    if(start) {start=end=null;box.style.display='none';}
+    else {active=false;layer.style.display='none';post({type:'manus:annotation:exit'});}
+  });
+  layer.addEventListener('pointercancel', () => {start=end=null;box.style.display='none';});
+  layer.addEventListener('pointerup', async event => {
+    if(!start || busy) return;
+    const first=start, last=end || start;
+    start=end=null; busy=true; box.style.display='none';
+    let x=Math.min(first.x,last.x), y=Math.min(first.y,last.y), w=Math.abs(first.x-last.x), h=Math.abs(first.y-last.y);
+    layer.style.display='none';
+    if(w<5 && h<5) {
+      const element=document.elementFromPoint(first.x,first.y);
+      const target=element && (element.closest('p,h1,h2,h3,li,pre,figure,img,td') || element);
+      const rect=target && target.getBoundingClientRect();
+      if(rect) {x=Math.max(0,rect.left);y=Math.max(0,rect.top);w=Math.min(innerWidth,rect.right)-x;h=Math.min(innerHeight,rect.bottom)-y;}
+    }
+    const scrollTop=scrollY, scrollLeft=scrollX;
+    try {
+      if(w<=0 || h<=0 || !window.htmlToImage) throw new Error('capture unavailable');
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), chunks=[];
+      let length=0;
+      while(walker.nextNode() && length<8000) {
+        const node=walker.currentNode;
+        if(!node.textContent.trim() || node.parentElement.closest('script,style,[data-annotation-ui]')) continue;
+        const range=document.createRange(); range.selectNodeContents(node);
+        if(Array.from(range.getClientRects()).some(r=>r.right>x && r.left<x+w && r.bottom>y && r.top<y+h)) {chunks.push(node.textContent);length+=node.textContent.length;}
+      }
+      const canvas=await window.htmlToImage.toCanvas(document.body,{width:innerWidth,height:innerHeight,pixelRatio:1,skipFonts:true,filter:node=>!node.hasAttribute || !node.hasAttribute('data-annotation-ui'),style:{transform:'translate('+(-scrollLeft)+'px,'+(-scrollTop)+'px)',transformOrigin:'top left',width:document.documentElement.scrollWidth+'px',height:document.documentElement.scrollHeight+'px',maxHeight:'none',overflow:'visible'}});
+      const cropped=document.createElement('canvas'), scale=Math.min(1,1600/Math.max(w,h));
+      cropped.width=Math.max(1,Math.round(w*scale));cropped.height=Math.max(1,Math.round(h*scale));
+      cropped.getContext('2d').drawImage(canvas,x,y,w,h,0,0,cropped.width,cropped.height);
+      Object.assign(box.style,{display:'block',borderStyle:'dashed',left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+      post({type:'manus:annotation:selection',text:chunks.join(' ').slice(0,8000),screenshot:cropped.toDataURL('image/png'),rect:{x:x/innerWidth,y:y/innerHeight,w:w/innerWidth,h:h/innerHeight},scrollTop,scrollLeft});
+    } catch {post({type:'manus:annotation:error'});}
+    finally {busy=false;layer.style.display=active?'block':'none';}
+  });
+  post({type:'manus:annotation:ready'});
+})();</script><div data-annotation-ui="" style="position: fixed; inset: 0px; z-index: 2147483646; display: none; cursor: crosshair; touch-action: none;"><div style="position: absolute; pointer-events: none; border: 1px solid transparent; box-sizing: border-box;"></div></div></body></html>
