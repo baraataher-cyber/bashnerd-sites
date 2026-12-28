@@ -2,1476 +2,1283 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#141812">
-<title>دافور — خلي صحابك يذاكروا معاك</title>
-
-<style>
-:root {
-  color-scheme: dark;
-
-  /* DAFOUR actual design tokens */
-  --bg: #141812;
-  --surface: #1D2219;
-  --inset: #232920;
-  --line: #333B2F;
-  --ink: #EDEADE;
-  --ink-2: #C3C7B8;
-  --accent: #8FC0A0;
-  --on-accent: #141812;
-  --warn: #D9A96B;
-
-  /* Site typography */
-  --font: Alexandria, "DM Sans", sans-serif;
-
-  /* Site radii */
-  --card-radius: 12px;
-  --button-radius: 8px;
-  --pill-radius: 999px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--bg);
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  font-family: var(--font);
-  color: var(--ink);
-}
-
-button {
-  font-family: inherit;
-}
-
-/* =================================
-   MODAL OVERLAY
-================================= */
-
-.invite-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 24px;
-
-  background: rgba(5, 8, 5, .76);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  opacity: 0;
-  visibility: hidden;
-
-  transition:
-    opacity .24s ease,
-    visibility .24s ease;
-}
-
-.invite-overlay.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
-/* =================================
-   DIALOG
-================================= */
-
-.invite-dialog {
-  position: relative;
-  isolation: isolate;
-
-  width: 100%;
-  max-width: 456px;
-  max-height: 90dvh;
-
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  padding: 24px;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(143, 192, 160, .10),
-      transparent 48%
-    ),
-    var(--surface);
-
-  border: 1px solid var(--line);
-  border-radius: 24px;
-
-  box-shadow:
-    0 32px 100px rgba(0,0,0,.55),
-    0 0 0 1px rgba(143,192,160,.035);
-
-  transform: translateY(18px) scale(.97);
-
-  transition: transform .28s cubic-bezier(.2,.8,.2,1);
-}
-
-.is-open .invite-dialog {
-  transform: translateY(0) scale(1);
-}
-
-.invite-dialog:focus {
-  outline: none;
-}
-
-/* =================================
-   HEADER
-================================= */
-
-.invite-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-mark {
-  position: relative;
-
-  width: 40px;
-  height: 40px;
-
-  display: grid;
-  place-items: center;
-
-  color: var(--accent);
-  background: var(--inset);
-
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-}
-
-.brand-name {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .8px;
-}
-
-.brand-subtitle {
-  color: var(--ink-2);
-  font-size: 11px;
-  margin-top: 3px;
-}
-
-.close-button {
-  width: 40px;
-  height: 40px;
-
-  display: grid;
-  place-items: center;
-
-  border: 1px solid transparent;
-  border-radius: var(--pill-radius);
-
-  color: var(--ink-2);
-  background: transparent;
-
-  cursor: pointer;
-  transition: .18s ease;
-}
-
-.close-button:hover {
-  background: var(--inset);
-  border-color: var(--line);
-  color: var(--ink);
-}
-
-/* =================================
-   CREATIVE HERO
-================================= */
-
-.hero-art {
-  position: relative;
-
-  height: 154px;
-  margin-bottom: 20px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  overflow: hidden;
-
-  border: 1px solid var(--line);
-  border-radius: 16px;
-
-  background:
-    radial-gradient(
-      circle at 50% 55%,
-      rgba(143,192,160,.15),
-      transparent 58%
-    ),
-    var(--inset);
-}
-
-/* Decorative orbital rings */
-
-.orbit {
-  position: absolute;
-  width: 210px;
-  height: 110px;
-
-  border: 1px solid rgba(143,192,160,.16);
-  border-radius: 50%;
-
-  transform: rotate(-22deg);
-}
-
-.orbit.two {
-  width: 260px;
-  height: 145px;
-  transform: rotate(22deg);
-  border-color: rgba(143,192,160,.09);
-}
-
-.orbit-dot {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--warn);
-  top: 29px;
-  right: calc(50% - 112px);
-  box-shadow: 0 0 14px rgba(217,169,107,.4);
-}
-
-/* Layered books */
-
-.book-stack {
-  position: relative;
-  width: 100px;
-  height: 96px;
-  z-index: 2;
-}
-
-.book {
-  position: absolute;
-  width: 72px;
-  height: 53px;
-
-  border-radius: 5px 9px 9px 5px;
-  border: 1px solid rgba(237,234,222,.15);
-
-  box-shadow: 0 9px 15px rgba(0,0,0,.24);
-}
-
-.book::after {
-  content: "";
-  position: absolute;
-  inset: 5px 7px 5px auto;
-  width: 2px;
-  background: rgba(20,24,18,.25);
-}
-
-.book.back {
-  background: #657F69;
-  top: 15px;
-  left: 19px;
-  transform: rotate(12deg);
-}
-
-.book.middle {
-  background: #D9A96B;
-  top: 27px;
-  left: 11px;
-  transform: rotate(-9deg);
-}
-
-.book.front {
-  background: var(--accent);
-  top: 35px;
-  left: 17px;
-  transform: rotate(2deg);
-}
-
-.book-front-lines {
-  position: absolute;
-  top: 49px;
-  left: 29px;
-  z-index: 4;
-  width: 27px;
-  display: grid;
-  gap: 5px;
-}
-
-.book-front-lines span {
-  height: 2px;
-  background: rgba(20,24,18,.4);
-  border-radius: 99px;
-}
-
-.book-front-lines span:last-child {
-  width: 65%;
-}
-
-/* Floating plus */
-
-.art-plus {
-  position: absolute;
-  top: 23px;
-  left: calc(50% + 58px);
-
-  width: 27px;
-  height: 27px;
-
-  display: grid;
-  place-items: center;
-
-  background: var(--surface);
-  color: var(--accent);
-
-  border: 1px solid var(--line);
-  border-radius: 50%;
-
-  font-size: 17px;
-  font-weight: 500;
-}
-
-/* Small floating label */
-
-.art-label {
-  position: absolute;
-  bottom: 14px;
-  right: 16px;
-
-  display: flex;
-  align-items: center;
-  gap: 6px;
-
-  color: var(--ink-2);
-  font-size: 10px;
-}
-
-.art-label-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-}
-
-/* =================================
-   HERO COPY
-================================= */
-
-.invite-content {
-  text-align: center;
-}
-
-.invite-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-
-  padding: 6px 12px;
-  margin-bottom: 14px;
-
-  border: 1px solid rgba(143,192,160,.25);
-  border-radius: var(--pill-radius);
-
-  color: var(--accent);
-  background: rgba(143,192,160,.07);
-
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .2px;
-}
-
-.invite-eyebrow svg {
-  width: 13px;
-  height: 13px;
-}
-
-.invite-title {
-  margin: 0 0 8px;
-
-  color: var(--ink);
-
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 1.65;
-  letter-spacing: -.5px;
-}
-
-.invite-subtitle {
-  margin: 0 0 12px;
-
-  color: var(--accent);
-
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.8;
-}
-
-.invite-description {
-  max-width: 360px;
-  margin: 0 auto;
-
-  color: var(--ink-2);
-
-  font-size: 12px;
-  line-height: 2.1;
-}
-
-/* =================================
-   INSET NOTE
-================================= */
-
-.invite-note {
-  position: relative;
-  margin-top: 24px;
-
-  padding: 16px;
-
-  text-align: start;
-
-  background: var(--inset);
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius);
-
-  overflow: hidden;
-}
-
-.invite-note::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  inset-inline-start: 0;
-
-  width: 3px;
-  background: var(--accent);
-}
-
-.note-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  margin-bottom: 7px;
-
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.note-heading svg {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.note-description {
-  color: var(--ink-2);
-  font-size: 11px;
-  line-height: 1.9;
-}
-
-/* =================================
-   ACTIONS
-================================= */
-
-.invite-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.invite-button {
-  min-height: 48px;
-  width: 100%;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-
-  padding: 12px 16px;
-
-  border: 1px solid var(--line);
-  border-radius: var(--button-radius);
-
-  font-size: 13px;
-  font-weight: 750;
-
-  cursor: pointer;
-
-  transition:
-    background .18s ease,
-    border-color .18s ease,
-    transform .18s ease,
-    box-shadow .18s ease;
-}
-
-.invite-button:active {
-  transform: scale(.985);
-}
-
-.invite-button svg {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-}
-
-/* WhatsApp */
-
-.invite-whatsapp {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
-
-  box-shadow: 0 5px 18px rgba(143,192,160,.12);
-}
-
-.invite-whatsapp:hover {
-  background: #A3CFB1;
-  border-color: #A3CFB1;
-  box-shadow: 0 7px 24px rgba(143,192,160,.2);
-}
-
-/* Secondary buttons */
-
-.invite-secondary {
-  background: transparent;
-  color: var(--ink);
-}
-
-.invite-secondary:hover {
-  background: var(--inset);
-  border-color: #59624F;
-}
-
-/* Copy / native share row */
-
-.secondary-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-/* =================================
-   FOOTER
-================================= */
-
-.invite-feedback {
-  min-height: 20px;
-  margin-top: 8px;
-
-  text-align: center;
-  color: var(--accent);
-
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.invite-later {
-  display: block;
-
-  margin: 12px auto 0;
-  padding: 8px 16px;
-
-  border: 0;
-  border-radius: var(--pill-radius);
-
-  background: transparent;
-  color: var(--ink-2);
-
-  font-size: 11px;
-  font-weight: 600;
-
-  cursor: pointer;
-}
-
-.invite-later:hover {
-  color: var(--ink);
-  background: rgba(255,255,255,.035);
-}
-
-/* =================================
-   FOCUS
-================================= */
-
-.invite-button:focus-visible,
-.close-button:focus-visible,
-.invite-later:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* =================================
-   MOBILE
-================================= */
-
-@media (max-width: 480px) {
-  .invite-overlay {
-    padding: 16px;
-  }
-
-  .invite-dialog {
-    max-width: 100%;
-    padding: 20px;
-    border-radius: 20px;
-  }
-
-  .invite-header {
-    margin-bottom: 20px;
-  }
-
-  .hero-art {
-    height: 136px;
-    margin-bottom: 20px;
-  }
-
-  .invite-title {
-    font-size: 21px;
-  }
-
-  .invite-description {
-    font-size: 11px;
-  }
-
-  .invite-note {
-    margin-top: 20px;
-    padding: 14px;
-  }
-
-  .invite-actions {
-    margin-top: 20px;
-  }
-}
-
-@media (max-width: 350px) {
-  .invite-overlay {
-    padding: 8px;
-  }
-
-  .invite-dialog {
-    padding: 16px;
-  }
-
-  .invite-title {
-    font-size: 19px;
-  }
-}
-
-/* =================================
-   REDUCED MOTION
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#141812" />
+  <title>دافور — شارك الموقع</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #141812;
+      --surface: #1D2219;
+      --inset: #232920;
+      --line: #333B2F;
+      --ink: #EDEADE;
+      --ink-2: #C3C7B8;
+      --accent: #8FC0A0;
+      --on-accent: #141812;
+      --gold: #C8A878;
+
+      --radius-dialog: 24px;
+      --radius-card: 12px;
+      --radius-button: 8px;
+      --radius-pill: 999px;
+
+      --font: Alexandria, Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--page);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      color: inherit;
+      font: inherit;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      color: var(--on-accent);
+      background: var(--accent);
+    }
+
+    /* Demo page behind the dialog */
+    .demo-page {
+      width: min(100% - 40px, 900px);
+      margin: 0 auto;
+      padding: 40px 0;
+      opacity: .42;
+      pointer-events: none;
+    }
+
+    .demo-site-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .demo-site-header svg {
+      width: 48px;
+      height: 48px;
+      color: var(--accent);
+    }
+
+    .demo-site-header strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    .demo-site-header small {
+      color: var(--ink-2);
+    }
+
+    .demo-content {
+      margin-top: 40px;
+      color: var(--ink-2);
+      line-height: 2;
+    }
+
+    /* Overlay */
+    .invite-overlay {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgb(7 9 6 / 76%);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 180ms ease,
+        visibility 180ms ease;
+    }
+
+    .invite-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Dialog */
+    .invite-dialog {
+      position: relative;
+      width: min(100%, 620px);
+      max-height: min(90svh, 720px);
+      overflow-y: auto;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-dialog);
+      background: var(--surface);
+      box-shadow: 0 24px 80px rgb(0 0 0 / 38%);
+      opacity: 0;
+      transform: translateY(10px) scale(.99);
+      transition:
+        transform 220ms cubic-bezier(.2, .8, .2, 1),
+        opacity 180ms ease;
+    }
+
+    .invite-overlay.is-open .invite-dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Header and original brand mark */
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      color: var(--accent);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: block;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .brand-description {
+      display: block;
+      margin-top: 1px;
+      color: var(--ink-2);
+      font-size: 11px;
+      line-height: 1.7;
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .quiet-control {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 11px;
+      cursor: pointer;
+      transition:
+        background 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+    }
+
+    .quiet-control:hover {
+      background: var(--inset);
+      border-color: var(--ink-2);
+      color: var(--ink);
+    }
+
+    .close-button {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    .close-button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Copy and the Dafour character */
+    .dialog-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 205px;
+      align-items: center;
+      gap: 32px;
+      padding-top: 30px;
+    }
+
+    .message {
+      min-width: 0;
+      text-align: right;
+    }
+
+    .message-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .message h1 {
+      max-width: 340px;
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(25px, 4vw, 32px);
+      font-weight: 800;
+      line-height: 1.55;
+      letter-spacing: -.035em;
+    }
+
+    .message p {
+      max-width: 350px;
+      margin: 12px 0 0;
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    /*
+      Dafour character:
+      - Same D silhouette as the original brand mark.
+      - Existing tile geometry supplies the eyes.
+      - Gold tile and gold tab remain the mouth.
+      - Hover/focus changes the expression, not the character.
+    */
+    .dafour-face {
+      display: block;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      margin-top: 3px;
+      color: var(--accent);
+      overflow: visible;
+    }
+
+    .dafour-face .expression-wink {
+      opacity: 0;
+      transform: translateY(2px);
+      transition:
+        opacity 160ms ease,
+        transform 160ms ease;
+    }
+
+    .dafour-face .expression-friendly {
+      opacity: 1;
+      transition: opacity 160ms ease;
+    }
+
+    .message-heading:hover .expression-friendly,
+    .message-heading:focus-within .expression-friendly {
+      opacity: 0;
+    }
+
+    .message-heading:hover .expression-wink,
+    .message-heading:focus-within .expression-wink {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Share actions */
+    .share-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .whatsapp-button {
+      display: flex;
+      width: 100%;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-button);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        background 150ms ease,
+        transform 150ms ease;
+    }
+
+    .whatsapp-button:hover {
+      background: #A1CEAF;
+    }
+
+    .whatsapp-button:active {
+      transform: scale(.98);
+    }
+
+    .whatsapp-button svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+    }
+
+    .secondary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .secondary-button {
+      display: flex;
+      width: 100%;
+      min-height: 42px;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-button);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      text-align: right;
+      cursor: pointer;
+      transition:
+        color 150ms ease,
+        background 150ms ease;
+    }
+
+    .secondary-button:hover {
+      background: var(--inset);
+      color: var(--ink);
+    }
+
+    .secondary-button svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      color: var(--accent);
+    }
+
+    .dialog-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-note {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .toast {
+      position: absolute;
+      right: 50%;
+      bottom: 18px;
+      z-index: 2;
+      width: max-content;
+      max-width: calc(100% - 36px);
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--inset);
+      color: var(--ink);
+      font-size: 12px;
+      text-align: center;
+      opacity: 0;
+      transform: translate(50%, 6px);
+      pointer-events: none;
+      transition:
+        opacity 150ms ease,
+        transform 150ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(50%, 0);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* English layout */
+    .invite-dialog[dir="ltr"] .message {
+      text-align: left;
+    }
+
+    .invite-dialog[dir="ltr"] .message h1,
+    .invite-dialog[dir="ltr"] .message p {
+      direction: ltr;
+    }
+
+    .invite-dialog[dir="ltr"] .secondary-button {
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .invite-dialog[dir="ltr"] .brand {
+      direction: ltr;
+    }
+
+    /* Responsive */
+    @media (max-width: 560px) {
+      .invite-overlay {
+        align-items: end;
+        padding: 10px;
+      }
+
+      .invite-dialog {
+        width: 100%;
+        max-height: 92svh;
+        padding: 22px 20px 20px;
+        border-radius: 20px;
+      }
+
+      .dialog-header {
+        padding-bottom: 18px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-description {
+        font-size: 10px;
+      }
+
+      .header-controls {
+        gap: 6px;
+      }
+
+      .quiet-control {
+        min-height: 34px;
+        padding: 0 9px;
+      }
+
+      .close-button {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+      }
+
+      .dialog-main {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-top: 24px;
+      }
+
+      .message-heading {
+        gap: 10px;
+      }
+
+      .dafour-face {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        margin-top: 2px;
+      }
+
+      .message h1 {
+        max-width: 100%;
+        font-size: 26px;
+        line-height: 1.55;
+      }
+
+      .message p {
+        max-width: 100%;
+        margin-top: 9px;
+        font-size: 13px;
+        line-height: 1.95;
+      }
+
+      .share-actions {
+        gap: 8px;
+      }
+
+      .whatsapp-button {
+        min-height: 52px;
+      }
+
+      .secondary-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .secondary-button {
+        min-height: 42px;
+        justify-content: center;
+        gap: 7px;
+        padding: 8px 5px;
+        border: 1px solid var(--line);
+        font-size: 11px;
+      }
+
+      .dialog-footer {
+        margin-top: 20px;
+        padding-top: 13px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .invite-dialog {
+        padding-inline: 16px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-description {
+        font-size: 9px;
+      }
+
+      .quiet-control {
+        font-size: 10px;
+      }
+
+      .secondary-button {
+        font-size: 10px;
+      }
+
+      .dafour-face {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
-<div
-  class="invite-overlay"
-  id="inviteOverlay"
-  aria-hidden="true"
->
-  <section
-    class="invite-dialog"
-    id="inviteDialog"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="inviteTitle"
-    aria-describedby="inviteDescription"
-    tabindex="-1"
-    dir="rtl"
-  >
-
-    <!-- HEADER -->
-
-    <header class="invite-header">
-
-      <div class="brand">
-
-        <div class="brand-mark">
-          <svg width="22" height="22"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.7"
-               stroke-linecap="round"
-               stroke-linejoin="round">
-            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H19v16H5.5A2.5 2.5 0 0 0 3 21.5z"/>
-            <path d="M3 5.5v16"/>
-            <path d="M7 7h8M7 11h8"/>
-          </svg>
-        </div>
-
-        <div>
-          <div class="brand-name">DAFOUR</div>
-          <div class="brand-subtitle">دافور</div>
-        </div>
-
+  <!-- Demo background only. Remove this section when integrating. -->
+  <main class="demo-page" aria-hidden="true">
+    <header class="demo-site-header">
+      <svg viewBox="0 0 64 64">
+        <path fill="currentColor" d="M15 5h13a27 27 0 0 1 0 54H15A7 7 0 0 1 8 52V12a7 7 0 0 1 7-7z"></path>
+        <path fill="#1D2219" d="M18 12h10a20 20 0 0 1 0 40H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"></path>
+        <g fill="currentColor">
+          <rect x="17.5" y="18" width="6" height="6" rx="1.3"></rect>
+          <rect x="25.5" y="18" width="6" height="6" rx="1.3"></rect>
+          <rect x="33.5" y="18" width="6" height="6" rx="1.3"></rect>
+          <rect x="17.5" y="26" width="6" height="6" rx="1.3"></rect>
+          <rect x="25.5" y="26" width="6" height="6" rx="1.3"></rect>
+          <rect x="17.5" y="34" width="6" height="6" rx="1.3"></rect>
+          <rect x="25.5" y="34" width="6" height="6" rx="1.3"></rect>
+          <rect x="33.5" y="34" width="6" height="6" rx="1.3"></rect>
+        </g>
+        <rect x="33.5" y="26" width="6" height="6" rx="1.3" fill="#C8A878"></rect>
+        <path fill="#C8A878" d="M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"></path>
+        <path fill="#C8A878" d="M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"></path>
+      </svg>
+      <div>
+        <strong>دافور</strong>
+        <small>مركز الدراسة · مفتوح للكل</small>
       </div>
-
-      <button
-        class="close-button"
-        id="inviteClose"
-        type="button"
-        aria-label="إغلاق"
-      >
-        <svg width="19" height="19"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round">
-          <path d="m18 6-12 12M6 6l12 12"/>
-        </svg>
-      </button>
-
     </header>
-
-    <!-- CREATIVE ILLUSTRATION -->
-
-    <div class="hero-art" aria-hidden="true">
-
-      <div class="orbit"></div>
-      <div class="orbit two"></div>
-      <div class="orbit-dot"></div>
-
-      <div class="book-stack">
-        <div class="book back"></div>
-        <div class="book middle"></div>
-        <div class="book front"></div>
-
-        <div class="book-front-lines">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-
-      <div class="art-plus">+</div>
-
-      <div class="art-label">
-        <span class="art-label-dot"></span>
-        <span id="artLabel">مكتبتكم سوا</span>
-      </div>
-
+    <div class="demo-content">
+      <h2>المواد الدراسية</h2>
+      <p>المحاضرات وملفات المذاكرة في مكان واحد.</p>
     </div>
+  </main>
 
-    <!-- COPY -->
-
-    <main class="invite-content">
-
-      <div class="invite-eyebrow">
-
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2"
-             stroke-linecap="round"
-             stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 8v4l3 2"/>
-        </svg>
-
-        <span id="eyebrowText">خلي المعلومة توصل للكل</span>
-
-      </div>
-
-      <h2 class="invite-title" id="inviteTitle">
-        خلي صحابك يذاكروا معاك 👀
-      </h2>
-
-      <p class="invite-subtitle" id="inviteSubtitle">
-        ابعت دافور لزمايلك في الدفعة.
-      </p>
-
-      <p
-        class="invite-description"
-        id="inviteDescription"
-      >
-        الملفات والمحاضرات موجودة، وكل واحد يقدر يفتح
-        اللي محتاجه. ولو سجّل دخوله، يقدر يحفظ تقدّمه
-        ويرجع يكمل من مكان ما وقف.
-      </p>
-
-    </main>
-
-    <!-- INFORMATION PANEL -->
-
-    <div class="invite-note">
-
-      <div class="note-heading">
-
-        <svg width="17" height="17"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round">
-          <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-
-        <span id="noteTitle">
-          دافور — مكتبتكم في مكان واحد.
-        </span>
-
-      </div>
-
-      <div class="note-description" id="noteText">
-        من غير اشتراك، ومن غير ما صاحبك يحتاج حساب
-        عشان يفتح الملفات.
-      </div>
-
-    </div>
-
-    <!-- SHARE ACTIONS -->
-
-    <div class="invite-actions">
-
-      <button
-        class="invite-button invite-whatsapp"
-        id="whatsappButton"
-        type="button"
-      >
-        <svg viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="1.8"
-             stroke-linecap="round"
-             stroke-linejoin="round">
-          <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>
-          <path d="M8.5 9a6 6 0 0 0 6.5 6.5l1-1.5-2-1-1 1a5 5 0 0 1-2.5-2.5l1-1-1-2z"/>
-        </svg>
-
-        <span id="whatsappText">ابعت على واتساب</span>
-      </button>
-
-      <div class="secondary-actions">
-
-        <button
-          class="invite-button invite-secondary"
-          id="copyButton"
-          type="button"
-        >
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.8"
-               stroke-linecap="round"
-               stroke-linejoin="round">
-            <rect x="8" y="8" width="13" height="13" rx="2"/>
-            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
-          </svg>
-
-          <span id="copyText">نسخ اللينك</span>
-        </button>
-
-        <button
-          class="invite-button invite-secondary"
-          id="nativeShareButton"
-          type="button"
-        >
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.8"
-               stroke-linecap="round"
-               stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"/>
-            <circle cx="6" cy="12" r="3"/>
-            <circle cx="18" cy="19" r="3"/>
-            <path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4"/>
-          </svg>
-
-          <span id="shareText">مشاركة</span>
-        </button>
-
-      </div>
-
-    </div>
-
-    <!-- FEEDBACK -->
-
-    <div
-      class="invite-feedback"
-      id="inviteFeedback"
-      role="status"
-      aria-live="polite"
-    ></div>
-
-    <button
-      class="invite-later"
-      id="inviteLater"
-      type="button"
+  <div
+    class="invite-overlay is-open"
+    id="inviteOverlay"
+    aria-hidden="false"
+  >
+    <section
+      class="invite-dialog"
+      id="inviteDialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inviteTitle"
+      aria-describedby="inviteDescription"
+      dir="rtl"
+      lang="ar"
+      tabindex="-1"
     >
-      مش دلوقتي
-    </button>
-
-  </section>
-</div>
-
-<script>
-(() => {
-  "use strict";
-
-  /* =================================
-     CONFIG
-  ================================= */
-
-  const CONFIG = {
-    // Screenshot mode.
-    DEMO_OPEN: true,
-
-    INVITE_URL:
-      "https://baraataher-cyber.github.io/study-hub/",
-
-    STORAGE_KEY: "dafour_invite_last_shown",
-
-    COOLDOWN_DAYS: 14
-  };
-
-  /* =================================
-     ELEMENTS
-  ================================= */
-
-  const $ = (id) => document.getElementById(id);
-
-  const overlay = $("inviteOverlay");
-  const dialog = $("inviteDialog");
-
-  const closeButton = $("inviteClose");
-  const laterButton = $("inviteLater");
-
-  const whatsappButton = $("whatsappButton");
-  const copyButton = $("copyButton");
-  const nativeShareButton = $("nativeShareButton");
-
-  const feedback = $("inviteFeedback");
-  const copyText = $("copyText");
-
-  let isOpen = false;
-  let previousFocus = null;
-
-  let currentLanguage = "ar";
-  let shareCooldownTimer = null;
-
-  /* =================================
-     TRANSLATIONS
-  ================================= */
-
-  const translations = {
-    ar: {
-      dir: "rtl",
-
-      eyebrow: "خلي المعلومة توصل للكل",
-      artLabel: "مكتبتكم سوا",
-
-      title: "خلي صحابك يذاكروا معاك 👀",
-
-      subtitle: "ابعت دافور لزمايلك في الدفعة.",
-
-      description:
-        "الملفات والمحاضرات موجودة، وكل واحد يقدر " +
-        "يفتح اللي محتاجه. ولو سجّل دخوله، يقدر يحفظ " +
-        "تقدّمه ويرجع يكمل من مكان ما وقف.",
-
-      noteTitle: "دافور — مكتبتكم في مكان واحد.",
-
-      noteText:
-        "من غير اشتراك، ومن غير ما صاحبك يحتاج حساب " +
-        "عشان يفتح الملفات.",
-
-      whatsapp: "ابعت على واتساب",
-      copy: "نسخ اللينك",
-      copied: "اتنسخ اللينك ✓",
-      share: "مشاركة",
-
-      later: "مش دلوقتي",
-      close: "إغلاق",
-
-      copyError: "مش قادرين ننسخ اللينك. جرّب تاني.",
-      shareError: "المشاركة مش متاحة دلوقتي.",
-
-      whatsappMessage:
-        "إزيك! 👋\n\n" +
-        "لقيت دافور، عليه ملفات ومحاضرات موادنا " +
-        "كلها في مكان واحد.\n\n" +
-        "تقدر تفتح الملفات من غير ما تعمل حساب، " +
-        "ولو سجلت دخول هتقدر تحفظ تقدّمك.\n\n" +
-        "جرّبه من هنا:\n"
-    },
-
-    en: {
-      dir: "ltr",
-
-      eyebrow: "Good resources are better shared",
-      artLabel: "Your study library",
-
-      title: "Got classmates? Bring them along 👀",
-
-      subtitle: "Share DAFOUR with your classmates.",
-
-      description:
-        "The lectures and study files are already here. " +
-        "Anyone with the link can open them. Signing in " +
-        "lets them save their progress and pick up where " +
-        "they left off.",
-
-      noteTitle: "DAFOUR — Your study library, in one place.",
-
-      noteText:
-        "No subscription. No account needed to access " +
-        "the files.",
-
-      whatsapp: "Share on WhatsApp",
-      copy: "Copy link",
-      copied: "Link copied ✓",
-      share: "Share",
-
-      later: "Maybe later",
-      close: "Close",
-
-      copyError: "Couldn't copy the link. Please try again.",
-      shareError: "Sharing isn't available right now.",
-
-      whatsappMessage:
-        "Hey! 👋\n\n" +
-        "I found DAFOUR, a study hub with our " +
-        "lecture files and materials in one place.\n\n" +
-        "You can open the files without an account. " +
-        "Signing in lets you save your progress.\n\n" +
-        "Check it out:\n"
-    }
-  };
-
-  /* =================================
-     LANGUAGE SYNC
-  ================================= */
-
-  function detectLanguage() {
-    const language =
-      document.documentElement.lang.toLowerCase();
-
-    return language.startsWith("en") ? "en" : "ar";
-  }
-
-  function updateLanguage() {
-    currentLanguage = detectLanguage();
-
-    const t = translations[currentLanguage];
-
-    dialog.dir = t.dir;
-    dialog.lang = currentLanguage;
-
-    $("eyebrowText").textContent = t.eyebrow;
-    $("artLabel").textContent = t.artLabel;
-
-    $("inviteTitle").textContent = t.title;
-    $("inviteSubtitle").textContent = t.subtitle;
-    $("inviteDescription").textContent = t.description;
-
-    $("noteTitle").textContent = t.noteTitle;
-    $("noteText").textContent = t.noteText;
-
-    $("whatsappText").textContent = t.whatsapp;
-    copyText.textContent = t.copy;
-    $("shareText").textContent = t.share;
-
-    laterButton.textContent = t.later;
-    closeButton.setAttribute("aria-label", t.close);
-
-    feedback.textContent = "";
-  }
-
-  const languageObserver = new MutationObserver(() => {
-    updateLanguage();
-  });
-
-  languageObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["lang", "dir"]
-  });
-
-  /* =================================
-     INVITE URL
-  ================================= */
-
-  function buildInviteUrl(channel) {
-    const url = new URL(CONFIG.INVITE_URL);
-
-    url.searchParams.set("utm_source", "classmate");
-    url.searchParams.set("utm_medium", channel);
-    url.searchParams.set(
-      "utm_campaign",
-      "study_hub_invite"
-    );
-
-    return url.toString();
-  }
-
-  function buildWhatsAppMessage() {
-    const t = translations[currentLanguage];
-
-    return t.whatsappMessage +
-      buildInviteUrl("whatsapp");
-  }
-
-  /* =================================
-     COOLDOWN
-  ================================= */
-
-  function canShowInvite() {
-    try {
-      const lastShown = Number(
-        localStorage.getItem(CONFIG.STORAGE_KEY)
-      );
-
-      if (!lastShown) return true;
-
-      const cooldown =
-        CONFIG.COOLDOWN_DAYS *
-        24 * 60 * 60 * 1000;
-
-      return Date.now() - lastShown >= cooldown;
-
-    } catch {
-      return true;
-    }
-  }
-
-  function recordShown() {
-    try {
-      localStorage.setItem(
-        CONFIG.STORAGE_KEY,
-        String(Date.now())
-      );
-    } catch {
-      // Storage unavailable; session still works.
-    }
-  }
-
-  /* =================================
-     OPEN / CLOSE
-  ================================= */
-
-  function openDialog({ force = false } = {}) {
-    if (isOpen) return false;
-
-    if (!force && !canShowInvite()) {
-      return false;
-    }
-
-    previousFocus = document.activeElement;
-
-    isOpen = true;
-
-    updateLanguage();
-
-    overlay.classList.add("is-open");
-    overlay.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    recordShown();
-
-    requestAnimationFrame(() => {
-      dialog.focus();
-    });
-
-    return true;
-  }
-
-  function closeDialog() {
-    if (!isOpen) return;
-
-    isOpen = false;
-
-    overlay.classList.remove("is-open");
-    overlay.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
-
-    if (previousFocus && previousFocus.focus) {
-      previousFocus.focus();
-    }
-
-    feedback.textContent = "";
-
-    if (shareCooldownTimer) {
-      clearTimeout(shareCooldownTimer);
-      shareCooldownTimer = null;
-    }
-  }
-
-  closeButton.addEventListener("click", closeDialog);
-  laterButton.addEventListener("click", closeDialog);
-
-  overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) {
-      closeDialog();
-    }
-  });
-
-  /* =================================
-     KEYBOARD ACCESSIBILITY
-  ================================= */
-
-  document.addEventListener("keydown", (event) => {
-    if (!isOpen) return;
-
-    if (event.key === "Escape") {
-      closeDialog();
-      return;
-    }
-
-    if (event.key !== "Tab") return;
-
-    const focusable = dialog.querySelectorAll(
-      'button:not([disabled]), [href], [tabindex="0"]'
-    );
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey &&
-        document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    }
-
-    if (!event.shiftKey &&
-        document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-
-  /* =================================
-     WHATSAPP
-  ================================= */
-
-  whatsappButton.addEventListener("click", () => {
-    const message = encodeURIComponent(
-      buildWhatsAppMessage()
-    );
-
-    const url = "https://wa.me/?text=" + message;
-
-    // Called directly from the user interaction.
-    window.open(
-      url,
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    closeDialog();
-  });
-
-  /* =================================
-     CLIPBOARD
-  ================================= */
-
-  async function copyToClipboard(text) {
-    if (
-      navigator.clipboard &&
-      window.isSecureContext
-    ) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-
-    const textarea = document.createElement("textarea");
-
-    textarea.value = text;
-
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-    textarea.style.pointerEvents = "none";
-
-    document.body.appendChild(textarea);
-
-    textarea.select();
-
-    const success = document.execCommand("copy");
-
-    textarea.remove();
-
-    if (!success) {
-      throw new Error("Clipboard failed");
-    }
-  }
-
-  function showCopySuccess() {
-    const t = translations[currentLanguage];
-
-    copyText.textContent = t.copied;
-    feedback.textContent = t.copied;
-
-    if (shareCooldownTimer) {
-      clearTimeout(shareCooldownTimer);
-    }
-
-    shareCooldownTimer = setTimeout(() => {
-      if (isOpen) {
-        copyText.textContent = t.copy;
-      }
-    }, 2500);
-  }
-
-  copyButton.addEventListener("click", async () => {
-    const t = translations[currentLanguage];
-
-    try {
-      await copyToClipboard(
-        buildInviteUrl("copy")
-      );
-
-      showCopySuccess();
-
-    } catch {
-      feedback.textContent = t.copyError;
-    }
-  });
-
-  /* =================================
-     NATIVE SHARE
-  ================================= */
-
-  nativeShareButton.addEventListener(
-    "click",
-    async () => {
-      const t = translations[currentLanguage];
-
-      const url = buildInviteUrl("native");
-
-      const shareData = {
-        title: "DAFOUR — دافور",
-        text:
-          currentLanguage === "ar"
-            ? "شارك دافور مع زمايلك!"
-            : "Share DAFOUR with your classmates!",
-        url
+      <header class="dialog-header">
+        <div class="brand">
+          <!-- Original Dafour brand mark -->
+          <svg
+            class="brand-mark"
+            viewBox="0 0 64 64"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path fill="currentColor" d="M15 5h13a27 27 0 0 1 0 54H15A7 7 0 0 1 8 52V12a7 7 0 0 1 7-7z"></path>
+            <path fill="var(--surface)" d="M18 12h10a20 20 0 0 1 0 40H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"></path>
+            <g fill="currentColor">
+              <rect x="17.5" y="18" width="6" height="6" rx="1.3"></rect>
+              <rect x="25.5" y="18" width="6" height="6" rx="1.3"></rect>
+              <rect x="33.5" y="18" width="6" height="6" rx="1.3"></rect>
+              <rect x="17.5" y="26" width="6" height="6" rx="1.3"></rect>
+              <rect x="25.5" y="26" width="6" height="6" rx="1.3"></rect>
+              <rect x="17.5" y="34" width="6" height="6" rx="1.3"></rect>
+              <rect x="25.5" y="34" width="6" height="6" rx="1.3"></rect>
+              <rect x="33.5" y="34" width="6" height="6" rx="1.3"></rect>
+            </g>
+            <rect x="33.5" y="26" width="6" height="6" rx="1.3" fill="#C8A878"></rect>
+            <path fill="#C8A878" d="M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"></path>
+            <path fill="#C8A878" d="M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"></path>
+          </svg>
+
+          <div class="brand-copy">
+            <span class="brand-name" data-copy="brand">دافور</span>
+            <span class="brand-description" data-copy="tagline">
+              مركز الدراسة · مفتوح للكل
+            </span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <button
+            class="quiet-control"
+            id="languageButton"
+            type="button"
+            aria-label="Switch language"
+          >
+            English
+          </button>
+
+          <button
+            class="quiet-control close-button"
+            id="closeButton"
+            type="button"
+            aria-label="إغلاق"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="m6 6 12 12M18 6 6 18"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="dialog-main">
+        <div class="message">
+          <div class="message-heading">
+            <h1 id="inviteTitle" data-copy="title">
+              ابعت دافور لزمايلك
+            </h1>
+
+            <!--
+              Dafour character, drawn from the same mark geometry.
+              Friendly expression is default.
+              Hover/focus reveals the wink expression.
+            -->
+            <svg
+              class="dafour-face"
+              viewBox="0 0 64 64"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <!-- D body -->
+              <path
+                fill="currentColor"
+                d="M15 5h13a27 27 0 0 1 0 54H15A7 7 0 0 1 8 52V12a7 7 0 0 1 7-7z"
+              />
+              <path
+                fill="var(--surface)"
+                d="M18 12h10a20 20 0 0 1 0 40H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"
+              />
+
+              <!-- Shared tile layout -->
+              <g fill="currentColor">
+                <rect x="17.5" y="18" width="6" height="6" rx="1.3" />
+                <rect x="25.5" y="18" width="6" height="6" rx="1.3" />
+                <rect x="33.5" y="18" width="6" height="6" rx="1.3" />
+                <rect x="17.5" y="26" width="6" height="6" rx="1.3" />
+                <rect x="25.5" y="26" width="6" height="6" rx="1.3" />
+                <rect x="17.5" y="34" width="6" height="6" rx="1.3" />
+                <rect x="25.5" y="34" width="6" height="6" rx="1.3" />
+                <rect x="33.5" y="34" width="6" height="6" rx="1.3" />
+              </g>
+
+              <!-- Friendly expression -->
+              <g class="expression-friendly">
+                <rect
+                  x="33.5" y="26" width="6" height="6" rx="1.3"
+                  fill="#C8A878"
+                />
+                <path
+                  fill="#C8A878"
+                  d="M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"
+                />
+                <path
+                  fill="#C8A878"
+                  d="M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"
+                />
+              </g>
+
+              <!-- Wink: same face, one eye closed -->
+              <g class="expression-wink">
+                <rect
+                  x="33.5" y="26" width="6" height="6" rx="1.3"
+                  fill="#C8A878"
+                />
+                <rect
+                  x="25.5" y="20" width="6" height="2.2" rx="1.1"
+                  fill="currentColor"
+                />
+                <path
+                  fill="#C8A878"
+                  d="M42 31h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H42a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3z"
+                />
+                <path
+                  fill="#C8A878"
+                  d="M42 29.6a2.6 2.6 0 0 1 2.6-2.6h2.4l1.8 2.6h4.6a2.4 2.4 0 0 1 2.4 2.4v.4H42z"
+                />
+              </g>
+            </svg>
+          </div>
+
+          <p id="inviteDescription" data-copy="description">
+            لو تعرف حد بيدوّر على المحاضرات وملفات المذاكرة، ابعتله دافور.
+          </p>
+        </div>
+
+        <div class="share-actions">
+          <button
+            class="whatsapp-button"
+            id="whatsappButton"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20.1 11.7a8.1 8.1 0 0 1-11.9 7.1L4 20l1.2-4A8.1 8.1 0 1 1 20.1 11.7Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3 0 .6.5.8 1.1 1.4 1.9 1.9.3.2.4.2.6 0l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.5.5-1.1-.1-2.4-.8-3.6-1.9-1.1-1-1.8-2.2-2-3.3-.1-.7.1-1.3.4-1.7Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span data-copy="whatsapp">شارك على واتساب</span>
+          </button>
+
+          <div class="secondary-actions">
+            <button
+              class="secondary-button"
+              id="copyButton"
+              type="button"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect
+                  x="8" y="8" width="12" height="12" rx="2"
+                  stroke="currentColor" stroke-width="1.6"
+                />
+                <path
+                  d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"
+                  stroke="currentColor" stroke-width="1.6"
+                />
+              </svg>
+              <span data-copy="copy">نسخ الرابط</span>
+            </button>
+
+            <button
+              class="secondary-button"
+              id="nativeButton"
+              type="button"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle
+                  cx="18" cy="5" r="2.5"
+                  stroke="currentColor" stroke-width="1.6"
+                />
+                <circle
+                  cx="6" cy="12" r="2.5"
+                  stroke="currentColor" stroke-width="1.6"
+                />
+                <circle
+                  cx="18" cy="19" r="2.5"
+                  stroke="currentColor" stroke-width="1.6"
+                />
+                <path
+                  d="m8.3 10.8 7.4-4.5M8.3 13.2l7.4 4.5"
+                  stroke="currentColor" stroke-width="1.6"
+                />
+              </svg>
+              <span data-copy="native">مشاركة من جهازك</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="dialog-footer">
+        <p class="footer-note" data-copy="footer">
+          مشاركة الرابط اختيارية — ابعته للي ممكن يستفيد.
+        </p>
+      </footer>
+
+      <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /*
+       * DEMO:
+       * true = popup opens on page load for preview.
+       *
+       * PRODUCTION:
+       * Set false and dispatch the eligibility event after
+       * a meaningful study action has completed.
+       */
+      const DEMO_OPEN = true;
+
+      const SITE_URL =
+        "https://baraataher-cy.github.io/study-hub/";
+
+      const STORAGE_KEY = "dafour-invite-last-shown";
+      const SESSION_KEY = "dafour-invite-shown-session";
+      const COOLDOWN_DAYS = 14;
+      const COOLDOWN_MS =
+        COOLDOWN_DAYS * 24 * 60 * 60 * 1000;
+
+      const overlay = document.getElementById("inviteOverlay");
+      const dialog = document.getElementById("inviteDialog");
+      const closeButton = document.getElementById("closeButton");
+      const languageButton = document.getElementById("languageButton");
+      const whatsappButton = document.getElementById("whatsappButton");
+      const copyButton = document.getElementById("copyButton");
+      const nativeButton = document.getElementById("nativeButton");
+      const toast = document.getElementById("toast");
+
+      const translations = {
+        ar: {
+          brand: "دافور",
+          tagline: "مركز الدراسة · مفتوح للكل",
+          title: "ابعت دافور لزمايلك",
+          description:
+            "لو تعرف حد بيدوّر على المحاضرات وملفات المذاكرة، ابعتله دافور.",
+          whatsapp: "شارك على واتساب",
+          copy: "نسخ الرابط",
+          native: "مشاركة من جهازك",
+          footer:
+            "مشاركة الرابط اختيارية — ابعته للي ممكن يستفيد.",
+          copied: "الرابط اتنسخ",
+          copyError: "مش قادر أنسخ الرابط. جرّب تاني.",
+          close: "إغلاق",
+          switchLanguage: "English"
+        },
+        en: {
+          brand: "Dafour",
+          tagline: "Study hub · Open to everyone",
+          title: "Pass Dafour along",
+          description:
+            "Know someone looking for lecture notes and study materials? Send them Dafour.",
+          whatsapp: "Share on WhatsApp",
+          copy: "Copy link",
+          native: "More sharing options",
+          footer:
+            "Sharing is optional. Send it to someone who may find it useful.",
+          copied: "Link copied",
+          copyError: "Couldn't copy the link. Please try again.",
+          close: "Close",
+          switchLanguage: "العربية"
+        }
       };
 
-      if (!navigator.share) {
-        try {
-          await copyToClipboard(url);
-          showCopySuccess();
-        } catch {
-          feedback.textContent = t.shareError;
-        }
+      let currentLanguage = "ar";
+      let previousFocus = null;
+      let toastTimer = null;
+      let hasOpenedThisSession = false;
 
-        return;
+      function getShareUrl(channel) {
+        const url = new URL(SITE_URL);
+
+        url.searchParams.set("utm_source", "student_share");
+        url.searchParams.set("utm_medium", channel);
+        url.searchParams.set("utm_campaign", "study_hub_invite");
+
+        return url.toString();
       }
 
-      try {
-        await navigator.share(shareData);
-        closeDialog();
+      function getShareMessage(channel) {
+        const url = getShareUrl(channel);
 
-      } catch (error) {
-        if (error.name === "AbortError") {
-          // User cancelled. Keep the popup open.
+        if (currentLanguage === "en") {
+          return (
+            "Know someone looking for lecture notes and study materials? " +
+            "Send them Dafour.\n" +
+            url
+          );
+        }
+
+        return (
+          "لو تعرف حد بيدوّر على المحاضرات وملفات المذاكرة، " +
+          "ابعتهاله دافور.\n" +
+          url
+        );
+      }
+
+      function renderLanguage() {
+        const copy = translations[currentLanguage];
+        const isArabic = currentLanguage === "ar";
+
+        dialog.dir = isArabic ? "rtl" : "ltr";
+        dialog.lang = currentLanguage;
+
+        document.querySelectorAll("[data-copy]").forEach((element) => {
+          const key = element.dataset.copy;
+
+          if (copy[key] !== undefined) {
+            element.textContent = copy[key];
+          }
+        });
+
+        languageButton.textContent = copy.switchLanguage;
+        languageButton.setAttribute(
+          "aria-label",
+          isArabic ? "Switch language" : "تغيير اللغة"
+        );
+
+        closeButton.setAttribute("aria-label", copy.close);
+      }
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("is-visible");
+        }, 2400);
+      }
+
+      function isCoolingDown() {
+        try {
+          const lastShown = Number(
+            localStorage.getItem(STORAGE_KEY)
+          );
+
+          return (
+            Number.isFinite(lastShown) &&
+            lastShown > 0 &&
+            Date.now() - lastShown < COOLDOWN_MS
+          );
+        } catch {
+          return false;
+        }
+      }
+
+      function recordProductionShow() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            String(Date.now())
+          );
+
+          sessionStorage.setItem(SESSION_KEY, "1");
+        } catch {
+          // Sharing remains available when storage is unavailable.
+        }
+      }
+
+      function alreadyShownThisSession() {
+        try {
+          return sessionStorage.getItem(SESSION_KEY) === "1";
+        } catch {
+          return hasOpenedThisSession;
+        }
+      }
+
+      function openDialog({ demo = false } = {}) {
+        if (overlay.classList.contains("is-open")) return;
+
+        if (!demo) {
+          if (isCoolingDown() || alreadyShownThisSession()) return;
+          recordProductionShow();
+        }
+
+        hasOpenedThisSession = true;
+        previousFocus = document.activeElement;
+
+        overlay.classList.add("is-open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.dataset.inviteOpen = "true";
+
+        requestAnimationFrame(() => {
+          closeButton.focus();
+        });
+      }
+
+      function closeDialog() {
+        if (!overlay.classList.contains("is-open")) return;
+
+        overlay.classList.remove("is-open");
+        overlay.setAttribute("aria-hidden", "true");
+        delete document.body.dataset.inviteOpen;
+
+        if (
+          previousFocus &&
+          typeof previousFocus.focus === "function"
+        ) {
+          previousFocus.focus();
+        }
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        let successful = false;
+
+        try {
+          successful = document.execCommand("copy");
+        } finally {
+          textarea.remove();
+        }
+
+        if (!successful) {
+          throw new Error("Clipboard copy failed");
+        }
+
+        return true;
+      }
+
+      async function handleCopy() {
+        try {
+          await copyText(getShareUrl("copy"));
+          showToast(translations[currentLanguage].copied);
+        } catch {
+          showToast(translations[currentLanguage].copyError);
+        }
+      }
+
+      function handleWhatsApp() {
+        const url = new URL("https://wa.me/");
+        url.searchParams.set(
+          "text",
+          getShareMessage("whatsapp")
+        );
+
+        window.open(
+          url.toString(),
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+        closeDialog();
+      }
+
+      async function handleNativeShare() {
+        const url = getShareUrl("native");
+
+        if (!navigator.share) {
+          await handleCopy();
           return;
         }
 
-        // Fallback only for genuine share failures.
         try {
-          await copyToClipboard(url);
-          showCopySuccess();
-        } catch {
-          feedback.textContent = t.shareError;
+          await navigator.share({
+            title: currentLanguage === "ar"
+              ? "دافور"
+              : "Dafour",
+            text: currentLanguage === "ar"
+              ? "مركز الدراسة · مفتوح للكل"
+              : "Study hub · Open to everyone",
+            url
+          });
+
+          closeDialog();
+        } catch (error) {
+          if (error && error.name === "AbortError") {
+            return;
+          }
+
+          await handleCopy();
         }
       }
-    }
-  );
 
-  /* =================================
-     PRODUCTION ELIGIBILITY CONTRACT
-  ================================= */
+      function handleLanguageToggle() {
+        currentLanguage =
+          currentLanguage === "ar" ? "en" : "ar";
 
-  /*
-    Production integration:
-
-    Dispatch this event only after a meaningful
-    study action and after authentication is verified.
-
-    Example:
-
-    window.dispatchEvent(
-      new CustomEvent("dafour:invite-eligible", {
-        detail: {
-          signedIn: true,
-          reading: false,
-          anotherDialogOpen: false,
-          criticalInteraction: false
-        }
-      })
-    );
-
-    Never dispatch this from a generic route render.
-  */
-
-  window.addEventListener(
-    "dafour:invite-eligible",
-    (event) => {
-      if (CONFIG.DEMO_OPEN) return;
-
-      const detail = event.detail || {};
-
-      if (!detail.signedIn) return;
-      if (detail.reading) return;
-      if (detail.anotherDialogOpen) return;
-      if (detail.criticalInteraction) return;
-
-      if (document.visibilityState !== "visible") {
-        return;
+        renderLanguage();
       }
 
-      openDialog();
-    }
-  );
+      function handleOverlayClick(event) {
+        if (event.target === overlay) {
+          closeDialog();
+        }
+      }
 
-  /* =================================
-     INITIALIZATION
-  ================================= */
+      function handleKeyboard(event) {
+        if (!overlay.classList.contains("is-open")) return;
 
-  updateLanguage();
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeDialog();
+          return;
+        }
 
-  // Screenshot mode: open on load.
-  // Set DEMO_OPEN to false for production.
-  if (CONFIG.DEMO_OPEN) {
-    openDialog({ force: true });
-  }
+        if (event.key !== "Tab") return;
 
-})();
-</script>
+        const focusable = Array.from(
+          dialog.querySelectorAll(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((element) => element.offsetParent !== null);
 
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (
+          event.shiftKey &&
+          document.activeElement === first
+        ) {
+          event.preventDefault();
+          last.focus();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      closeButton.addEventListener("click", closeDialog);
+      languageButton.addEventListener(
+        "click",
+        handleLanguageToggle
+      );
+      whatsappButton.addEventListener(
+        "click",
+        handleWhatsApp
+      );
+      copyButton.addEventListener("click", handleCopy);
+      nativeButton.addEventListener(
+        "click",
+        handleNativeShare
+      );
+
+      overlay.addEventListener("click", handleOverlayClick);
+      document.addEventListener("keydown", handleKeyboard);
+
+      /*
+       * Production trigger:
+       *
+       * window.dispatchEvent(new CustomEvent("dafour:invite-eligible", {
+       *   detail: {
+       *     meaningfulUse: true,
+       *     reading: false,
+       *     blockingDialog: false,
+       *     criticalInteraction: false
+       *   }
+       * }));
+       */
+      window.addEventListener(
+        "dafour:invite-eligible",
+        (event) => {
+          const detail = event.detail || {};
+
+          const eligible =
+            detail.meaningfulUse === true &&
+            detail.reading !== true &&
+            detail.blockingDialog !== true &&
+            detail.criticalInteraction !== true;
+
+          if (eligible) {
+            openDialog();
+          }
+        }
+      );
+
+      renderLanguage();
+
+      if (DEMO_OPEN) {
+        // Demo opening does not write the persistent cooldown.
+        openDialog({ demo: true });
+      }
+    })();
+  </script>
 </body>
 </html>
 
