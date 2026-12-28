@@ -1,0 +1,1477 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141812">
+<title>دافور — خلي صحابك يذاكروا معاك</title>
+
+<style>
+:root {
+  color-scheme: dark;
+
+  /* DAFOUR actual design tokens */
+  --bg: #141812;
+  --surface: #1D2219;
+  --inset: #232920;
+  --line: #333B2F;
+  --ink: #EDEADE;
+  --ink-2: #C3C7B8;
+  --accent: #8FC0A0;
+  --on-accent: #141812;
+  --warn: #D9A96B;
+
+  /* Site typography */
+  --font: Alexandria, "DM Sans", sans-serif;
+
+  /* Site radii */
+  --card-radius: 12px;
+  --button-radius: 8px;
+  --pill-radius: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =================================
+   MODAL OVERLAY
+================================= */
+
+.invite-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(5, 8, 5, .76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity .24s ease,
+    visibility .24s ease;
+}
+
+.invite-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =================================
+   DIALOG
+================================= */
+
+.invite-dialog {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 456px;
+  max-height: 90dvh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(143, 192, 160, .10),
+      transparent 48%
+    ),
+    var(--surface);
+
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  box-shadow:
+    0 32px 100px rgba(0,0,0,.55),
+    0 0 0 1px rgba(143,192,160,.035);
+
+  transform: translateY(18px) scale(.97);
+
+  transition: transform .28s cubic-bezier(.2,.8,.2,1);
+}
+
+.is-open .invite-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.invite-dialog:focus {
+  outline: none;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.invite-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  position: relative;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--accent);
+  background: var(--inset);
+
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.brand-subtitle {
+  color: var(--ink-2);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.close-button {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid transparent;
+  border-radius: var(--pill-radius);
+
+  color: var(--ink-2);
+  background: transparent;
+
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.close-button:hover {
+  background: var(--inset);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* =================================
+   CREATIVE HERO
+================================= */
+
+.hero-art {
+  position: relative;
+
+  height: 154px;
+  margin-bottom: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      circle at 50% 55%,
+      rgba(143,192,160,.15),
+      transparent 58%
+    ),
+    var(--inset);
+}
+
+/* Decorative orbital rings */
+
+.orbit {
+  position: absolute;
+  width: 210px;
+  height: 110px;
+
+  border: 1px solid rgba(143,192,160,.16);
+  border-radius: 50%;
+
+  transform: rotate(-22deg);
+}
+
+.orbit.two {
+  width: 260px;
+  height: 145px;
+  transform: rotate(22deg);
+  border-color: rgba(143,192,160,.09);
+}
+
+.orbit-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warn);
+  top: 29px;
+  right: calc(50% - 112px);
+  box-shadow: 0 0 14px rgba(217,169,107,.4);
+}
+
+/* Layered books */
+
+.book-stack {
+  position: relative;
+  width: 100px;
+  height: 96px;
+  z-index: 2;
+}
+
+.book {
+  position: absolute;
+  width: 72px;
+  height: 53px;
+
+  border-radius: 5px 9px 9px 5px;
+  border: 1px solid rgba(237,234,222,.15);
+
+  box-shadow: 0 9px 15px rgba(0,0,0,.24);
+}
+
+.book::after {
+  content: "";
+  position: absolute;
+  inset: 5px 7px 5px auto;
+  width: 2px;
+  background: rgba(20,24,18,.25);
+}
+
+.book.back {
+  background: #657F69;
+  top: 15px;
+  left: 19px;
+  transform: rotate(12deg);
+}
+
+.book.middle {
+  background: #D9A96B;
+  top: 27px;
+  left: 11px;
+  transform: rotate(-9deg);
+}
+
+.book.front {
+  background: var(--accent);
+  top: 35px;
+  left: 17px;
+  transform: rotate(2deg);
+}
+
+.book-front-lines {
+  position: absolute;
+  top: 49px;
+  left: 29px;
+  z-index: 4;
+  width: 27px;
+  display: grid;
+  gap: 5px;
+}
+
+.book-front-lines span {
+  height: 2px;
+  background: rgba(20,24,18,.4);
+  border-radius: 99px;
+}
+
+.book-front-lines span:last-child {
+  width: 65%;
+}
+
+/* Floating plus */
+
+.art-plus {
+  position: absolute;
+  top: 23px;
+  left: calc(50% + 58px);
+
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--surface);
+  color: var(--accent);
+
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* Small floating label */
+
+.art-label {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--ink-2);
+  font-size: 10px;
+}
+
+.art-label-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* =================================
+   HERO COPY
+================================= */
+
+.invite-content {
+  text-align: center;
+}
+
+.invite-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 12px;
+  margin-bottom: 14px;
+
+  border: 1px solid rgba(143,192,160,.25);
+  border-radius: var(--pill-radius);
+
+  color: var(--accent);
+  background: rgba(143,192,160,.07);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.invite-eyebrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.invite-title {
+  margin: 0 0 8px;
+
+  color: var(--ink);
+
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.65;
+  letter-spacing: -.5px;
+}
+
+.invite-subtitle {
+  margin: 0 0 12px;
+
+  color: var(--accent);
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.invite-description {
+  max-width: 360px;
+  margin: 0 auto;
+
+  color: var(--ink-2);
+
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+/* =================================
+   INSET NOTE
+================================= */
+
+.invite-note {
+  position: relative;
+  margin-top: 24px;
+
+  padding: 16px;
+
+  text-align: start;
+
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+
+  overflow: hidden;
+}
+
+.invite-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+
+  width: 3px;
+  background: var(--accent);
+}
+
+.note-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 7px;
+
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.note-heading svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.note-description {
+  color: var(--ink-2);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* =================================
+   ACTIONS
+================================= */
+
+.invite-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.invite-button {
+  min-height: 48px;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 16px;
+
+  border: 1px solid var(--line);
+  border-radius: var(--button-radius);
+
+  font-size: 13px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background .18s ease,
+    border-color .18s ease,
+    transform .18s ease,
+    box-shadow .18s ease;
+}
+
+.invite-button:active {
+  transform: scale(.985);
+}
+
+.invite-button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* WhatsApp */
+
+.invite-whatsapp {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+
+  box-shadow: 0 5px 18px rgba(143,192,160,.12);
+}
+
+.invite-whatsapp:hover {
+  background: #A3CFB1;
+  border-color: #A3CFB1;
+  box-shadow: 0 7px 24px rgba(143,192,160,.2);
+}
+
+/* Secondary buttons */
+
+.invite-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.invite-secondary:hover {
+  background: var(--inset);
+  border-color: #59624F;
+}
+
+/* Copy / native share row */
+
+.secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.invite-feedback {
+  min-height: 20px;
+  margin-top: 8px;
+
+  text-align: center;
+  color: var(--accent);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.invite-later {
+  display: block;
+
+  margin: 12px auto 0;
+  padding: 8px 16px;
+
+  border: 0;
+  border-radius: var(--pill-radius);
+
+  background: transparent;
+  color: var(--ink-2);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.invite-later:hover {
+  color: var(--ink);
+  background: rgba(255,255,255,.035);
+}
+
+/* =================================
+   FOCUS
+================================= */
+
+.invite-button:focus-visible,
+.close-button:focus-visible,
+.invite-later:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .invite-overlay {
+    padding: 16px;
+  }
+
+  .invite-dialog {
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .invite-header {
+    margin-bottom: 20px;
+  }
+
+  .hero-art {
+    height: 136px;
+    margin-bottom: 20px;
+  }
+
+  .invite-title {
+    font-size: 21px;
+  }
+
+  .invite-description {
+    font-size: 11px;
+  }
+
+  .invite-note {
+    margin-top: 20px;
+    padding: 14px;
+  }
+
+  .invite-actions {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 350px) {
+  .invite-overlay {
+    padding: 8px;
+  }
+
+  .invite-dialog {
+    padding: 16px;
+  }
+
+  .invite-title {
+    font-size: 19px;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div
+  class="invite-overlay"
+  id="inviteOverlay"
+  aria-hidden="true"
+>
+  <section
+    class="invite-dialog"
+    id="inviteDialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="inviteTitle"
+    aria-describedby="inviteDescription"
+    tabindex="-1"
+    dir="rtl"
+  >
+
+    <!-- HEADER -->
+
+    <header class="invite-header">
+
+      <div class="brand">
+
+        <div class="brand-mark">
+          <svg width="22" height="22"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H19v16H5.5A2.5 2.5 0 0 0 3 21.5z"/>
+            <path d="M3 5.5v16"/>
+            <path d="M7 7h8M7 11h8"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="brand-name">DAFOUR</div>
+          <div class="brand-subtitle">دافور</div>
+        </div>
+
+      </div>
+
+      <button
+        class="close-button"
+        id="inviteClose"
+        type="button"
+        aria-label="إغلاق"
+      >
+        <svg width="19" height="19"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round">
+          <path d="m18 6-12 12M6 6l12 12"/>
+        </svg>
+      </button>
+
+    </header>
+
+    <!-- CREATIVE ILLUSTRATION -->
+
+    <div class="hero-art" aria-hidden="true">
+
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="orbit-dot"></div>
+
+      <div class="book-stack">
+        <div class="book back"></div>
+        <div class="book middle"></div>
+        <div class="book front"></div>
+
+        <div class="book-front-lines">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="art-plus">+</div>
+
+      <div class="art-label">
+        <span class="art-label-dot"></span>
+        <span id="artLabel">مكتبتكم سوا</span>
+      </div>
+
+    </div>
+
+    <!-- COPY -->
+
+    <main class="invite-content">
+
+      <div class="invite-eyebrow">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8v4l3 2"/>
+        </svg>
+
+        <span id="eyebrowText">خلي المعلومة توصل للكل</span>
+
+      </div>
+
+      <h2 class="invite-title" id="inviteTitle">
+        خلي صحابك يذاكروا معاك 👀
+      </h2>
+
+      <p class="invite-subtitle" id="inviteSubtitle">
+        ابعت دافور لزمايلك في الدفعة.
+      </p>
+
+      <p
+        class="invite-description"
+        id="inviteDescription"
+      >
+        الملفات والمحاضرات موجودة، وكل واحد يقدر يفتح
+        اللي محتاجه. ولو سجّل دخوله، يقدر يحفظ تقدّمه
+        ويرجع يكمل من مكان ما وقف.
+      </p>
+
+    </main>
+
+    <!-- INFORMATION PANEL -->
+
+    <div class="invite-note">
+
+      <div class="note-heading">
+
+        <svg width="17" height="17"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+
+        <span id="noteTitle">
+          دافور — مكتبتكم في مكان واحد.
+        </span>
+
+      </div>
+
+      <div class="note-description" id="noteText">
+        من غير اشتراك، ومن غير ما صاحبك يحتاج حساب
+        عشان يفتح الملفات.
+      </div>
+
+    </div>
+
+    <!-- SHARE ACTIONS -->
+
+    <div class="invite-actions">
+
+      <button
+        class="invite-button invite-whatsapp"
+        id="whatsappButton"
+        type="button"
+      >
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>
+          <path d="M8.5 9a6 6 0 0 0 6.5 6.5l1-1.5-2-1-1 1a5 5 0 0 1-2.5-2.5l1-1-1-2z"/>
+        </svg>
+
+        <span id="whatsappText">ابعت على واتساب</span>
+      </button>
+
+      <div class="secondary-actions">
+
+        <button
+          class="invite-button invite-secondary"
+          id="copyButton"
+          type="button"
+        >
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+          </svg>
+
+          <span id="copyText">نسخ اللينك</span>
+        </button>
+
+        <button
+          class="invite-button invite-secondary"
+          id="nativeShareButton"
+          type="button"
+        >
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8"
+               stroke-linecap="round"
+               stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4"/>
+          </svg>
+
+          <span id="shareText">مشاركة</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- FEEDBACK -->
+
+    <div
+      class="invite-feedback"
+      id="inviteFeedback"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <button
+      class="invite-later"
+      id="inviteLater"
+      type="button"
+    >
+      مش دلوقتي
+    </button>
+
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =================================
+     CONFIG
+  ================================= */
+
+  const CONFIG = {
+    // Screenshot mode.
+    DEMO_OPEN: true,
+
+    INVITE_URL:
+      "https://baraataher-cyber.github.io/study-hub/",
+
+    STORAGE_KEY: "dafour_invite_last_shown",
+
+    COOLDOWN_DAYS: 14
+  };
+
+  /* =================================
+     ELEMENTS
+  ================================= */
+
+  const $ = (id) => document.getElementById(id);
+
+  const overlay = $("inviteOverlay");
+  const dialog = $("inviteDialog");
+
+  const closeButton = $("inviteClose");
+  const laterButton = $("inviteLater");
+
+  const whatsappButton = $("whatsappButton");
+  const copyButton = $("copyButton");
+  const nativeShareButton = $("nativeShareButton");
+
+  const feedback = $("inviteFeedback");
+  const copyText = $("copyText");
+
+  let isOpen = false;
+  let previousFocus = null;
+
+  let currentLanguage = "ar";
+  let shareCooldownTimer = null;
+
+  /* =================================
+     TRANSLATIONS
+  ================================= */
+
+  const translations = {
+    ar: {
+      dir: "rtl",
+
+      eyebrow: "خلي المعلومة توصل للكل",
+      artLabel: "مكتبتكم سوا",
+
+      title: "خلي صحابك يذاكروا معاك 👀",
+
+      subtitle: "ابعت دافور لزمايلك في الدفعة.",
+
+      description:
+        "الملفات والمحاضرات موجودة، وكل واحد يقدر " +
+        "يفتح اللي محتاجه. ولو سجّل دخوله، يقدر يحفظ " +
+        "تقدّمه ويرجع يكمل من مكان ما وقف.",
+
+      noteTitle: "دافور — مكتبتكم في مكان واحد.",
+
+      noteText:
+        "من غير اشتراك، ومن غير ما صاحبك يحتاج حساب " +
+        "عشان يفتح الملفات.",
+
+      whatsapp: "ابعت على واتساب",
+      copy: "نسخ اللينك",
+      copied: "اتنسخ اللينك ✓",
+      share: "مشاركة",
+
+      later: "مش دلوقتي",
+      close: "إغلاق",
+
+      copyError: "مش قادرين ننسخ اللينك. جرّب تاني.",
+      shareError: "المشاركة مش متاحة دلوقتي.",
+
+      whatsappMessage:
+        "إزيك! 👋\n\n" +
+        "لقيت دافور، عليه ملفات ومحاضرات موادنا " +
+        "كلها في مكان واحد.\n\n" +
+        "تقدر تفتح الملفات من غير ما تعمل حساب، " +
+        "ولو سجلت دخول هتقدر تحفظ تقدّمك.\n\n" +
+        "جرّبه من هنا:\n"
+    },
+
+    en: {
+      dir: "ltr",
+
+      eyebrow: "Good resources are better shared",
+      artLabel: "Your study library",
+
+      title: "Got classmates? Bring them along 👀",
+
+      subtitle: "Share DAFOUR with your classmates.",
+
+      description:
+        "The lectures and study files are already here. " +
+        "Anyone with the link can open them. Signing in " +
+        "lets them save their progress and pick up where " +
+        "they left off.",
+
+      noteTitle: "DAFOUR — Your study library, in one place.",
+
+      noteText:
+        "No subscription. No account needed to access " +
+        "the files.",
+
+      whatsapp: "Share on WhatsApp",
+      copy: "Copy link",
+      copied: "Link copied ✓",
+      share: "Share",
+
+      later: "Maybe later",
+      close: "Close",
+
+      copyError: "Couldn't copy the link. Please try again.",
+      shareError: "Sharing isn't available right now.",
+
+      whatsappMessage:
+        "Hey! 👋\n\n" +
+        "I found DAFOUR, a study hub with our " +
+        "lecture files and materials in one place.\n\n" +
+        "You can open the files without an account. " +
+        "Signing in lets you save your progress.\n\n" +
+        "Check it out:\n"
+    }
+  };
+
+  /* =================================
+     LANGUAGE SYNC
+  ================================= */
+
+  function detectLanguage() {
+    const language =
+      document.documentElement.lang.toLowerCase();
+
+    return language.startsWith("en") ? "en" : "ar";
+  }
+
+  function updateLanguage() {
+    currentLanguage = detectLanguage();
+
+    const t = translations[currentLanguage];
+
+    dialog.dir = t.dir;
+    dialog.lang = currentLanguage;
+
+    $("eyebrowText").textContent = t.eyebrow;
+    $("artLabel").textContent = t.artLabel;
+
+    $("inviteTitle").textContent = t.title;
+    $("inviteSubtitle").textContent = t.subtitle;
+    $("inviteDescription").textContent = t.description;
+
+    $("noteTitle").textContent = t.noteTitle;
+    $("noteText").textContent = t.noteText;
+
+    $("whatsappText").textContent = t.whatsapp;
+    copyText.textContent = t.copy;
+    $("shareText").textContent = t.share;
+
+    laterButton.textContent = t.later;
+    closeButton.setAttribute("aria-label", t.close);
+
+    feedback.textContent = "";
+  }
+
+  const languageObserver = new MutationObserver(() => {
+    updateLanguage();
+  });
+
+  languageObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang", "dir"]
+  });
+
+  /* =================================
+     INVITE URL
+  ================================= */
+
+  function buildInviteUrl(channel) {
+    const url = new URL(CONFIG.INVITE_URL);
+
+    url.searchParams.set("utm_source", "classmate");
+    url.searchParams.set("utm_medium", channel);
+    url.searchParams.set(
+      "utm_campaign",
+      "study_hub_invite"
+    );
+
+    return url.toString();
+  }
+
+  function buildWhatsAppMessage() {
+    const t = translations[currentLanguage];
+
+    return t.whatsappMessage +
+      buildInviteUrl("whatsapp");
+  }
+
+  /* =================================
+     COOLDOWN
+  ================================= */
+
+  function canShowInvite() {
+    try {
+      const lastShown = Number(
+        localStorage.getItem(CONFIG.STORAGE_KEY)
+      );
+
+      if (!lastShown) return true;
+
+      const cooldown =
+        CONFIG.COOLDOWN_DAYS *
+        24 * 60 * 60 * 1000;
+
+      return Date.now() - lastShown >= cooldown;
+
+    } catch {
+      return true;
+    }
+  }
+
+  function recordShown() {
+    try {
+      localStorage.setItem(
+        CONFIG.STORAGE_KEY,
+        String(Date.now())
+      );
+    } catch {
+      // Storage unavailable; session still works.
+    }
+  }
+
+  /* =================================
+     OPEN / CLOSE
+  ================================= */
+
+  function openDialog({ force = false } = {}) {
+    if (isOpen) return false;
+
+    if (!force && !canShowInvite()) {
+      return false;
+    }
+
+    previousFocus = document.activeElement;
+
+    isOpen = true;
+
+    updateLanguage();
+
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    recordShown();
+
+    requestAnimationFrame(() => {
+      dialog.focus();
+    });
+
+    return true;
+  }
+
+  function closeDialog() {
+    if (!isOpen) return;
+
+    isOpen = false;
+
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+    if (previousFocus && previousFocus.focus) {
+      previousFocus.focus();
+    }
+
+    feedback.textContent = "";
+
+    if (shareCooldownTimer) {
+      clearTimeout(shareCooldownTimer);
+      shareCooldownTimer = null;
+    }
+  }
+
+  closeButton.addEventListener("click", closeDialog);
+  laterButton.addEventListener("click", closeDialog);
+
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) {
+      closeDialog();
+    }
+  });
+
+  /* =================================
+     KEYBOARD ACCESSIBILITY
+  ================================= */
+
+  document.addEventListener("keydown", (event) => {
+    if (!isOpen) return;
+
+    if (event.key === "Escape") {
+      closeDialog();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusable = dialog.querySelectorAll(
+      'button:not([disabled]), [href], [tabindex="0"]'
+    );
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey &&
+        document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    }
+
+    if (!event.shiftKey &&
+        document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  /* =================================
+     WHATSAPP
+  ================================= */
+
+  whatsappButton.addEventListener("click", () => {
+    const message = encodeURIComponent(
+      buildWhatsAppMessage()
+    );
+
+    const url = "https://wa.me/?text=" + message;
+
+    // Called directly from the user interaction.
+    window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    closeDialog();
+  });
+
+  /* =================================
+     CLIPBOARD
+  ================================= */
+
+  async function copyToClipboard(text) {
+    if (
+      navigator.clipboard &&
+      window.isSecureContext
+    ) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const textarea = document.createElement("textarea");
+
+    textarea.value = text;
+
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    textarea.style.pointerEvents = "none";
+
+    document.body.appendChild(textarea);
+
+    textarea.select();
+
+    const success = document.execCommand("copy");
+
+    textarea.remove();
+
+    if (!success) {
+      throw new Error("Clipboard failed");
+    }
+  }
+
+  function showCopySuccess() {
+    const t = translations[currentLanguage];
+
+    copyText.textContent = t.copied;
+    feedback.textContent = t.copied;
+
+    if (shareCooldownTimer) {
+      clearTimeout(shareCooldownTimer);
+    }
+
+    shareCooldownTimer = setTimeout(() => {
+      if (isOpen) {
+        copyText.textContent = t.copy;
+      }
+    }, 2500);
+  }
+
+  copyButton.addEventListener("click", async () => {
+    const t = translations[currentLanguage];
+
+    try {
+      await copyToClipboard(
+        buildInviteUrl("copy")
+      );
+
+      showCopySuccess();
+
+    } catch {
+      feedback.textContent = t.copyError;
+    }
+  });
+
+  /* =================================
+     NATIVE SHARE
+  ================================= */
+
+  nativeShareButton.addEventListener(
+    "click",
+    async () => {
+      const t = translations[currentLanguage];
+
+      const url = buildInviteUrl("native");
+
+      const shareData = {
+        title: "DAFOUR — دافور",
+        text:
+          currentLanguage === "ar"
+            ? "شارك دافور مع زمايلك!"
+            : "Share DAFOUR with your classmates!",
+        url
+      };
+
+      if (!navigator.share) {
+        try {
+          await copyToClipboard(url);
+          showCopySuccess();
+        } catch {
+          feedback.textContent = t.shareError;
+        }
+
+        return;
+      }
+
+      try {
+        await navigator.share(shareData);
+        closeDialog();
+
+      } catch (error) {
+        if (error.name === "AbortError") {
+          // User cancelled. Keep the popup open.
+          return;
+        }
+
+        // Fallback only for genuine share failures.
+        try {
+          await copyToClipboard(url);
+          showCopySuccess();
+        } catch {
+          feedback.textContent = t.shareError;
+        }
+      }
+    }
+  );
+
+  /* =================================
+     PRODUCTION ELIGIBILITY CONTRACT
+  ================================= */
+
+  /*
+    Production integration:
+
+    Dispatch this event only after a meaningful
+    study action and after authentication is verified.
+
+    Example:
+
+    window.dispatchEvent(
+      new CustomEvent("dafour:invite-eligible", {
+        detail: {
+          signedIn: true,
+          reading: false,
+          anotherDialogOpen: false,
+          criticalInteraction: false
+        }
+      })
+    );
+
+    Never dispatch this from a generic route render.
+  */
+
+  window.addEventListener(
+    "dafour:invite-eligible",
+    (event) => {
+      if (CONFIG.DEMO_OPEN) return;
+
+      const detail = event.detail || {};
+
+      if (!detail.signedIn) return;
+      if (detail.reading) return;
+      if (detail.anotherDialogOpen) return;
+      if (detail.criticalInteraction) return;
+
+      if (document.visibilityState !== "visible") {
+        return;
+      }
+
+      openDialog();
+    }
+  );
+
+  /* =================================
+     INITIALIZATION
+  ================================= */
+
+  updateLanguage();
+
+  // Screenshot mode: open on load.
+  // Set DEMO_OPEN to false for production.
+  if (CONFIG.DEMO_OPEN) {
+    openDialog({ force: true });
+  }
+
+})();
+</script>
+
+</body>
+</html>
+
