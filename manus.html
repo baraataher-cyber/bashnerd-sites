@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>بش نيرد — استوديو منتجات رقمية | BashNerd Studio</title>
+<meta name="description" content="استوديو مستقل من المنيا. بنصمّم ونبني مواقع وتطبيقات ويب وأنظمة بتسهّل إدارة الشغل. — Independent digital studio from Minya, Egypt building websites, web apps and business systems.">
+<meta name="theme-color" content="#111416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111416'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%23D6F36A' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#111416; --paper:#F5F3EC; --lime:#D6F36A; --white:#FFFFFF;
+  --muted:#777D78; --border:#DFE0D8; --slate:#30383B; --sage:#A7B3A2;
+  --paper-2:#ECEAE0; --ink-2:#1B2023;
+  --card-shadow:0 4px 20px rgba(17,20,22,.045);
+  --hover-shadow:0 12px 32px rgba(17,20,22,.08);
+  --nav-shadow:0 2px 16px rgba(17,20,22,.035);
+  --ease-out:cubic-bezier(.22,.61,.21,1);
+  --font-en:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-ar:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif;
+  --radius-card:20px; --radius-panel:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html[lang="ar"]{scroll-padding-top:96px}
+body{
+  font-family:var(--font-en); background:var(--paper); color:var(--ink);
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+html[lang="ar"] body{font-family:var(--font-ar); line-height:1.75}
+::selection{background:var(--lime); color:var(--ink)}
+img,svg{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+button{font:inherit; cursor:pointer; background:none; border:none; color:inherit}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:6px}
+.dark-zone :focus-visible, dialog :focus-visible{outline-color:var(--lime)}
+
+/* ============ LAYOUT PRIMITIVES ============ */
+.container{max-width:1280px; margin-inline:auto; padding-inline:40px}
+@media(max-width:1024px){.container{padding-inline:32px}}
+@media(max-width:640px){.container{padding-inline:20px}}
+.section{padding-block:96px}
+@media(max-width:1024px){.section{padding-block:72px}}
+@media(max-width:640px){.section{padding-block:56px}}
+.section-alt{background:var(--white); border-block:1px solid var(--border)}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--slate);
+}
+html[lang="ar"] .eyebrow{letter-spacing:.02em; font-size:13px}
+.eyebrow::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 2px var(--ink); flex:none}
+.eyebrow .num{color:var(--muted); font-weight:600}
+h1,h2,h3,h4{font-weight:700; letter-spacing:-.01em; line-height:1.15}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4{line-height:1.35; letter-spacing:0}
+h1{font-size:clamp(38px,7.2vw,80px)}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:clamp(22px,3vw,32px); font-weight:650}
+.lead{font-size:clamp(17px,2vw,20px); line-height:1.65; color:var(--slate)}
+html[lang="ar"] .lead{line-height:1.9}
+.section-head{max-width:720px; margin-bottom:48px}
+.section-head h2{margin-block:16px 12px}
+.section-head p{color:var(--muted); font-size:17px; line-height:1.7}
+html[lang="ar"] .section-head p{line-height:1.95}
+@media(max-width:640px){.section-head{margin-bottom:32px}}
+
+/* reveal — motion serves hierarchy only */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .5s var(--ease-out), transform .5s var(--ease-out)}
+.reveal.is-visible{opacity:1; transform:translateY(0)}
+.reveal[data-delay="1"]{transition-delay:.08s}
+.reveal[data-delay="2"]{transition-delay:.16s}
+.reveal[data-delay="3"]{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none; transition:none}
+  *,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important}
+}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; padding:12px 28px; border-radius:999px;
+  font-size:16px; font-weight:700; line-height:1.2;
+  transition:background-color .18s ease-in-out, color .18s ease-in-out, border-color .18s ease-in-out, transform .18s ease-in-out;
+  border:1px solid transparent; text-align:center; white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn-ink{background:var(--ink); color:var(--paper)}
+.btn-ink:hover{background:var(--lime); color:var(--ink)}
+.btn-lime{background:var(--lime); color:var(--ink)}
+.btn-lime:hover{background:var(--paper); color:var(--ink)}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--ink)}
+.btn-ghost:hover{background:var(--ink); color:var(--paper)}
+.btn-ghost-light{background:transparent; color:var(--paper); border-color:rgba(245,243,236,.5)}
+.btn-ghost-light:hover{border-color:var(--lime); color:var(--lime)}
+.btn .arr{transition:transform .18s ease-in-out; flex:none}
+html[dir="rtl"] .btn .arr{transform:scaleX(-1)}
+.btn:hover .arr{transform:translateX(3px)}
+html[dir="rtl"] .btn:hover .arr{transform:scaleX(-1) translateX(3px)}
+@media(max-width:640px){.btn{width:100%} .hero-actions .btn{width:100%}}
+
+/* ============ HEADER ============ */
+.site-header{
+  position:fixed; inset-block-start:0; inset-inline:0; z-index:100;
+  transition:background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  border-bottom:1px solid transparent;
+}
+.site-header.is-scrolled{background:rgba(245,243,236,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom-color:var(--border); box-shadow:var(--nav-shadow)}
+.nav-inner{display:flex; align-items:center; gap:24px; min-height:72px}
+.logo{display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em; flex:none; min-height:44px}
+.logo-mark{width:36px; height:36px; border-radius:10px; background:var(--ink); color:var(--lime); display:grid; place-items:center; font-size:17px; font-weight:800; flex:none}
+html[lang="ar"] .logo-mark{font-size:16px}
+.logo small{display:block; font-size:10px; font-weight:700; letter-spacing:.18em; color:var(--muted); line-height:1.2}
+html[lang="ar"] .logo small{letter-spacing:.02em}
+.nav-links{display:flex; align-items:center; gap:4px; margin-inline-start:auto}
+.nav-links a{padding:10px 14px; border-radius:999px; font-size:15px; font-weight:600; color:var(--slate); min-height:44px; display:inline-flex; align-items:center; transition:color .18s, background-color .18s}
+.nav-links a:hover{color:var(--ink); background:rgba(17,20,22,.05)}
+.nav-actions{display:flex; align-items:center; gap:12px; flex:none}
+.lang-toggle{
+  display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 16px;
+  border:1px solid var(--border); border-radius:999px; background:var(--white);
+  font-size:14px; font-weight:700; transition:border-color .18s, background-color .18s;
+}
+.lang-toggle:hover{border-color:var(--ink)}
+.lang-toggle svg{flex:none}
+.nav-cta{min-height:44px; padding:10px 22px; font-size:15px}
+.burger{display:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--border); background:var(--white); place-items:center; flex:none}
+.burger svg{width:22px; height:22px}
+.drawer{
+  position:fixed; inset-block-start:0; inset-inline-end:0; z-index:120;
+  width:min(88vw,340px); height:100dvh; background:var(--ink); color:var(--paper);
+  padding:24px; transform:translateX(105%); transition:transform .32s var(--ease-out);
+  display:flex; flex-direction:column; overflow-y:auto;
+}
+html[dir="rtl"] .drawer{transform:translateX(-105%)}
+.drawer.is-open{transform:translateX(0)}
+.drawer-scrim{position:fixed; inset:0; z-index:110; background:rgba(17,20,22,.45); opacity:0; pointer-events:none; transition:opacity .25s ease}
+.drawer-scrim.is-open{opacity:1; pointer-events:auto}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:32px}
+.drawer-close{width:44px; height:44px; border-radius:12px; border:1px solid rgba(245,243,236,.3); display:grid; place-items:center; color:var(--paper)}
+.drawer nav{display:flex; flex-direction:column; gap:4px}
+.drawer nav a{font-size:24px; font-weight:700; padding:14px 8px; border-bottom:1px solid rgba(245,243,236,.12); display:flex; justify-content:space-between; align-items:center; min-height:56px}
+.drawer nav a .arr{opacity:.5}
+html[dir="rtl"] .drawer nav a .arr{transform:scaleX(-1)}
+.drawer .btn{margin-top:24px}
+.drawer-foot{margin-top:auto; padding-top:32px; color:var(--sage); font-size:14px; line-height:1.7}
+@media(max-width:900px){.nav-links,.nav-cta{display:none}.burger{display:grid}.nav-inner{gap:12px}}
+
+/* ============ HERO ============ */
+.hero{position:relative; padding-block:160px 80px; overflow:hidden; isolation:isolate}
+.hero-bg{position:absolute; inset:0; z-index:-2;
+  background-image:linear-gradient(rgba(17,20,22,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(17,20,22,.045) 1px, transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 75%);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 75%);
+}
+.hero-topo{position:absolute; inset-block-start:-40px; inset-inline-end:-120px; z-index:-1; width:min(720px,120vw); opacity:.5; animation:topoDrift 16s ease-in-out infinite alternate}
+@keyframes topoDrift{from{transform:translate(0,0)}to{transform:translate(-16px,14px)}}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
+.hero-copy{animation:heroIn .7s var(--ease-out) both}
+.hero-copy > *:nth-child(2){animation:heroIn .7s var(--ease-out) .08s both}
+.hero-copy > *:nth-child(3){animation:heroIn .7s var(--ease-out) .16s both}
+.hero-copy > *:nth-child(4){animation:heroIn .7s var(--ease-out) .24s both}
+.hero-copy > *:nth-child(5){animation:heroIn .7s var(--ease-out) .32s both}
+@keyframes heroIn{from{opacity:0; transform:translateY(20px)}to{opacity:1; transform:translateY(0)}}
+.hero h1{margin-block:20px 20px; max-width:12ch}
+html[lang="ar"] .hero h1{max-width:16ch}
+.hero h1 .hl{position:relative; white-space:nowrap}
+.hero h1 .hl svg{position:absolute; inset-inline:0; bottom:-.08em; width:100%; height:.28em; overflow:visible}
+.hero .lead{max-width:52ch}
+.hero-secondary{display:flex; align-items:flex-start; gap:8px; margin-top:20px; color:var(--muted); font-size:15px; line-height:1.7; max-width:46ch}
+html[lang="ar"] .hero-secondary{line-height:1.9}
+.hero-secondary svg{flex:none; margin-top:3px}
+.hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+.hero-proof{display:flex; flex-wrap:wrap; gap:8px; margin-top:32px}
+.proof-chip{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--slate); border:1px solid var(--border); background:rgba(255,255,255,.6); padding:7px 14px; border-radius:999px}
+.proof-chip svg{color:var(--ink)}
+
+/* hero technical panel */
+.hero-visual{animation:heroIn .7s var(--ease-out) .2s both}
+.mock-panel{background:var(--ink); border-radius:var(--radius-panel); padding:20px; color:var(--paper); box-shadow:0 24px 48px rgba(17,20,22,.18); position:relative; overflow:hidden}
+.mock-panel::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(245,243,236,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(245,243,236,.05) 1px, transparent 1px); background-size:40px 40px; pointer-events:none}
+.mock-top{display:flex; align-items:center; gap:8px; position:relative; padding-bottom:16px; border-bottom:1px solid rgba(245,243,236,.12)}
+.mock-dot{width:10px; height:10px; border-radius:50%; background:rgba(245,243,236,.25)}
+.mock-dot:first-child{background:var(--lime)}
+.mock-title{font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); margin-inline-start:8px}
+html[lang="ar"] .mock-title{letter-spacing:.02em}
+.mock-body{position:relative; display:grid; grid-template-columns:1.2fr .8fr; gap:16px; padding-top:20px}
+.mock-card{background:var(--ink-2); border:1px solid rgba(245,243,236,.1); border-radius:16px; padding:16px}
+.mock-card .bar{height:10px; border-radius:5px; background:rgba(245,243,236,.16); margin-bottom:10px}
+.mock-card .bar.lime{background:var(--lime)}
+.mock-card .bar.short{width:55%}
+.mock-card .bar.mid{width:75%}
+.mock-rows{display:flex; flex-direction:column; gap:10px}
+.mock-row{display:flex; align-items:center; gap:10px}
+.mock-row .sq{width:28px; height:28px; border-radius:8px; background:rgba(214,243,106,.15); border:1px solid rgba(214,243,106,.35); flex:none}
+.mock-row .line{height:8px; border-radius:4px; background:rgba(245,243,236,.18); flex:1}
+.mock-row .line.short{flex:.5}
+.mock-chart{height:88px; position:relative}
+.mock-caption{display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; margin-top:16px; padding-top:16px; border-top:1px solid rgba(245,243,236,.12); font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--sage)}
+html[lang="ar"] .mock-caption{letter-spacing:.02em}
+.mock-caption .tag{background:var(--lime); color:var(--ink); padding:4px 10px; border-radius:999px; font-size:11px; letter-spacing:.06em}
+@media(max-width:900px){.hero{padding-block:128px 64px}.hero-grid{grid-template-columns:1fr; gap:40px}.hero h1{max-width:14ch} html[lang="ar"] .hero h1{max-width:18ch}}
+@media(max-width:640px){.mock-body{grid-template-columns:1fr 1fr; gap:12px}.mock-panel{padding:16px}}
+@media(max-width:400px){.mock-body{grid-template-columns:1fr}}
+
+/* ============ CAPABILITY STRIP ============ */
+.cap-strip{border-block:1px solid var(--border); background:var(--white); padding-block:20px}
+.cap-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.cap-label{font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-inline-end:8px}
+html[lang="ar"] .cap-label{letter-spacing:.02em}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:9px 18px; min-height:44px; border-radius:999px; border:1px solid var(--border); background:var(--paper); font-size:14px; font-weight:600; color:var(--slate)}
+.chip svg{color:var(--ink); flex:none}
+
+/* ============ WORK ============ */
+.work-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+.project-card{background:var(--white); border:1px solid var(--border); border-radius:var(--radius-card); overflow:hidden; box-shadow:var(--card-shadow); transition:transform .22s var(--ease-out), box-shadow .22s var(--ease-out); display:flex; flex-direction:column}
+.project-card:hover{transform:translateY(-4px); box-shadow:var(--hover-shadow)}
+.project-card.featured{grid-column:1 / -1}
+.project-visual{position:relative; aspect-ratio:16/10; overflow:hidden; display:grid; place-items:center}
+.project-card.featured .project-visual{aspect-ratio:16/7}
+.visual-tag{position:absolute; inset-block-start:16px; inset-inline-start:16px; z-index:2; display:inline-flex; align-items:center; gap:6px; background:rgba(17,20,22,.82); color:var(--lime); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:999px; backdrop-filter:blur(4px)}
+html[lang="ar"] .visual-tag{letter-spacing:.02em}
+.visual-ph{position:absolute; inset-block-end:12px; inset-inline-end:12px; z-index:2; font-size:11px; font-weight:600; color:rgba(255,255,255,.75); direction:ltr; font-family:ui-monospace,monospace}
+.project-visual svg.art{position:absolute; inset:0; width:100%; height:100%}
+.project-meta{padding:24px; display:flex; flex-direction:column; gap:8px; flex:1}
+.project-cat{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+html[lang="ar"] .project-cat{letter-spacing:.02em}
+.project-meta h3{font-size:24px}
+.project-meta p{color:var(--muted); line-height:1.7; flex:1}
+html[lang="ar"] .project-meta p{line-height:1.95}
+.card-link{display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:15px; color:var(--ink); min-height:44px; padding-block:8px; align-self:flex-start; border-bottom:2px solid var(--lime); transition:color .18s}
+.card-link:hover{color:var(--slate)}
+.card-link .arr{transition:transform .18s}
+html[dir="rtl"] .card-link .arr{transform:scaleX(-1)}
+.card-link:hover .arr{transform:translateX(3px)}
+html[dir="rtl"] .card-link:hover .arr{transform:scaleX(-1) translateX(3px)}
+.work-note{margin-top:24px; display:flex; gap:10px; align-items:flex-start; color:var(--muted); font-size:14px; line-height:1.7; max-width:640px}
+html[lang="ar"] .work-note{line-height:1.95}
+.work-note svg{flex:none; margin-top:2px}
+@media(max-width:760px){.work-grid{grid-template-columns:1fr}.project-card.featured{grid-column:auto}.project-card.featured .project-visual{aspect-ratio:16/10}}
+
+/* ============ PHILOSOPHY ============ */
+.phil-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+.phil-card{background:var(--paper); border:1px solid var(--border); border-radius:var(--radius-card); padding:32px; position:relative; transition:transform .22s var(--ease-out), box-shadow .22s var(--ease-out)}
+.phil-card:hover{transform:translateY(-4px); box-shadow:var(--hover-shadow)}
+.phil-card::before{content:""; position:absolute; inset-block-start:0; inset-inline:32px; height:3px; background:var(--lime); border-radius:0 0 4px 4px}
+.phil-num{font-size:13px; font-weight:800; letter-spacing:.16em; color:var(--muted)}
+.phil-icon{width:52px; height:52px; border-radius:16px; background:var(--ink); color:var(--lime); display:grid; place-items:center; margin-block:20px 20px}
+.phil-card h3{margin-bottom:12px}
+.phil-card p{color:var(--muted); line-height:1.75}
+html[lang="ar"] .phil-card p{line-height:2}
+@media(max-width:900px){.phil-grid{grid-template-columns:1fr}}
+
+/* ============ SERVICES ============ */
+.service-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+.service-card{background:var(--ink); color:var(--paper); border-radius:var(--radius-panel); padding:36px; display:flex; flex-direction:column; gap:16px; transition:transform .22s var(--ease-out); position:relative; overflow:hidden}
+.service-card:hover{transform:translateY(-4px)}
+.service-card::after{content:""; position:absolute; inset-block-end:-70px; inset-inline-end:-70px; width:180px; height:180px; border-radius:50%; border:1px solid rgba(214,243,106,.18); pointer-events:none}
+.service-card:nth-child(2){background:var(--slate)}
+.service-top{display:flex; align-items:flex-start; justify-content:space-between; gap:16px}
+.service-icon{width:56px; height:56px; border-radius:18px; background:rgba(214,243,106,.12); border:1px solid rgba(214,243,106,.3); color:var(--lime); display:grid; place-items:center; flex:none}
+.service-num{font-size:14px; font-weight:800; color:var(--sage); letter-spacing:.14em}
+.service-card h3{font-size:clamp(22px,2.6vw,28px)}
+.service-card p{color:rgba(245,243,236,.72); line-height:1.75; flex:1}
+html[lang="ar"] .service-card p{line-height:2}
+.service-link{display:inline-flex; align-items:center; gap:8px; font-weight:700; color:var(--lime); min-height:44px; padding-block:6px; align-self:flex-start}
+.service-link .arr{transition:transform .18s}
+html[dir="rtl"] .service-link .arr{transform:scaleX(-1)}
+.service-link:hover .arr{transform:translateX(3px)}
+html[dir="rtl"] .service-link:hover .arr{transform:scaleX(-1) translateX(3px)}
+@media(max-width:760px){.service-grid{grid-template-columns:1fr}.service-card{padding:28px}}
+
+/* ============ INDUSTRIES ============ */
+.ind-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 48px; border-top:1px solid var(--border)}
+.ind-item{display:flex; align-items:center; gap:16px; padding:20px 8px; border-bottom:1px solid var(--border); min-height:64px; transition:background-color .18s, padding-inline-start .18s}
+.ind-item:hover{background:rgba(214,243,106,.14)}
+.ind-num{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.1em; width:28px; flex:none}
+.ind-item h3{font-size:18px; font-weight:650; flex:1}
+.ind-item svg{color:var(--muted); flex:none}
+@media(max-width:640px){.ind-grid{grid-template-columns:1fr}}
+
+/* ============ PROCESS ============ */
+.process-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; counter-reset:step}
+.step-card{background:var(--white); border:1px solid var(--border); border-radius:var(--radius-card); padding:28px; box-shadow:var(--card-shadow); transition:transform .22s var(--ease-out), box-shadow .22s var(--ease-out); position:relative}
+.step-card:hover{transform:translateY(-4px); box-shadow:var(--hover-shadow)}
+.step-num{font-size:44px; font-weight:800; line-height:1; color:transparent; -webkit-text-stroke:1.5px var(--sage); margin-bottom:16px}
+.step-card h3{font-size:20px; margin-bottom:8px}
+.step-card p{color:var(--muted); line-height:1.7; font-size:15px}
+html[lang="ar"] .step-card p{line-height:1.95}
+@media(max-width:900px){.process-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.process-grid{grid-template-columns:1fr}}
+
+/* ============ FOUNDER ============ */
+.founder-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:center}
+.founder-card{background:var(--ink); color:var(--paper); border-radius:var(--radius-panel); padding:36px; text-align:center; position:relative; overflow:hidden}
+.founder-card::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 80% 10%, rgba(214,243,106,.16), transparent 55%); pointer-events:none}
+.avatar{width:132px; height:132px; border-radius:50%; margin:8px auto 20px; background:linear-gradient(145deg, var(--slate), var(--ink-2)); border:2px solid rgba(214,243,106,.5); display:grid; place-items:center; font-size:40px; font-weight:800; color:var(--lime); position:relative}
+.avatar-tag{position:absolute; inset-block-end:-8px; inset-inline-start:50%; transform:translateX(-50%); background:var(--lime); color:var(--ink); font-size:10px; font-weight:800; letter-spacing:.08em; padding:4px 10px; border-radius:999px; white-space:nowrap; direction:ltr; font-family:ui-monospace,monospace}
+html[dir="rtl"] .avatar-tag{transform:translateX(50%)}
+.founder-card h3{font-size:26px; position:relative}
+.founder-role{color:var(--sage); margin-top:6px; position:relative; font-size:15px}
+.founder-loc{display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:13px; font-weight:700; color:var(--lime); border:1px solid rgba(214,243,106,.4); padding:6px 14px; border-radius:999px; position:relative}
+.founder-copy h2{margin-block:16px 20px}
+.founder-copy p{color:var(--slate); font-size:17px; line-height:1.8; max-width:56ch}
+html[lang="ar"] .founder-copy p{line-height:2}
+.founder-copy p + p{margin-top:16px}
+.founder-sign{margin-top:28px; display:flex; align-items:center; gap:16px}
+.sign-name{font-size:22px; font-weight:800}
+.sign-rule{width:48px; height:3px; background:var(--lime); border-radius:2px; flex:none}
+@media(max-width:900px){.founder-grid{grid-template-columns:1fr; gap:36px}}
+
+/* ============ FAQ ============ */
+.faq-list{max-width:820px; border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%; display:flex; align-items:center; gap:16px; text-align:start; padding:22px 4px; min-height:64px; font-size:18px; font-weight:700; color:var(--ink)}
+.faq-q:hover{color:var(--slate)}
+.faq-q .q-num{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.1em; flex:none}
+.faq-q .q-text{flex:1}
+.faq-icon{width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--white); display:grid; place-items:center; flex:none; transition:transform .28s var(--ease-out), background-color .18s, color .18s}
+.faq-item[data-open="true"] .faq-icon{transform:rotate(45deg); background:var(--lime); color:var(--ink); border-color:var(--lime)}
+.faq-a{max-height:0; overflow:hidden; opacity:0; transition:max-height .28s var(--ease-out), opacity .28s var(--ease-out)}
+.faq-a-inner{padding:0 4px 24px; padding-inline-start:48px; color:var(--muted); line-height:1.8; max-width:640px}
+html[lang="ar"] .faq-a-inner{line-height:2}
+@media(max-width:640px){.faq-a-inner{padding-inline-start:4px}}
+
+/* ============ CTA + CONTACT ============ */
+.cta-panel{background:var(--ink); color:var(--paper); border-radius:var(--radius-panel); padding:64px; position:relative; overflow:hidden}
+.cta-panel::before{content:""; position:absolute; inset-block-start:-140px; inset-inline-end:-140px; width:380px; height:380px; border-radius:50%; border:1px solid rgba(214,243,106,.14); pointer-events:none}
+.cta-panel::after{content:""; position:absolute; inset-block-start:-90px; inset-inline-end:-90px; width:380px; height:380px; border-radius:50%; border:1px solid rgba(214,243,106,.1); pointer-events:none}
+.cta-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; position:relative; z-index:1}
+.cta-copy h2{margin-block:16px 16px}
+.cta-copy .eyebrow{color:var(--sage)}
+.cta-copy p{color:rgba(245,243,236,.72); line-height:1.8; max-width:44ch}
+html[lang="ar"] .cta-copy p{line-height:2}
+.cta-direct{margin-top:32px; display:flex; flex-direction:column; gap:12px}
+.cta-direct .direct-row{display:flex; align-items:center; gap:12px; font-size:15px; color:var(--sage)}
+.cta-direct .direct-row strong{color:var(--paper); font-weight:600}
+.cta-direct svg{color:var(--lime); flex:none}
+.inquiry-form{display:flex; flex-direction:column; gap:16px}
+.form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.field{display:flex; flex-direction:column; gap:8px}
+.field label{font-size:14px; font-weight:700; color:var(--paper)}
+.field label .req{color:var(--lime)}
+.field input,.field select,.field textarea{
+  width:100%; min-height:52px; padding:13px 16px; border-radius:12px;
+  border:1px solid rgba(245,243,236,.22); background:rgba(245,243,236,.06);
+  color:var(--paper); font:inherit; font-size:16px; transition:border-color .18s, background-color .18s;
+}
+.field textarea{min-height:104px; resize:vertical}
+.field select option{color:var(--ink); background:var(--white)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(245,243,236,.4)}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:rgba(245,243,236,.45)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:var(--lime); background:rgba(245,243,236,.1)}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:#FF9B8A}
+.field-error{display:none; font-size:13px; color:#FFB4A6; line-height:1.5; align-items:center; gap:6px}
+.field.has-error .field-error{display:flex}
+.form-note{font-size:13px; color:var(--sage); line-height:1.7; display:flex; gap:8px; align-items:flex-start}
+html[lang="ar"] .form-note{line-height:1.95}
+.form-note svg{flex:none; margin-top:2px}
+.form-success{display:none; background:rgba(214,243,106,.12); border:1px solid rgba(214,243,106,.45); border-radius:16px; padding:20px; flex-direction:column; gap:12px}
+.form-success.is-visible{display:flex}
+.form-success h3{font-size:19px; color:var(--lime); display:flex; align-items:center; gap:10px}
+.form-success p{color:rgba(245,243,236,.8); font-size:15px; line-height:1.7}
+html[lang="ar"] .form-success p{line-height:1.95}
+@media(max-width:960px){.cta-panel{padding:40px 28px}.cta-grid{grid-template-columns:1fr; gap:40px}}
+@media(max-width:560px){.form-row{grid-template-columns:1fr}.cta-panel{padding:32px 20px}}
+
+/* ============ FOOTER ============ */
+.site-footer{background:var(--ink); color:var(--paper); padding-block:64px 0; margin-top:0}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:48px; padding-bottom:48px}
+.footer-brand p{color:var(--sage); line-height:1.8; max-width:36ch; margin-top:16px; font-size:15px}
+html[lang="ar"] .footer-brand p{line-height:2}
+.footer-col h4{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--lime); margin-bottom:20px}
+html[lang="ar"] .footer-col h4{letter-spacing:.02em}
+.footer-col ul{list-style:none; display:flex; flex-direction:column; gap:4px}
+.footer-col a,.footer-col .footer-link{display:inline-flex; align-items:center; gap:10px; color:rgba(245,243,236,.78); font-size:15px; min-height:44px; padding-block:6px; transition:color .18s}
+.footer-col a:hover,.footer-col .footer-link:hover{color:var(--lime)}
+.footer-col svg{color:var(--sage); flex:none}
+.placeholder-val{font-family:ui-monospace,monospace; font-size:13px; color:rgba(245,243,236,.5); direction:ltr}
+.footer-bottom{border-top:1px solid rgba(245,243,236,.12); padding-block:24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; font-size:13px; color:var(--sage)}
+.footer-bottom .loc{display:inline-flex; align-items:center; gap:6px}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr; gap:36px}}
+
+/* ============ DIALOG ============ */
+dialog{border:none; border-radius:var(--radius-panel); padding:0; max-width:min(640px, calc(100vw - 32px)); width:100%; background:var(--white); color:var(--ink); box-shadow:0 32px 64px rgba(17,20,22,.28)}
+dialog::backdrop{background:rgba(17,20,22,.55); backdrop-filter:blur(3px)}
+.dialog-inner{padding:32px; max-height:82dvh; overflow-y:auto}
+.dialog-head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:8px}
+.dialog-close{width:44px; height:44px; border-radius:50%; border:1px solid var(--border); display:grid; place-items:center; flex:none; transition:background-color .18s}
+.dialog-close:hover{background:var(--paper)}
+.dialog-inner h3{font-size:26px; margin-bottom:6px}
+.dialog-cat{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+html[lang="ar"] .dialog-cat{letter-spacing:.02em}
+.dialog-inner > p{color:var(--muted); line-height:1.8; margin-top:12px}
+html[lang="ar"] .dialog-inner > p{line-height:2}
+.dialog-rows{margin-top:20px; border-top:1px solid var(--border)}
+.dialog-row{display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--border); font-size:15px}
+.dialog-row dt{font-weight:700; flex:none}
+.dialog-row dd{color:var(--muted); text-align:end; font-family:ui-monospace,monospace; font-size:13px; direction:ltr}
+.dialog-note{margin-top:20px; background:var(--paper); border:1px solid var(--border); border-radius:16px; padding:16px; font-size:14px; color:var(--slate); line-height:1.7; display:flex; gap:10px}
+html[lang="ar"] .dialog-note{line-height:1.95}
+.dialog-note svg{flex:none; margin-top:2px}
+@media(max-width:560px){.dialog-inner{padding:24px 20px}}
+</style>
+</head>
+<body id="top">
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a class="logo" href="#top" aria-label="BashNerd Studio">
+      <span class="logo-mark" aria-hidden="true">B</span>
+      <span><span data-ar>بش نيرد</span><span data-en>BashNerd</span><small>STUDIO</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work"><span data-ar>شغلنا</span><span data-en>Work</span></a>
+      <a href="#services"><span data-ar>خدماتنا</span><span data-en>Services</span></a>
+      <a href="#about"><span data-ar>عن الاستوديو</span><span data-en>About</span></a>
+      <a href="#contact"><span data-ar>تواصل معنا</span><span data-en>Contact</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language / تبديل اللغة">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-ar>EN</span><span data-en>عربي</span>
+      </button>
+      <a class="btn btn-ink nav-cta" href="#contact"><span data-ar>ابدأ مشروعك</span><span data-en>Start a Project</span></a>
+      <button class="burger" id="burgerBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="logo" style="color:var(--paper)"><span class="logo-mark">B</span><span><span data-ar>بش نيرد</span><span data-en>BashNerd</span><small style="color:var(--sage)">STUDIO</small></span></span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="#work"><span data-ar>شغلنا</span><span data-en>Work</span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#services"><span data-ar>خدماتنا</span><span data-en>Services</span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#about"><span data-ar>عن الاستوديو</span><span data-en>About</span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#contact"><span data-ar>تواصل معنا</span><span data-en>Contact</span><svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  <a class="btn btn-lime" href="#contact"><span data-ar>ابدأ مشروعك</span><span data-en>Start a Project</span></a>
+  <div class="drawer-foot">
+    <span data-ar>استوديو مستقل من المنيا، مصر.<br>بنشتغل مع مشاريع في مصر وبرّه.</span>
+    <span data-en>Independent studio from Minya, Egypt.<br>Working with projects locally and beyond.</span>
+  </div>
+</aside>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <svg class="hero-topo" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+    <g stroke="#111416" stroke-opacity=".14" stroke-width="1.2">
+      <path d="M-20 90 C120 40 260 150 420 90 S 620 60 640 80"/><path d="M-20 130 C120 80 260 190 420 130 S 620 100 640 120"/>
+      <path d="M-20 170 C120 120 260 230 420 170 S 620 140 640 160"/><path d="M-20 210 C120 160 260 270 420 210 S 620 180 640 200"/>
+      <path d="M-20 250 C120 200 260 310 420 250 S 620 220 640 240"/><path d="M-20 290 C120 240 260 350 420 290 S 620 260 640 280"/>
+      <path d="M-20 330 C120 280 260 390 420 330 S 620 300 640 320"/>
+    </g>
+    <circle cx="420" cy="170" r="5" fill="#D6F36A" stroke="#111416" stroke-width="1.5"/>
+    <circle cx="260" cy="230" r="4" fill="#111416"/>
+  </svg>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span data-ar>استوديو منتجات رقمية — المنيا، مصر</span><span data-en>Digital product studio — Minya, Egypt</span></span>
+      <h1><span data-ar>بنصمّم ونبني منتجات رقمية تخلي شغلك يمشي <span class="hl">أحسن<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C40 3 80 3 118 7" stroke="#D6F36A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>.</span><span data-en>Software that makes business work <span class="hl">better<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C40 3 80 3 118 7" stroke="#D6F36A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>.</span></h1>
+      <p class="lead"><span data-ar>مواقع إلكترونية، تطبيقات ويب، وأنظمة بتسهّل إدارة الشغل وتخلّي تجربة عملائك أحسن.</span><span data-en>We design and build websites, web applications, and business systems for companies that need more than a good-looking interface.</span></p>
+      <p class="hero-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span><span data-ar>استوديو مستقل من المنيا، بنشتغل مع مشاريع وشركات في مصر وبرّه.</span><span data-en>A founder-led digital studio based in Minya, Egypt. Working with businesses locally and beyond.</span></span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#contact"><span data-ar>ابدأ مشروعك</span><span data-en>Start a project</span><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#work"><span data-ar>شوف شغلنا</span><span data-en>Explore our work</span></a>
+      </div>
+      <div class="hero-proof" aria-label="Studio principles">
+        <span class="proof-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-ar>تواصل مباشر مع المؤسس</span><span data-en>Direct founder communication</span></span>
+        <span class="proof-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-ar>أسعار ثابتة حسب المشروع</span><span data-en>Fixed project pricing</span></span>
+        <span class="proof-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-ar>واجهات عربي وإنجليزي</span><span data-en>Arabic &amp; English interfaces</span></span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-panel">
+        <div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title"><span data-ar>لوحة متابعة الشغل</span><span data-en>Operations dashboard</span></span></div>
+        <div class="mock-body">
+          <div class="mock-card">
+            <div class="bar lime" style="width:38%"></div><div class="bar mid"></div><div class="bar short"></div>
+            <svg class="mock-chart" viewBox="0 0 220 88" width="100%" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,68 32,58 64,62 96,40 128,46 160,24 192,30 220,12" fill="none" stroke="#D6F36A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="0,68 32,58 64,62 96,40 128,46 160,24 192,30 220,12 220,88 0,88" fill="rgba(214,243,106,.08)"/>
+            </svg>
+          </div>
+          <div class="mock-rows">
+            <div class="mock-row"><span class="sq"></span><span class="line"></span></div>
+            <div class="mock-row"><span class="sq"></span><span class="line short"></span></div>
+            <div class="mock-row"><span class="sq"></span><span class="line"></span></div>
+            <div class="mock-row"><span class="sq"></span><span class="line mid"></span></div>
+          </div>
+        </div>
+        <div class="mock-caption"><span><span data-ar>تصميم + تطوير في مكان واحد</span><span data-en>Design + development, one studio</span></span><span class="tag">UI / UX · WEB</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITY STRIP ================= -->
+<section class="cap-strip" aria-label="Capabilities">
+  <div class="container cap-row reveal">
+    <span class="cap-label"><span data-ar>بنعمل إيه</span><span data-en>What we do</span></span>
+    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-ar>تصميم تجربة المستخدم</span><span data-en>UI/UX Design</span></span>
+    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg><span data-ar>تطوير مواقع</span><span data-en>Web Development</span></span>
+    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span data-ar>لوحات تحكم</span><span data-en>Dashboards</span></span>
+    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg><span data-ar>أنظمة لإدارة الشغل</span><span data-en>Business Systems</span></span>
+    <span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-ar>واجهات عربي وإنجليزي</span><span data-en>Arabic &amp; English Interfaces</span></span>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="num">01</span> <span data-ar>شغلنا</span><span data-en>Selected work</span></span>
+      <h2><span data-ar>شغل حقيقي، وكل مشروع وراه فكرة وحل.</span><span data-en>Real projects. Thoughtful execution.</span></h2>
+      <p><span data-ar>دي مجموعة من المشاريع اللي اشتغلنا عليها، من أنظمة إدارة الشغل لمنصات التعليم والمواقع.</span><span data-en>A look at the products, platforms and interfaces we've designed and built.</span></p>
+    </div>
+
+    <div class="work-grid">
+      <!-- Project 1 featured -->
+      <article class="project-card featured reveal">
+        <div class="project-visual" style="background:#1B2023">
+          <span class="visual-tag"><span data-ar>نظام إدارة مطاعم</span><span data-en>Restaurant operations</span></span>
+          <svg class="art" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="350" fill="#1B2023"/>
+            <g opacity=".9"><rect x="70" y="60" width="660" height="230" rx="18" fill="#111416" stroke="rgba(245,243,236,.16)"/>
+            <rect x="95" y="82" width="120" height="12" rx="6" fill="#D6F36A"/><rect x="95" y="106" width="200" height="10" rx="5" fill="rgba(245,243,236,.25)"/>
+            <rect x="95" y="140" width="280" height="120" rx="12" fill="#30383B"/><polyline points="115,225 165,200 215,212 265,175 315,188 355,155" fill="none" stroke="#D6F36A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="395" y="140" width="150" height="56" rx="12" fill="rgba(245,243,236,.07)"/><rect x="395" y="208" width="150" height="52" rx="12" fill="rgba(245,243,236,.07)"/>
+            <rect x="565" y="140" width="140" height="120" rx="12" fill="#30383B"/><circle cx="635" cy="200" r="34" fill="none" stroke="#D6F36A" stroke-width="8" stroke-dasharray="160 60" transform="rotate(-90 635 200)"/></g>
+          </svg>
+          <span class="visual-ph">[APPROVED_PROJECT_SCREENSHOTS]</span>
+        </div>
+        <div class="project-meta">
+          <span class="project-cat"><span data-ar>برمجيات إدارة / تطبيق ويب</span><span data-en>Business Software / Web Application</span></span>
+          <h3><span data-ar>منصة إدارة وتشغيل مطاعم</span><span data-en>Restaurant Operations Platform</span></h3>
+          <p><span data-ar>منصة ويب لتنظيم ومتابعة جوانب من تشغيل المطعم.</span><span data-en>A software platform focused on organizing restaurant operations and management.</span></p>
+          <button class="card-link" type="button" data-dialog="project1"><span data-ar>تفاصيل المشروع</span><span data-en>Project details</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card reveal" data-delay="1">
+        <div class="project-visual" style="background:#E9EFE4">
+          <span class="visual-tag"><span data-ar>تعليم</span><span data-en>Education</span></span>
+          <svg class="art" viewBox="0 0 600 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="375" fill="#E9EFE4"/>
+            <rect x="70" y="55" width="460" height="265" rx="18" fill="#FFFFFF" stroke="#DFE0D8"/>
+            <rect x="95" y="80" width="180" height="14" rx="7" fill="#111416"/><rect x="95" y="105" width="120" height="9" rx="4" fill="#A7B3A2"/>
+            <g><rect x="95" y="135" width="125" height="150" rx="12" fill="#F5F3EC" stroke="#DFE0D8"/><rect x="110" y="152" width="95" height="10" rx="5" fill="#111416"/><rect x="110" y="172" width="70" height="8" rx="4" fill="#A7B3A2"/><rect x="110" y="240" width="60" height="22" rx="11" fill="#D6F36A"/>
+            <rect x="235" y="135" width="125" height="150" rx="12" fill="#F5F3EC" stroke="#DFE0D8"/><rect x="250" y="152" width="95" height="10" rx="5" fill="#111416"/><rect x="250" y="172" width="70" height="8" rx="4" fill="#A7B3A2"/><rect x="250" y="240" width="60" height="22" rx="11" fill="#111416"/>
+            <rect x="375" y="135" width="125" height="150" rx="12" fill="#F5F3EC" stroke="#DFE0D8"/><rect x="390" y="152" width="95" height="10" rx="5" fill="#111416"/><rect x="390" y="172" width="70" height="8" rx="4" fill="#A7B3A2"/><rect x="390" y="240" width="60" height="22" rx="11" fill="#D6F36A"/></g>
+          </svg>
+          <span class="visual-ph" style="color:rgba(17,20,22,.55)">[APPROVED_PROJECT_SCREENSHOTS]</span>
+        </div>
+        <div class="project-meta">
+          <span class="project-cat"><span data-ar>تعليم / منصة ويب</span><span data-en>Education / Web Platform</span></span>
+          <h3><span data-ar>منصة المذاكرة لطلاب جامعة المنيا</span><span data-en>Minia University Study Hub</span></h3>
+          <p><span data-ar>مساحة للطلاب للوصول للمحتوى الدراسي وتنظيم تجربتهم التعليمية.</span><span data-en>A student-focused learning platform designed around study resources and academic workflows.</span></p>
+          <button class="card-link" type="button" data-dialog="project2"><span data-ar>تفاصيل المشروع</span><span data-en>Project details</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card reveal" data-delay="2">
+        <div class="project-visual" style="background:#2A211C">
+          <span class="visual-tag"><span data-ar>ضيافة / موقع</span><span data-en>Hospitality / Website</span></span>
+          <svg class="art" viewBox="0 0 600 375" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="375" fill="#2A211C"/>
+            <circle cx="480" cy="70" r="150" fill="none" stroke="rgba(214,243,106,.25)" stroke-width="1.5"/><circle cx="480" cy="70" r="95" fill="none" stroke="rgba(214,243,106,.18)" stroke-width="1.5"/>
+            <rect x="60" y="80" width="300" height="16" rx="8" fill="#F5F3EC"/><rect x="60" y="108" width="220" height="16" rx="8" fill="#D6F36A"/><rect x="60" y="140" width="260" height="9" rx="4" fill="rgba(245,243,236,.4)"/><rect x="60" y="157" width="200" height="9" rx="4" fill="rgba(245,243,236,.4)"/>
+            <rect x="60" y="190" width="130" height="40" rx="20" fill="#D6F36A"/><rect x="205" y="190" width="130" height="40" rx="20" fill="none" stroke="rgba(245,243,236,.5)" stroke-width="1.5"/>
+            <rect x="60" y="265" width="480" height="70" rx="14" fill="rgba(245,243,236,.08)"/>
+          </svg>
+          <span class="visual-ph">[APPROVED_PROJECT_SCREENSHOTS]</span>
+        </div>
+        <div class="project-meta">
+          <span class="project-cat"><span data-ar>ضيافة / موقع إلكتروني</span><span data-en>Hospitality / Website</span></span>
+          <h3><span data-ar>موقع كافيه</span><span data-en>Café Website</span></h3>
+          <p><span data-ar>تجربة رقمية بتعرّف الناس بالمكان وهويته.</span><span data-en>A digital storefront designed to communicate a café's identity and customer experience.</span></p>
+          <button class="card-link" type="button" data-dialog="project3"><span data-ar>تفاصيل المشروع</span><span data-en>Project details</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project-card featured reveal">
+        <div class="project-visual" style="background:#EDEBE2">
+          <span class="visual-tag"><span data-ar>تجارب رقمية / مواقع</span><span data-en>Digital Experiences / Websites</span></span>
+          <svg class="art" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="800" height="350" fill="#EDEBE2"/>
+            <g><rect x="60" y="70" width="210" height="210" rx="16" fill="#FFFFFF" stroke="#DFE0D8"/><rect x="80" y="92" width="170" height="110" rx="10" fill="#111416"/><rect x="80" y="218" width="120" height="11" rx="5" fill="#111416"/><rect x="80" y="238" width="85" height="9" rx="4" fill="#A7B3A2"/>
+            <rect x="295" y="70" width="210" height="210" rx="16" fill="#111416"/><circle cx="400" cy="147" r="34" fill="none" stroke="#D6F36A" stroke-width="3"/><rect x="330" y="200" width="140" height="11" rx="5" fill="#F5F3EC"/><rect x="350" y="220" width="100" height="9" rx="4" fill="rgba(245,243,236,.45)"/>
+            <rect x="530" y="70" width="210" height="210" rx="16" fill="#FFFFFF" stroke="#DFE0D8"/><text x="635" y="165" font-family="Georgia,serif" font-size="54" fill="#111416" text-anchor="middle">Aa</text><rect x="560" y="215" width="150" height="11" rx="5" fill="#111416"/><rect x="585" y="235" width="100" height="9" rx="4" fill="#A7B3A2"/></g>
+          </svg>
+          <span class="visual-ph" style="color:rgba(17,20,22,.55)">[APPROVED_PROJECT_SCREENSHOTS]</span>
+        </div>
+        <div class="project-meta">
+          <span class="project-cat"><span data-ar>تجارب رقمية / مواقع</span><span data-en>Digital Experiences / Websites</span></span>
+          <h3><span data-ar>أعمال ومواقع وتجارب رقمية</span><span data-en>Portfolio &amp; Web Experiences</span></h3>
+          <p><span data-ar>نماذج من تصميم وتطوير مواقع وصفحات لأغراض مختلفة.</span><span data-en>Selected portfolio and landing-page work exploring different business and communication needs.</span></p>
+          <button class="card-link" type="button" data-dialog="project4"><span data-ar>تفاصيل المشروع</span><span data-en>Project details</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </article>
+    </div>
+
+    <p class="work-note reveal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span><span data-ar>الصور المعروضة توضيحية لحد ما نضيف لقطات حقيقية معتمدة من كل مشروع — مش بنعرض شغل وهمي على إنه شغل عملاء.</span><span data-en>Visuals shown are illustrative placeholders until approved real screenshots are added — we don't present mockups as client work.</span></span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= PHILOSOPHY ================= -->
+<section class="section section-alt" id="philosophy">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="num">02</span> <span data-ar>طريقة شغلنا</span><span data-en>How we think</span></span>
+      <h2><span data-ar>المنتج الكويس بيبدأ من فهم المشكلة، مش من شكل الشاشة.</span><span data-en>Good software starts with understanding the problem.</span></h2>
+    </div>
+    <div class="phil-grid">
+      <article class="phil-card reveal">
+        <div class="phil-num">01</div>
+        <div class="phil-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3><span data-ar>نفهم شغلك الأول</span><span data-en>Understand before building</span></h3>
+        <p><span data-ar>بنسأل وندرس طبيعة الشغل والمستخدمين علشان منبنيش حاجة مش محتاجينها.</span><span data-en>We take time to understand the business, its users and the actual problem behind the request.</span></p>
+      </article>
+      <article class="phil-card reveal" data-delay="1">
+        <div class="phil-num">02</div>
+        <div class="phil-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3><span data-ar>نصمّم على طريقة استخدام حقيقية</span><span data-en>Design around real workflows</span></h3>
+        <p><span data-ar>كل شاشة وكل خطوة لازم يكون ليها سبب وتسهّل مهمة على المستخدم.</span><span data-en>The interface should make everyday tasks clearer, not add another layer of complexity.</span></p>
+      </article>
+      <article class="phil-card reveal" data-delay="2">
+        <div class="phil-num">03</div>
+        <div class="phil-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        <h3><span data-ar>نبني حاجة تنفع في الواقع</span><span data-en>Build for real use</span></h3>
+        <p><span data-ar>نهتم بالسرعة وسهولة الاستخدام ودعم الموبايل وجودة التنفيذ من البداية.</span><span data-en>Performance, responsiveness, accessibility and maintainability are part of the product.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="num">03</span> <span data-ar>خدماتنا</span><span data-en>Services</span></span>
+      <h2><span data-ar>ممكن نساعدك في إيه؟</span><span data-en>What we can build together.</span></h2>
+    </div>
+    <div class="service-grid">
+      <article class="service-card reveal">
+        <div class="service-top">
+          <div class="service-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></div>
+          <span class="service-num">S.01</span>
+        </div>
+        <h3><span data-ar>مواقع وصفحات هبوط</span><span data-en>Websites &amp; Landing Pages</span></h3>
+        <p><span data-ar>موقع يعرّف الناس بشغلك ويساعدهم ياخدوا الخطوة المناسبة.</span><span data-en>Make your business easier to discover and understand.</span></p>
+        <a class="service-link" href="#contact" data-service="websites"><span data-ar>ابدأ بفكرتك</span><span data-en>Start with your idea</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service-card reveal" data-delay="1">
+        <div class="service-top">
+          <div class="service-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+          <span class="service-num">S.02</span>
+        </div>
+        <h3><span data-ar>تطبيقات ويب ولوحات تحكم</span><span data-en>Web Applications &amp; Dashboards</span></h3>
+        <p><span data-ar>حوّل خطوات الشغل المتكررة لنظام واضح وسهل الاستخدام.</span><span data-en>Turn complicated workflows into usable software.</span></p>
+        <a class="service-link" href="#contact" data-service="apps"><span data-ar>ابدأ بفكرتك</span><span data-en>Start with your idea</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-top">
+          <div class="service-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M3 14h5"/></svg></div>
+          <span class="service-num">S.03</span>
+        </div>
+        <h3><span data-ar>أنظمة لإدارة الشغل</span><span data-en>Business Systems</span></h3>
+        <p><span data-ar>نظّم عمليات مشروعك بدل الاعتماد على أدوات متفرقة.</span><span data-en>Organize the operations behind your business.</span></p>
+        <a class="service-link" href="#contact" data-service="systems"><span data-ar>ابدأ بفكرتك</span><span data-en>Start with your idea</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="service-card reveal" data-delay="1">
+        <div class="service-top">
+          <div class="service-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+          <span class="service-num">S.04</span>
+        </div>
+        <h3><span data-ar>تصميم تجربة وواجهات المستخدم</span><span data-en>UI/UX Design</span></h3>
+        <p><span data-ar>خلّي استخدام منتجك أوضح وأسهل لعملائك.</span><span data-en>Make digital products easier to navigate and use.</span></p>
+        <a class="service-link" href="#contact" data-service="design"><span data-ar>ابدأ بفكرتك</span><span data-en>Start with your idea</span><svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRIES ================= -->
+<section class="section section-alt" id="industries">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="num">04</span> <span data-ar>مجالات اشتغلنا معاها</span><span data-en>Industries</span></span>
+      <h2><span data-ar>كل مجال ليه طبيعة شغل مختلفة.</span><span data-en>Different businesses. Different problems. One practical approach.</span></h2>
+    </div>
+    <div class="ind-grid reveal">
+      <div class="ind-item"><span class="ind-num">01</span><h3><span data-ar>المطاعم والكافيهات</span><span data-en>Restaurants &amp; Cafés</span></h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 2v20M7 2v6a2 2 0 0 1-2-2V2M7 8a2 2 0 0 0 2-2"/><path d="M17 2c-1.5 2-2 5-2 8 0 2 1 3 2 3v9"/></svg></div>
+      <div class="ind-item"><span class="ind-num">02</span><h3><span data-ar>المحلات والتجارة الإلكترونية</span><span data-en>Retail &amp; E-commerce</span></h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></div>
+      <div class="ind-item"><span class="ind-num">03</span><h3><span data-ar>التعليم والتدريب</span><span data-en>Education &amp; Training</span></h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg></div>
+      <div class="ind-item"><span class="ind-num">04</span><h3><span data-ar>العيادات والمراكز الطبية</span><span data-en>Clinics</span></h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="ind-item"><span class="ind-num">05</span><h3><span data-ar>العقارات</span><span data-en>Real Estate</span></h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
+      <div class="ind-item"><span class="ind-num">06</span><h3><span data-ar>الجيم واللياقة</span><span data-en>Fitness</span></h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>
+      <div class="ind-item"><span class="ind-num">07</span><h3><span data-ar>شركات التسويق والتصميم</span><span data-en>Agencies</span></h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.3 4.7 1.9 5.5 4.8"/></svg></div>
+      <div class="ind-item" style="background:rgba(214,243,106,.14)"><span class="ind-num">+</span><h3 style="font-size:15px;font-weight:600;color:var(--slate)"><span data-ar>مشروعك في مجال تاني؟ احكيلنا وهنشوف الأنسب.</span><span data-en>Your field not listed? Tell us — we'll see what fits.</span></h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="num">05</span> <span data-ar>بنشتغل إزاي</span><span data-en>Process</span></span>
+      <h2><span data-ar>من الفكرة لمنتج شغّال.</span><span data-en>From an idea to something people can use.</span></h2>
+    </div>
+    <div class="process-grid">
+      <article class="step-card reveal"><div class="step-num">01</div><h3><span data-ar>نفهم</span><span data-en>Discover</span></h3><p><span data-ar>نفهم طبيعة شغلك والمشكلة اللي محتاجة حل.</span><span data-en>Understand your business, users and goals.</span></p></article>
+      <article class="step-card reveal" data-delay="1"><div class="step-num">02</div><h3><span data-ar>نحدّد</span><span data-en>Define</span></h3><p><span data-ar>نتفق على المطلوب والأولويات وحدود المشروع.</span><span data-en>Agree on scope, features and priorities.</span></p></article>
+      <article class="step-card reveal" data-delay="2"><div class="step-num">03</div><h3><span data-ar>نصمّم</span><span data-en>Design</span></h3><p><span data-ar>نرتب تجربة الاستخدام ونصمّم الواجهات.</span><span data-en>Map the experience and design the interface.</span></p></article>
+      <article class="step-card reveal"><div class="step-num">04</div><h3><span data-ar>نبني</span><span data-en>Build</span></h3><p><span data-ar>نحوّل التصميم لمنتج فعلي.</span><span data-en>Develop the product and connect its systems.</span></p></article>
+      <article class="step-card reveal" data-delay="1"><div class="step-num">05</div><h3><span data-ar>نراجع ونسلّم</span><span data-en>Test &amp; Launch</span></h3><p><span data-ar>نراجع الشغل ونتأكد إنه جاهز للتسليم.</span><span data-en>Check the experience and prepare release.</span></p></article>
+      <article class="step-card reveal" data-delay="2"><div class="step-num">06</div><h3><span data-ar>نطوّر</span><span data-en>Improve</span></h3><p><span data-ar>تحسينات وتعديلات حسب الاتفاق واحتياجات المشروع.</span><span data-en>Handle agreed improvements and future iterations.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOUNDER ================= -->
+<section class="section section-alt" id="about">
+  <div class="container founder-grid">
+    <div class="founder-card reveal">
+      <div class="avatar"><span data-ar>براء</span><span data-en>BT</span><span class="avatar-tag">[FOUNDER_PORTRAIT]</span></div>
+      <h3><span data-ar>براء طاهر</span><span data-en>Baraa Taher</span></h3>
+      <p class="founder-role"><span data-ar>مؤسس — مطوّر ومصمم UI/UX</span><span data-en>Founder — Developer &amp; UI/UX Designer</span></p>
+      <span class="founder-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar>المنيا، مصر</span><span data-en>Minya, Egypt</span></span>
+    </div>
+    <div class="founder-copy reveal" data-delay="1">
+      <span class="eyebrow"><span class="num">06</span> <span data-ar>عن الاستوديو</span><span data-en>About the studio</span></span>
+      <h2><span data-ar>استوديو صغير، وتواصل مباشر مع اللي بينفّذ شغلك.</span><span data-en>A small studio. Direct communication. One accountable founder.</span></h2>
+      <p><span data-ar>بش نيرد أسسه براء طاهر، مطوّر ومصمم UI/UX من المنيا.</span><span data-en>BashNerd is founded by Baraa Taher, a developer and UI/UX designer based in Minya, Egypt.</span></p>
+      <p><span data-ar>هتتعامل معايا بشكل مباشر من أول ما نفهم فكرتك، لحد التصميم والتطوير وتسليم المنتج.</span><span data-en>I work directly with clients to understand their needs, shape the product and handle its design and development.</span></p>
+      <div class="founder-sign">
+        <span class="sign-rule" aria-hidden="true"></span>
+        <span class="sign-name"><span data-ar>براء طاهر</span><span data-en>Baraa Taher</span></span>
+        <span style="color:var(--muted);font-size:14px"><span data-ar>— مؤسس بش نيرد</span><span data-en>— Founder, BashNerd</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="num">07</span> <span data-ar>أسئلة متكررة</span><span data-en>FAQ</span></span>
+      <h2><span data-ar>أسئلة بنتردد علينا كتير.</span><span data-en>Questions, answered plainly.</span></h2>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+      <div class="faq-item" data-open="false">
+        <h3 style="font-size:inherit;font-weight:inherit"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"><span class="q-num">Q1</span><span class="q-text"><span data-ar>بتشتغلوا على مشاريع إيه؟</span><span data-en>What types of projects do you accept?</span></span><span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p class="faq-a-inner"><span data-ar>مواقع للشركات، صفحات هبوط، تطبيقات ويب ولوحات تحكم، وأنظمة بتساعدك تدير الشغل اليومي — خصوصًا لو المشروع محتاج تصميم وتطوير مع بعض.</span><span data-en>Business websites, landing pages, web applications and dashboards, and systems that support day-to-day operations — especially when a project needs design and development together.</span></p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3 style="font-size:inherit;font-weight:inherit"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span class="q-num">Q2</span><span class="q-text"><span data-ar>بتشتغلوا مع عملاء من برّه مصر؟</span><span data-en>Do you work with businesses outside Egypt?</span></span><span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p class="faq-a-inner"><span data-ar>أيوه، بنشتغل عن بُعد مع عملاء في الخليج وأوروبا. الشغل بيكون بأسعار ثابتة بالدولار للمشاريع الدولية، وبالجنيه المصري جوه مصر.</span><span data-en>Yes — we work remotely with clients in the Gulf and Europe. International projects are quoted in USD; local projects in EGP.</span></p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3 style="font-size:inherit;font-weight:inherit"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span class="q-num">Q3</span><span class="q-text"><span data-ar>ممكن الموقع يكون عربي وإنجليزي؟</span><span data-en>Can you build Arabic and English websites?</span></span><span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p class="faq-a-inner"><span data-ar>ده أساسي عندنا. بنبني واجهات عربي وإنجليزي كاملة، مع اتجاه RTL حقيقي للعربي — مش مجرد انعكاس لنسخة إنجليزية.</span><span data-en>That's core to what we do. We build complete Arabic and English interfaces with genuine RTL layout for Arabic — not a mirrored copy of an English page.</span></p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3 style="font-size:inherit;font-weight:inherit"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span class="q-num">Q4</span><span class="q-text"><span data-ar>تكلفة المشروع بتتحدد إزاي؟</span><span data-en>How is project pricing determined?</span></span><span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p class="faq-a-inner"><span data-ar>بنشتغل بأسعار ثابتة للمشروع، مش بالساعة. بعد ما نفهم المطلوب ونحدّد النطاق، بنبعت عرض واضح قبل ما نبدأ — من غير مفاجآت.</span><span data-en>We price per project, not per hour. Once we understand what's needed and agree the scope, you get a clear fixed quote before work starts — no surprises.</span></p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3 style="font-size:inherit;font-weight:inherit"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span class="q-num">Q5</span><span class="q-text"><span data-ar>ممكن تنفّذ تصميم جاهز؟</span><span data-en>Can you work with an existing design?</span></span><span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p class="faq-a-inner"><span data-ar>أيوه، لو عندك تصميم جاهز من Figma أو غيره نقدر ننفّذه ونطوّره. ولو التصميم لسه مش جاهز، نقدر نبدأ من مرحلة التصميم نفسها.</span><span data-en>Yes — if you have a ready design in Figma or elsewhere, we can build from it. If there's no design yet, we can start from the design stage itself.</span></p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <h3 style="font-size:inherit;font-weight:inherit"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span class="q-num">Q6</span><span class="q-text"><span data-ar>هل فيه دعم بعد التسليم؟</span><span data-en>Do you provide ongoing support?</span></span><span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p class="faq-a-inner"><span data-ar>أيوه، حسب الاتفاق قبل بداية المشروع. بنتفق على شكل الدعم والتعديلات المطلوبة بعد التسليم، وبيكون جزء واضح من العرض.</span><span data-en>Yes, agreed upfront before the project starts. Post-launch support and improvements are defined in the quote, so expectations are clear from day one.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / CONTACT ================= -->
+<section class="section" id="contact" style="padding-top:0">
+  <div class="container">
+    <div class="cta-panel dark-zone reveal">
+      <div class="cta-grid">
+        <div class="cta-copy">
+          <span class="eyebrow"><span class="num">08</span> <span data-ar>ابدأ مشروعك</span><span data-en>Start a project</span></span>
+          <h2><span data-ar>عندك مشروع في دماغك؟ خلينا نفهم محتاج إيه.</span><span data-en>Have a project in mind? Let's talk about what it needs.</span></h2>
+          <p><span data-ar>احكيلنا عن فكرتك، والمشكلة اللي عايز تحلها، وإحنا نناقش معاك أنسب طريقة لتنفيذها.</span><span data-en>Tell us what you're building, what problem you're solving and where you want to go with it.</span></p>
+          <div class="cta-direct">
+            <div class="direct-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span><span data-ar>إيميل:</span><span data-en>Email:</span> <strong class="placeholder-val">[FOUNDER_EMAIL]</strong></span></div>
+            <div class="direct-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span><span data-ar>واتساب:</span><span data-en>WhatsApp:</span> <strong class="placeholder-val">[WHATSAPP_NUMBER]</strong></span></div>
+            <div class="direct-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><span data-ar>المنيا، مصر — بنشتغل عن بُعد في أي مكان</span><span data-en>Minya, Egypt — working remotely, anywhere</span></span></div>
+          </div>
+        </div>
+
+        <div>
+          <form class="inquiry-form" id="inquiryForm" novalidate>
+            <div class="form-row">
+              <div class="field" data-field="name">
+                <label for="fName"><span data-ar>اسمك</span><span data-en>Your name</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="fName" name="name" type="text" autocomplete="name" required>
+                <p class="field-error" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span data-ar>اكتب اسمك من فضلك.</span><span data-en>Please enter your name.</span></p>
+              </div>
+              <div class="field" data-field="email">
+                <label for="fEmail"><span data-ar>الإيميل</span><span data-en>Email</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" dir="ltr" style="text-align:start" required>
+                <p class="field-error" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span data-ar>اكتب إيميل صحيح نوصلّك عليه.</span><span data-en>Please enter a valid email.</span></p>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field" data-field="service">
+                <label for="fService"><span data-ar>نوع المشروع</span><span data-en>Project type</span> <span class="req" aria-hidden="true">*</span></label>
+                <select id="fService" name="service" required>
+                  <option value="" selected>اختار نوع المشروع</option>
+                  <option value="websites">موقع / صفحة هبوط</option>
+                  <option value="apps">تطبيق ويب / لوحة تحكم</option>
+                  <option value="systems">نظام إدارة شغل</option>
+                  <option value="design">تصميم UI/UX</option>
+                  <option value="other">حاجة تانية / مش متأكد</option>
+                </select>
+                <p class="field-error" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span data-ar>اختار نوع المشروع.</span><span data-en>Please select a project type.</span></p>
+              </div>
+              <div class="field" data-field="budget">
+                <label for="fBudget"><span data-ar>الميزانية التقريبية</span><span data-en>Approximate budget</span></label>
+                <select id="fBudget" name="budget">
+                  <option value="" selected>من غير تحديد دلوقتي</option>
+                  <option value="egp1">جنيه مصري — مشروع صغير</option>
+                  <option value="egp2">جنيه مصري — مشروع متوسط</option>
+                  <option value="usd1">دولار أمريكي — مشروع صغير</option>
+                  <option value="usd2">دولار أمريكي — مشروع متوسط / أكبر</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" data-field="message">
+              <label for="fMessage"><span data-ar>احكيلنا عن مشروعك</span><span data-en>Tell us about your project</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="fMessage" name="message" rows="4" required></textarea>
+              <p class="field-error" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span data-ar>اكتب نبذة بسيطة عن المشروع (١٠ حروف على الأقل).</span><span data-en>Please write a short note about the project (at least 10 characters).</span></p>
+            </div>
+            <p class="form-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span><span data-ar>النموذج ده تجريبي لحد ما نربطه بالإيميل الرسمي — بعد الإرسال هنجهّز رسالتك في إيميلك تبعته لينا، أو تواصل معنا مباشرة بالإيميل أو واتساب فوق.</span><span data-en>This form is a demo until it's connected to the studio email — after submitting, we'll prepare your message in your email app to send to us, or reach us directly by email/WhatsApp above.</span></span>
+            </p>
+            <button class="btn btn-lime" type="submit" style="align-self:flex-start">
+              <span data-ar>ابدأ مشروعك</span><span data-en>Start a project</span>
+              <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span data-ar>تمام، رسالتك جاهزة.</span><span data-en>All set — your message is ready.</span></h3>
+            <p><span data-ar>فتحنا لك إيميل فيه تفاصيل المشروع جاهزة للإرسال إلى [FOUNDER_EMAIL]. لو الإيميل ما فتحش، انسخ كلامك وابتهولنا على واتساب أو الإيميل فوق.</span><span data-en>We've opened your email app with your project details ready to send to [FOUNDER_EMAIL]. If it didn't open, copy your message and send it via WhatsApp or the email above.</span></p>
+            <button class="btn btn-ghost-light" type="button" id="sendAnother" style="align-self:flex-start"><span data-ar>كتابة رسالة تانية</span><span data-en>Write another message</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer dark-zone">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" style="color:var(--paper)"><span class="logo-mark">B</span><span><span data-ar>بش نيرد</span><span data-en>BashNerd</span><small style="color:var(--sage)">STUDIO</small></span></a>
+        <p><span data-ar>استوديو برمجيات مستقل من المنيا، مصر. بنشتغل مع مشاريع في مصر وبرّه.</span><span data-en>Independent digital studio. Based in Minya, Egypt. Working across borders.</span></p>
+      </div>
+      <div class="footer-col">
+        <h4><span data-ar>الاستوديو</span><span data-en>Studio</span></h4>
+        <ul>
+          <li><a href="#work"><span data-ar>شغلنا</span><span data-en>Work</span></a></li>
+          <li><a href="#services"><span data-ar>خدماتنا</span><span data-en>Services</span></a></li>
+          <li><a href="#about"><span data-ar>عن الاستوديو</span><span data-en>About</span></a></li>
+          <li><a href="#contact"><span data-ar>تواصل معنا</span><span data-en>Contact</span></a></li>
+          <li><button class="footer-link" type="button" data-dialog="privacy"><span data-ar>الخصوصية</span><span data-en>Privacy</span></button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4><span data-ar>تواصل معنا</span><span data-en>Contact</span></h4>
+        <ul>
+          <li><span class="footer-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span class="placeholder-val">[FOUNDER_EMAIL]</span></span></li>
+          <li><span class="footer-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="placeholder-val">[WHATSAPP_NUMBER]</span></span></li>
+          <li><span class="footer-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v2a6 6 0 0 1 2-2z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="placeholder-val">[LINKEDIN_URL]</span></span></li>
+          <li><span class="footer-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.2-.1-2.4-.6-3.5.1-1 .1-2-.2-3 0 0-1.4-.4-3 1-1.9-.5-3.9-.5-5.8 0-1.6-1.4-3-1-3-1-.3 1-.4 2-.2 3A4.6 4.6 0 0 0 5 9.5c0 3.5 3 5.5 6 5.5-.4.3-.7.8-.8 1.3-.1.6 0 1.2.1 1.7V22"/><path d="M9 18c-4.5 0-5.5-2.3-6-4"/></svg><span class="placeholder-val">[GITHUB_URL]</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> BashNerd Studio — <span data-ar>براء طاهر</span><span data-en>Baraa Taher</span></span>
+      <span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar>المنيا، مصر</span><span data-en>Minya, Egypt</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= DIALOGS ================= -->
+<dialog id="projectDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-cat" id="dialogCat"></p>
+        <h3 id="dialogTitle"></h3>
+      </div>
+      <button class="dialog-close" type="button" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p id="dialogDesc"></p>
+    <dl class="dialog-rows">
+      <div class="dialog-row"><dt><span data-ar>الحالة</span><span data-en>Status</span></dt><dd>[PROJECT_STATUS]</dd></div>
+      <div class="dialog-row"><dt><span data-ar>التقنيات</span><span data-en>Tech stack</span></dt><dd>[PROJECT_TECH_STACK]</dd></div>
+      <div class="dialog-row"><dt><span data-ar>دوري في المشروع</span><span data-en>My contribution</span></dt><dd>[PROJECT_CONTRIBUTION]</dd></div>
+      <div class="dialog-row"><dt><span data-ar>النتائج الموثّقة</span><span data-en>Verified outcomes</span></dt><dd>[VERIFIED_PROJECT_OUTCOMES]</dd></div>
+      <div class="dialog-row"><dt><span data-ar>رابط المشروع</span><span data-en>Project URL</span></dt><dd>[APPROVED_PROJECT_URLS]</dd></div>
+    </dl>
+    <p class="dialog-note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span><span data-ar>تفاصيل المشروع الكاملة ولقطات الشاشة الحقيقية هتتضاف هنا بعد اعتمادها من المؤسس. مش بنعرض نتائج أو أرقام غير موثّقة.</span><span data-en>Full case-study details and real screenshots will appear here once approved by the founder. We don't publish unverified results or numbers.</span></span>
+    </p>
+    <a class="btn btn-ink" href="#contact" data-close-link style="margin-top:20px"><span data-ar>عندك مشروع شبه ده؟ كلّمنا</span><span data-en>Have a similar project? Talk to us</span></a>
+  </div>
+</dialog>
+
+<dialog id="privacyDialog" aria-labelledby="privacyTitle">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-cat"><span data-ar>معلومات الخصوصية</span><span data-en>Privacy information</span></p>
+        <h3 id="privacyTitle"><span data-ar>الخصوصية</span><span data-en>Privacy</span></h3>
+      </div>
+      <button class="dialog-close" type="button" data-close aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p><span data-ar>بنستخدم بيانات نموذج التواصل (الاسم والإيميل وتفاصيل المشروع) للرد على استفسارك بس، ومش بنشاركها مع أي طرف تالت. النموذج الحالي تجريبي ومش بيخزّن بيانات على سيرفر.</span><span data-en>We use contact-form details (name, email and project information) only to respond to your inquiry, and never share them with third parties. The current form is a demo and stores nothing on a server.</span></p>
+    <p><span data-ar>للاستفسارات عن الخصوصية تواصل معنا على:</span><span data-en>For privacy questions, contact us at:</span> <span class="placeholder-val" style="color:var(--muted)">[PRIVACY_CONTACT]</span></p>
+  </div>
+</dialog>
+<script>
+(function(){
+  "use strict";
+  var html = document.documentElement;
+
+  /* ---------- Language system ---------- */
+  var STRINGS = {
+    ar: {
+      title: "بش نيرد — استوديو منتجات رقمية | BashNerd Studio",
+      desc: "استوديو مستقل من المنيا. بنصمّم ونبني مواقع وتطبيقات ويب وأنظمة بتسهّل إدارة الشغل. — Independent digital studio from Minya, Egypt building websites, web apps and business systems.",
+      close: "إغلاق", menu: "القائمة",
+      namePh: "مثال: أحمد محمود", emailPh: "name@example.com",
+      msgPh: "احكيلنا عن مشروعك، المشكلة اللي عايز تحلها، والهدف منه…",
+      mailSubject: "طلب مشروع جديد — BashNerd Studio",
+      projects: {
+        project1: { cat:"برمجيات إدارة / تطبيق ويب", title:"منصة إدارة وتشغيل مطاعم", desc:"منصة ويب لتنظيم ومتابعة جوانب من تشغيل المطعم — مصممة حوالين سير الشغل اليومي للمطعم." },
+        project2: { cat:"تعليم / منصة ويب", title:"منصة المذاكرة لطلاب جامعة المنيا", desc:"مساحة للطلاب للوصول للمحتوى الدراسي وتنظيم تجربتهم التعليمية." },
+        project3: { cat:"ضيافة / موقع إلكتروني", title:"موقع كافيه", desc:"تجربة رقمية بتعرّف الناس بالمكان وهويته." },
+        project4: { cat:"تجارب رقمية / مواقع", title:"أعمال ومواقع وتجارب رقمية", desc:"نماذج من تصميم وتطوير مواقع وصفحات لأغراض مختلفة." }
+      },
+      servicePlaceholder: "اختار نوع المشروع", budgetPlaceholder: "من غير تحديد دلوقتي",
+      serviceLabels: { websites:"موقع / صفحة هبوط", apps:"تطبيق ويب / لوحة تحكم", systems:"نظام إدارة شغل", design:"تصميم UI/UX", other:"حاجة تانية / مش متأكد", "" :"—" },
+      budgetLabels: { egp1:"جنيه مصري — مشروع صغير", egp2:"جنيه مصري — مشروع متوسط", usd1:"دولار أمريكي — مشروع صغير", usd2:"دولار أمريكي — مشروع متوسط / أكبر", "":"—" }
+    },
+    en: {
+      title: "BashNerd Studio — Websites, Web Apps & Business Systems",
+      desc: "Independent digital studio from Minya, Egypt. We design and build websites, web apps and business systems for companies that need more than a good-looking interface.",
+      close: "Close", menu: "Menu",
+      namePh: "e.g. Alex Morgan", emailPh: "name@example.com",
+      msgPh: "Tell us about your project, the problem it solves, and where you want to take it…",
+      mailSubject: "New project inquiry — BashNerd Studio",
+      projects: {
+        project1: { cat:"Business Software / Web Application", title:"Restaurant Operations Platform", desc:"A software platform focused on organizing restaurant operations and management — designed around the day-to-day workflow of running a restaurant." },
+        project2: { cat:"Education / Web Platform", title:"Minia University Study Hub", desc:"A student-focused learning platform designed around study resources and academic workflows." },
+        project3: { cat:"Hospitality / Website", title:"Café Website", desc:"A digital storefront designed to communicate a café's identity and customer experience." },
+        project4: { cat:"Digital Experiences / Websites", title:"Portfolio & Web Experiences", desc:"Selected portfolio and landing-page work exploring different business and communication needs." }
+      },
+      servicePlaceholder: "Select a project type", budgetPlaceholder: "Not sure yet",
+      serviceLabels: { websites:"Website / Landing page", apps:"Web app / Dashboard", systems:"Business system", design:"UI/UX design", other:"Something else / not sure yet", "" :"—" },
+      budgetLabels: { egp1:"EGP — small project", egp2:"EGP — medium project", usd1:"USD — small project", usd2:"USD — medium / larger project", "":"—" }
+    }
+  };
+
+  var lang = "ar";
+  try {
+    var saved = localStorage.getItem("bashnerd-lang");
+    if (saved === "en" || saved === "ar") lang = saved;
+  } catch(e){}
+
+  var nameInput = document.getElementById("fName");
+  var emailInput = document.getElementById("fEmail");
+  var msgInput = document.getElementById("fMessage");
+  var dialog = document.getElementById("projectDialog");
+  var privacyDialog = document.getElementById("privacyDialog");
+
+  function applyLang(next){
+    lang = next;
+    html.lang = next;
+    html.dir = next === "ar" ? "rtl" : "ltr";
+    document.title = STRINGS[next].title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", STRINGS[next].desc);
+    document.querySelectorAll("[data-ar]").forEach(function(el){ el.style.display = next === "ar" ? "" : "none"; });
+    document.querySelectorAll("[data-en]").forEach(function(el){ el.style.display = next === "en" ? "" : "none"; });
+    if (nameInput) nameInput.placeholder = STRINGS[next].namePh;
+    if (emailInput) emailInput.placeholder = STRINGS[next].emailPh;
+    if (msgInput) msgInput.placeholder = STRINGS[next].msgPh;
+    dialog.querySelectorAll("[data-close]").forEach(function(b){ b.setAttribute("aria-label", STRINGS[next].close); });
+    privacyDialog.querySelectorAll("[data-close]").forEach(function(b){ b.setAttribute("aria-label", STRINGS[next].close); });
+    var burger = document.getElementById("burgerBtn");
+    if (burger) burger.setAttribute("aria-label", STRINGS[next].menu);
+    var svcSel = document.getElementById("fService");
+    var budSel = document.getElementById("fBudget");
+    if (svcSel) Array.prototype.forEach.call(svcSel.options, function(o){
+      o.textContent = o.value === "" ? STRINGS[next].servicePlaceholder : (STRINGS[next].serviceLabels[o.value] || o.textContent);
+    });
+    if (budSel) Array.prototype.forEach.call(budSel.options, function(o){
+      o.textContent = o.value === "" ? STRINGS[next].budgetPlaceholder : (STRINGS[next].budgetLabels[o.value] || o.textContent);
+    });
+    try { localStorage.setItem("bashnerd-lang", next); } catch(e){}
+  }
+
+  var toggle = document.getElementById("langToggle");
+  if (toggle) toggle.addEventListener("click", function(){ applyLang(lang === "ar" ? "en" : "ar"); });
+  applyLang(lang);
+
+  /* ---------- Header state ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScroll(){ header.classList.toggle("is-scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- Mobile drawer ---------- */
+  var drawer = document.getElementById("mobileDrawer");
+  var scrim = document.getElementById("drawerScrim");
+  var burgerBtn = document.getElementById("burgerBtn");
+  var drawerClose = document.getElementById("drawerClose");
+  var lastFocus = null;
+
+  function openDrawer(){
+    lastFocus = document.activeElement;
+    drawer.classList.add("is-open"); scrim.classList.add("is-open");
+    drawer.setAttribute("aria-hidden","false");
+    burgerBtn.setAttribute("aria-expanded","true");
+    document.body.style.overflow = "hidden";
+    drawerClose.focus();
+  }
+  function closeDrawer(restore){
+    drawer.classList.remove("is-open"); scrim.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden","true");
+    burgerBtn.setAttribute("aria-expanded","false");
+    document.body.style.overflow = "";
+    if (restore && lastFocus) lastFocus.focus();
+  }
+  burgerBtn.addEventListener("click", openDrawer);
+  drawerClose.addEventListener("click", function(){ closeDrawer(true); });
+  scrim.addEventListener("click", function(){ closeDrawer(true); });
+  drawer.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ closeDrawer(false); }); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) closeDrawer(true);
+  });
+
+  /* ---------- Scroll reveals ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("is-visible"); });
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  var faqItems = document.querySelectorAll(".faq-item");
+  function setFaq(item, open){
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    item.setAttribute("data-open", open ? "true" : "false");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    panel.style.opacity = open ? "1" : "0";
+  }
+  faqItems.forEach(function(item){
+    item.querySelector(".faq-q").addEventListener("click", function(){
+      var willOpen = item.getAttribute("data-open") !== "true";
+      faqItems.forEach(function(other){ if (other !== item) setFaq(other, false); });
+      setFaq(item, willOpen);
+    });
+  });
+  window.addEventListener("resize", function(){
+    faqItems.forEach(function(item){
+      if (item.getAttribute("data-open") === "true") {
+        var panel = item.querySelector(".faq-a");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- Project dialogs ---------- */
+  function openDialog(id){
+    var p = STRINGS[lang].projects[id];
+    if (!p) return;
+    document.getElementById("dialogCat").textContent = p.cat;
+    document.getElementById("dialogTitle").textContent = p.title;
+    document.getElementById("dialogDesc").textContent = p.desc;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open","");
+  }
+  document.querySelectorAll("[data-dialog]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-dialog");
+      if (key === "privacy") { if (typeof privacyDialog.showModal === "function") privacyDialog.showModal(); else privacyDialog.setAttribute("open",""); }
+      else openDialog(key);
+    });
+  });
+  [dialog, privacyDialog].forEach(function(d){
+    d.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", function(){ d.close(); }); });
+    d.querySelectorAll("[data-close-link]").forEach(function(a){ a.addEventListener("click", function(){ d.close(); }); });
+    d.addEventListener("click", function(e){
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+  });
+
+  /* ---------- Service preselect ---------- */
+  var serviceSelect = document.getElementById("fService");
+  document.querySelectorAll("[data-service]").forEach(function(link){
+    link.addEventListener("click", function(){
+      if (serviceSelect) serviceSelect.value = link.getAttribute("data-service");
+    });
+  });
+
+  /* ---------- Inquiry form ---------- */
+  var form = document.getElementById("inquiryForm");
+  var successBox = document.getElementById("formSuccess");
+  var FOUNDER_EMAIL = "[FOUNDER_EMAIL]";
+
+  function fieldWrap(input){ return input.closest(".field"); }
+  function setError(input, bad){
+    var w = fieldWrap(input);
+    if (w) w.classList.toggle("has-error", bad);
+    input.setAttribute("aria-invalid", bad ? "true" : "false");
+    return !bad;
+  }
+  function validate(){
+    var ok = true;
+    ok = setError(nameInput, nameInput.value.trim().length < 2) && ok;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim());
+    ok = setError(emailInput, !emailOk) && ok;
+    ok = setError(serviceSelect, !serviceSelect.value) && ok;
+    ok = setError(msgInput, msgInput.value.trim().length < 10) && ok;
+    return ok;
+  }
+  [nameInput, emailInput, serviceSelect, msgInput].forEach(function(input){
+    input.addEventListener("input", function(){ setError(input, false); });
+    input.addEventListener("change", function(){ setError(input, false); });
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!validate()) {
+      var firstBad = form.querySelector(".field.has-error input, .field.has-error select, .field.has-error textarea");
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    var s = STRINGS[lang];
+    var budgetSelect = document.getElementById("fBudget");
+    var lines = [
+      (lang === "ar" ? "الاسم: " : "Name: ") + nameInput.value.trim(),
+      (lang === "ar" ? "الإيميل: " : "Email: ") + emailInput.value.trim(),
+      (lang === "ar" ? "نوع المشروع: " : "Project type: ") + (s.serviceLabels[serviceSelect.value] || "—"),
+      (lang === "ar" ? "الميزانية التقريبية: " : "Approximate budget: ") + (s.budgetLabels[budgetSelect.value] || "—"),
+      "",
+      (lang === "ar" ? "تفاصيل المشروع:" : "Project details:"),
+      msgInput.value.trim()
+    ];
+    var mailto = "mailto:" + FOUNDER_EMAIL +
+      "?subject=" + encodeURIComponent(s.mailSubject) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+    form.style.display = "none";
+    successBox.classList.add("is-visible");
+    window.location.href = mailto;
+    successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("sendAnother").addEventListener("click", function(){
+    form.reset();
+    form.querySelectorAll(".field").forEach(function(f){ f.classList.remove("has-error"); });
+    successBox.classList.remove("is-visible");
+    form.style.display = "";
+    nameInput.focus();
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
